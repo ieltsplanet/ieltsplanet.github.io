@@ -1,0 +1,16 @@
+{
+  "name": "IELTS Planet",
+  "short_name": "IELTS Planet",
+  "description": "Ücretsiz IELTS pratik platformu: planın, kelimelerin ve deneme sınavların tek yerde.",
+  "lang": "tr",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1F4FD8",
+  "icons": [
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,164 @@
+{
+ "title": "Hafta 1",
+ "days": [
+  {
+   "id": "d1",
+   "n": 1,
+   "date": "2026-12-14",
+   "focus": "Arayüz Tanıma",
+   "dur": "~45 dk",
+   "task": "British Council Türkiye sayfasındaki 'IELTS on computer' tanıtım videolarını izle, sonra Familiarisation Test'i aç. Listening, Reading ve Writing ekranlarında metin işaretleme (highlight), not alma ve zamanlayıcıyı dene. Puanı dert etme, testi bitirme: tamamını 7. güne sakla.",
+   "links": [
+    [
+     "Tanıtım videoları (8 video)",
+     "https://takeielts.britishcouncil.org/take-ielts/prepare/computer-delivered-ielts/how-it-works"
+    ],
+    [
+     "Familiarisation Test",
+     "https://cdielts.gelielts.com/"
+    ],
+    [
+     "Listening soru tipleri",
+     "https://takeielts.britishcouncil.org/computer-delivered/listening"
+    ]
+   ],
+   "act": []
+  },
+  {
+   "id": "d2",
+   "n": 2,
+   "date": "2026-12-15",
+   "focus": "Listening",
+   "dur": "~50 dk",
+   "task": "1 tam Listening denemesi çöz (kulaklıkla, durdurmadan, sonda sadece 2 dk kontrol). Yanlış yaptığın soruları transkripti açıp tekrar dinle. Doğru sayını (x/40) not alanına yaz.",
+   "links": [
+    [
+     "BC Listening pratik",
+     "https://takeielts.britishcouncil.org/take-ielts/prepare/computer-delivered-ielts/practice-tests/listening"
+    ],
+    [
+     "Tam Listening testleri",
+     "https://engnovate.com/ielts-listening-tests"
+    ]
+   ],
+   "act": [
+    {
+     "t": "Listening setini aç",
+     "u": "#/test/listening/week-01",
+     "k": "listening"
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "n": 3,
+   "date": "2026-12-16",
+   "focus": "Reading",
+   "dur": "~55 dk",
+   "task": "2 ayrı Reading pasajı çöz (her biri 20 dk). Ctrl+F kullanmadan sadece gözle tarama (scanning) ve highlight pratiği yap. Doğru sayını not alanına yaz.",
+   "links": [
+    [
+     "BC Academic Reading",
+     "https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/reading-academic"
+    ],
+    [
+     "Mini Reading pasajları",
+     "https://engnovate.com/mini-ielts-exercises/mini-ielts-academic-reading-exercise/"
+    ]
+   ],
+   "act": [
+    {
+     "t": "Reading setini aç",
+     "u": "#/test/reading/week-01",
+     "k": "reading"
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "n": 4,
+   "date": "2026-12-17",
+   "focus": "Writing",
+   "dur": "~60 dk",
+   "task": "Band 8+ bir Task 2 örneği incele. Ardından yazım denetimi kapalı bir ekranda süre tutarak (40 dk) 1 adet Task 2 yazısı yaz. Bitirince yazını Claude sohbetine yapıştır, birlikte puanlayıp hataları çıkaralım.",
+   "links": [
+    [
+     "Resmi örnek görevler",
+     "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    ],
+    [
+     "Writing puanlama ölçütleri (PDF)",
+     "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf"
+    ]
+   ],
+   "act": [
+    {
+     "t": "Writing setini aç",
+     "u": "#/test/writing/week-01",
+     "k": "writing"
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "n": 5,
+   "date": "2026-12-18",
+   "focus": "Speaking",
+   "dur": "~30 dk",
+   "task": "Part 2 konusu seç, 1 dk not al ve 2 dk kesintisiz konuş, kaydet. Kaydı dinleyip takıldığın yerleri ve tekrar ettiğin kelimeleri not al. İstersen kaydı yazıya döküp (telefonun dikte özelliği) Claude sohbetine yapıştır.",
+   "links": [
+    [
+     "Speaking örnek görevler",
+     "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+    ]
+   ],
+   "act": [
+    {
+     "t": "Speaking setini aç",
+     "u": "#/test/speaking/week-01",
+     "k": "speaking"
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "n": 6,
+   "date": "2026-12-19",
+   "focus": "Hata Analizi",
+   "dur": "~45 dk",
+   "task": "Hafta içi Listening ve Reading'de yanlış yaptığın soru tiplerini (örneğin True/False/Not Given veya harita soruları) Hata Defteri'ne yaz. YouTube'da IELTS Advantage kanalından sadece o soru tipinin taktiğini izle.",
+   "links": [
+    [
+     "IELTS Advantage (YouTube)",
+     "https://www.youtube.com/@IELTSAdvantage"
+    ]
+   ],
+   "act": [
+    {
+     "t": "Hata Defteri'ni aç",
+     "u": "#/plan/errors"
+    }
+   ]
+  },
+  {
+   "id": "d7",
+   "n": 7,
+   "date": "2026-12-20",
+   "focus": "Tam Sınav Provası",
+   "dur": "~2 sa 45 dk",
+   "task": "British Council Familiarisation Test'in tamamını (Listening + Reading + Writing) ara vermeden, kulaklıkla ve sessiz bir ortamda çöz. Listening ve Reading puanı otomatik çıkar, Writing'i Claude sohbetine yapıştır. Sonuçları Puan Takibi'ne yaz. Bu senin gerçek başlangıç puanın olacak.",
+   "links": [
+    [
+     "Familiarisation Test (Academic)",
+     "https://cdielts.gelielts.com/"
+    ]
+   ],
+   "act": [
+    {
+     "t": "Puan Takibi'ni aç",
+     "u": "#/plan/scores"
+    }
+   ]
+  }
+ ]
+}

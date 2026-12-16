@@ -1,0 +1,27 @@
+{
+"part1": [
+{"topic": "Work and studies", "qs": ["What do you do: do you work or are you a student?", "What do you enjoy most about your work or studies?", "Is there anything you would like to change about it?", "What would be your ideal job in the future?"]},
+{"topic": "Photography", "qs": ["Do you like taking photographs?", "What kind of things do you usually photograph?", "Do you prefer taking photos with a phone or a camera?", "Do you often share your photos with other people?"]},
+{"topic": "Free time", "qs": ["What do you like to do in your free time?", "Do you prefer spending free time alone or with others?", "Has the way you spend your free time changed since you were a child?", "Is there a hobby you would like to try in the future?"]}
+],
+"part2": [
+{
+ "id": "c1",
+ "cue": "Describe a skill you learned that you are proud of.",
+ "say": ["what the skill is", "how you learned it", "why it was difficult to learn", "and explain why you are proud of it."],
+ "part3": ["Is it better to learn new skills at school or through experience?", "How has the internet changed the way people learn?", "Which skills will be most important for young people in the future?", "Do you think creativity can be taught?"]
+},
+{
+ "id": "c2",
+ "cue": "Describe a place in another country that you would like to visit again.",
+ "say": ["where it is", "when you went there", "what you did there", "and explain why you would like to go back."],
+ "part3": ["Why do some people choose to live abroad?", "What problems can people face when they move to a new country?", "Is tourism always good for a place?", "How do you think travel will change in the future?"]
+},
+{
+ "id": "c3",
+ "cue": "Describe a photograph you took that you like.",
+ "say": ["when and where you took it", "what the photograph shows", "why you took it", "and explain why you like it."],
+ "part3": ["Why do people take so many photographs today?", "Do photographs show reality or only part of it?", "Is photography a form of art?", "How has social media changed the way people use photographs?"]
+}
+]
+}

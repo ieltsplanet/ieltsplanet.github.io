@@ -1,0 +1,128 @@
+{
+"title": "Reading Test 1",
+"minutes": 60,
+"passages": [
+{
+"id": "p1",
+"title": "Cooling the city",
+"paras": [
+{"l":"A","t":"Cities are often several degrees warmer than the countryside around them, a phenomenon known as the urban heat island effect. Dark roads and roofs absorb sunlight during the day and release it slowly after sunset, so temperatures in dense districts can stay high through the night. Buildings also block the wind, while air conditioners push warm air into the street. During heatwaves this combination can turn a city into a health hazard, particularly for older residents and people who work outdoors."},
+{"l":"B","t":"Planners have long known that vegetation helps. Trees provide shade, and they also cool the air through transpiration, the process by which plants release water vapour from their leaves. A mature tree can lower the temperature beneath its crown by several degrees. However, planting trees along busy roads is harder than it sounds. Underground pipes and cables limit where roots can grow, and young trees need regular watering for years before they become effective. In several cities, programmes that planted thousands of saplings found that a large share died within five years because maintenance budgets were cut."},
+{"l":"C","t":"Roofs offer an alternative. Green roofs, which are covered with soil and plants, insulate buildings in both summer and winter, and they absorb rainwater that would otherwise overload drains. Their drawback is cost: they are heavy, so many older buildings cannot support them without structural reinforcement. A cheaper option is the so-called cool roof, which is simply painted with a light-coloured reflective coating. Studies of cool roofs in warm climates suggest they can reduce the temperature inside top-floor apartments considerably, although in colder regions the same coating may increase heating bills in winter."},
+{"l":"D","t":"Some of the most interesting experiments involve streets rather than buildings. Engineers have tested pavements made from porous materials that allow water to soak through and evaporate slowly, cooling the surface. Others have trialled paints that reflect infrared radiation. Early results are promising, but researchers warn that reflective surfaces can create glare and may send heat toward pedestrians, so the benefits at street level are less certain than they first appear."},
+{"l":"E","t":"Perhaps the most effective strategies are those that change how cities are laid out. Open corridors that follow the prevailing wind can carry cooler air from rivers or parks into crowded districts. Several cities have rewritten building regulations so that new towers are spaced to preserve these routes. Critics argue that such rules reduce the amount of housing that can be built on valuable land, but supporters respond that the health costs of extreme heat are far greater."},
+{"l":"F","t":"Whatever combination of measures a city adopts, researchers stress the importance of measuring results. Many projects are announced with ambitious targets but never evaluated, making it difficult for other cities to learn which approaches work. A growing number of municipalities are now installing networks of cheap temperature sensors so that planners can compare neighbourhoods and see where intervention is most urgent."}
+],
+"groups": [
+{"type":"tfng","from":1,"to":6,"instr":"Do the following statements agree with the information given in the passage? Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if there is no information on this.",
+ "items":[
+ {"n":1,"q":"Urban areas can stay warm after dark because roads and roofs release stored heat.","a":"TRUE"},
+ {"n":2,"q":"Trees reduce air temperature only by providing shade.","a":"FALSE"},
+ {"n":3,"q":"Some tree-planting programmes failed because funding for maintenance was reduced.","a":"TRUE"},
+ {"n":4,"q":"Green roofs are more expensive to install than cool roofs.","a":"TRUE"},
+ {"n":5,"q":"Cool roofs have no disadvantages in any climate.","a":"FALSE"},
+ {"n":6,"q":"Porous pavements have been tested in more than ten cities.","a":"NOT GIVEN"}
+ ]},
+{"type":"gap","from":7,"to":10,"instr":"Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+ "items":[
+ {"n":7,"q":"Trees release water vapour through a process called ______.","a":["transpiration"]},
+ {"n":8,"q":"Green roofs reduce the pressure on ______ during heavy rain.","a":["drains"]},
+ {"n":9,"q":"Reflective paints may cause ______ for people walking in the street.","a":["glare"]},
+ {"n":10,"q":"Open ______ that follow the wind can bring cooler air from rivers or parks into crowded areas.","a":["corridors"]}
+ ]},
+{"type":"mcq","from":11,"to":13,"instr":"Choose the correct letter, A, B, C or D.",
+ "items":[
+ {"n":11,"q":"What is the main difficulty with planting trees beside busy roads?","o":["Trees grow too slowly to give any shade.","Roots have limited space and young trees need years of care.","Residents object to losing parking spaces.","Trees release too much water vapour into the street."],"a":"B"},
+ {"n":12,"q":"What do critics say about the new building regulations?","o":["They raise temperatures in crowded districts.","They limit the amount of housing that can be built.","They ignore the direction of the wind.","They cost more than green roofs."],"a":"B"},
+ {"n":13,"q":"What is the writer's main point in the final paragraph?","o":["Cities should avoid setting ambitious targets.","Temperature sensors are too expensive for most cities.","Results should be evaluated so that other cities can learn from them.","All neighbourhoods in a city have a similar temperature."],"a":"C"}
+ ]}
+]
+},
+{
+"id": "p2",
+"title": "Sleep and the making of memory",
+"paras": [
+{"l":"A","t":"For most of the twentieth century, sleep was regarded as a passive state, a period in which the brain simply switched off to recover. That view began to change in the 1950s, when researchers recording brain activity discovered that sleep is divided into distinct stages that repeat through the night. One of these, known as rapid eye movement or REM sleep, is marked by brain activity resembling wakefulness, and it is during this stage that most vivid dreams occur."},
+{"l":"B","t":"Interest in the link between sleep and learning grew as scientists noticed that people often performed better on a task after a night's rest than they had at the end of the previous day, even without further practice. Experiments with simple tasks, such as tapping a sequence of keys, showed noticeable improvements after sleep, whereas participants who stayed awake for the same period showed little or no gain."},
+{"l":"C","t":"Researchers now believe that different stages of sleep serve different purposes. Deep, slow-wave sleep, which dominates the first half of the night, appears to help transfer newly acquired facts from the hippocampus, a region that stores memories temporarily, to the cortex, where they are held for the long term. REM sleep, which becomes longer towards morning, seems to be more important for skills and for connecting new information with existing knowledge."},
+{"l":"D","t":"One consequence is that cutting sleep short can be especially damaging. A student who goes to bed late and wakes early loses a disproportionate amount of REM sleep, since it is concentrated in the final hours. Studies of university students have found that those who regularly slept fewer than six hours performed worse on memory tests than those who slept eight, even when both groups had studied for the same length of time."},
+{"l":"E","t":"Not all scientists are convinced that sleep is the primary cause of improved memory. Some argue that the benefits partly reflect the absence of new information: while we sleep, no fresh experiences interfere with those we want to remember. A series of experiments in which people rested quietly while awake for a short period seemed to support this view, since they too retained more than those who were kept busy. Defenders of the sleep hypothesis reply that the effect of rest is much smaller and does not extend to complex skills."},
+{"l":"F","t":"Practical advice is beginning to follow the research. Some schools have moved their start times later, in line with the natural tendency of teenagers to fall asleep late, and early reports suggest improved attendance. Researchers caution, however, that few large trials have been completed and that individual needs vary. For now, the safest recommendation is a regular routine that allows enough hours of rest each night."}
+],
+"groups": [
+{"type":"match","from":14,"to":18,"instr":"The passage has six paragraphs, A-F. Which paragraph contains the following information? You may use any letter more than once.","options":["A","B","C","D","E","F"],
+ "items":[
+ {"n":14,"q":"a reference to a change in scientific attitudes towards sleep","a":"A"},
+ {"n":15,"q":"a comparison between sleeping and resting while awake","a":"E"},
+ {"n":16,"q":"an explanation of why shortened sleep has the greatest effect on REM sleep","a":"D"},
+ {"n":17,"q":"a mention of improved performance without any extra practice","a":"B"},
+ {"n":18,"q":"an example of a change in policy influenced by research","a":"F"}
+ ]},
+{"type":"tfng","from":19,"to":22,"instr":"Do the following statements agree with the information given in the passage? Choose TRUE, FALSE or NOT GIVEN.",
+ "items":[
+ {"n":19,"q":"In the 1950s scientists found that sleep consists of a single continuous stage.","a":"FALSE"},
+ {"n":20,"q":"Slow-wave sleep occurs mainly in the second half of the night.","a":"FALSE"},
+ {"n":21,"q":"In some experiments, people who rested while awake remembered more than people who were kept busy.","a":"TRUE"},
+ {"n":22,"q":"Later school start times have been proved to raise exam results.","a":"NOT GIVEN"}
+ ]},
+{"type":"gap","from":23,"to":26,"instr":"Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+ "pre":"Sleep is now seen as an active process. During slow-wave sleep, facts move from the (23) ______ to the cortex for long-term storage, while REM sleep helps people to develop (24) ______ and link new information with what they already know. Because REM sleep is concentrated in the (25) ______ hours of the night, people who sleep too little lose a large share of it. However, some researchers claim that the main benefit of sleep is that, while we sleep, no new experiences (26) ______ with the memories we want to keep.",
+ "items":[
+ {"n":23,"q":"(23) ______","a":["hippocampus"]},
+ {"n":24,"q":"(24) ______","a":["skills"]},
+ {"n":25,"q":"(25) ______","a":["final"]},
+ {"n":26,"q":"(26) ______","a":["interfere"]}
+ ]}
+]
+},
+{
+"id": "p3",
+"title": "Flattening the Earth",
+"paras": [
+{"l":"A","t":"Every map of the world is a compromise. The Earth is a sphere, and a sphere cannot be flattened onto a sheet of paper without stretching, tearing or squeezing some part of its surface. Cartographers describe the methods they use to do this as projections, and each one preserves some qualities, such as shape, area, distance or direction, at the expense of others."},
+{"l":"B","t":"The most famous projection was published in 1569 by the Flemish geographer Gerardus Mercator. His map was designed for sailors: because it keeps compass directions as straight lines, a navigator could draw a line between two ports and follow a constant bearing. The price was a severe distortion of size. Regions far from the equator, such as Greenland, appear enormous, while areas near the equator look smaller than they really are."},
+{"l":"C","t":"For centuries this distortion mattered little to the people who used the map. But as Mercator's design spread to schoolrooms and wall charts in the twentieth century, critics began to complain that it gave a misleading impression of the relative importance of continents. Africa, for example, is about fourteen times larger than Greenland, yet on many classroom maps the two appear similar in size."},
+{"l":"D","t":"One response was the equal-area projection associated with the Reverend James Gall and, later, Arno Peters, which shows every country at its correct relative size. When it was promoted in the 1970s as a fairer picture of the world, the map attracted both enthusiastic supporters and fierce critics. Although the areas are accurate, shapes are visibly stretched, so that continents seem elongated vertically. Many professional cartographers dismissed the controversy as exaggerated, pointing out that equal-area maps had been available long before."},
+{"l":"E","t":"Compromise projections try to reduce all kinds of distortion a little rather than eliminate one completely. The Winkel tripel, adopted by a leading geographic society for its world maps in 1998, is the best known. Its curved edges give the world an oval outline that looks less familiar than Mercator's rectangle but avoids extreme errors anywhere on the map."},
+{"l":"F","t":"The arrival of digital mapping has changed the debate again. Online services typically display a version of the Mercator projection, because it allows users to zoom into any location and still see street layouts at the correct angles. When the user zooms out, however, the distortions return. Some applications now let people switch projections, and a few change automatically as the zoom level changes, so that a street-level view is accurate in shape while a view of the whole globe is more balanced."},
+{"l":"G","t":"Educators argue that the most useful lesson is not which projection is best but that no flat map can be neutral. Teachers who show students several projections side by side, or ask them to compare a map with a globe, help them to see that maps are chosen representations rather than simple copies of reality."}
+],
+"groups": [
+{"type":"headings","from":27,"to":32,"instr":"The passage has seven paragraphs, A-G. Choose the correct heading for paragraphs B-G from the list of headings below. There are more headings than paragraphs, so you will not use all of them.",
+ "headings":[
+ {"id":"i","t":"A map designed for navigation at sea"},
+ {"id":"ii","t":"The discovery of a new continent"},
+ {"id":"iii","t":"New technology, familiar distortions"},
+ {"id":"iv","t":"A fairer picture and the arguments it caused"},
+ {"id":"v","t":"The problem of misleading classroom maps"},
+ {"id":"vi","t":"Why sailors rejected paper charts"},
+ {"id":"vii","t":"Balancing several kinds of error"},
+ {"id":"viii","t":"The lesson of looking at maps critically"},
+ {"id":"ix","t":"A projection abandoned for being too complex"}
+ ],
+ "items":[
+ {"n":27,"p":"B","a":"i"},
+ {"n":28,"p":"C","a":"v"},
+ {"n":29,"p":"D","a":"iv"},
+ {"n":30,"p":"E","a":"vii"},
+ {"n":31,"p":"F","a":"iii"},
+ {"n":32,"p":"G","a":"viii"}
+ ]},
+{"type":"mcq","from":33,"to":36,"instr":"Choose the correct letter, A, B, C or D.",
+ "items":[
+ {"n":33,"q":"According to paragraph B, Mercator's map was useful to sailors because","o":["it showed the true size of the oceans.","straight lines on it matched constant compass bearings.","it was easy to fold and carry on a ship.","it showed the positions of ports only."],"a":"B"},
+ {"n":34,"q":"The writer mentions Africa and Greenland to show that","o":["Greenland was explored later than Africa.","Mercator's map can give a false idea of relative size.","Africa is smaller than most people believe.","all classroom maps are completely inaccurate."],"a":"B"},
+ {"n":35,"q":"What does the writer say about the equal-area projection in paragraph D?","o":["It keeps the shapes of countries accurate.","It was invented in the 1970s.","Its shapes look stretched although the areas are correct.","Professional cartographers welcomed it warmly."],"a":"C"},
+ {"n":36,"q":"Why do online maps usually use a Mercator-type projection?","o":["It is the most accurate projection at global scale.","It shows streets at correct angles when users zoom in.","It needs less data than other projections.","Users prefer rectangular maps."],"a":"B"}
+ ]},
+{"type":"ynng","from":37,"to":40,"instr":"Do the following statements agree with the views of the writer? Choose YES if the statement agrees with the views of the writer, NO if it contradicts the views of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+ "items":[
+ {"n":37,"q":"Mercator's design was first created for use in schoolrooms and on wall charts.","a":"NO"},
+ {"n":38,"q":"Compromise projections remove distortion of both shape and area completely.","a":"NO"},
+ {"n":39,"q":"Showing students several projections can help them understand that maps are not neutral.","a":"YES"},
+ {"n":40,"q":"Digital maps will soon replace globes in schools.","a":"NOT GIVEN"}
+ ]}
+]
+}
+]
+}

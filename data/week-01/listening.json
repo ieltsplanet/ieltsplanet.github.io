@@ -1,0 +1,423 @@
+{
+ "title": "Listening · Week 1 · NASA interviews",
+ "minutes": 40,
+ "sections": [
+  {
+   "id": "s1",
+   "title": "Astronaut interview: background",
+   "context": "You will hear the start of an interview with a NASA astronaut. Listen once only.",
+   "audio": "https://traffic.megaphone.fm/NATIONALAERONAUTICSANDSPACEADMINISTRATION8717506981.mp3?updated=1763735986",
+   "start": 0,
+   "end": 540,
+   "transcript": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/positive-impacts/",
+   "source": "NASA, Houston We Have a Podcast, ep. 403 (public domain)",
+   "groups": [
+    {
+     "type": "gap",
+     "from": 1,
+     "to": 10,
+     "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 1,
+       "q": "The astronaut group he belongs to is nicknamed 'The ___'.",
+       "a": [
+        "flies"
+       ]
+      },
+      {
+       "n": 2,
+       "q": "His spacecraft is the Soyuz ___.",
+       "a": [
+        "ms-28",
+        "ms28",
+        "ms 28"
+       ]
+      },
+      {
+       "n": 3,
+       "q": "He is part of Expedition 73 and Expedition ___.",
+       "a": [
+        "74"
+       ]
+      },
+      {
+       "n": 4,
+       "q": "Home state: ___.",
+       "a": [
+        "maryland"
+       ]
+      },
+      {
+       "n": 5,
+       "q": "Year he finished his bachelor's degree at Stanford: ___.",
+       "a": [
+        "2005"
+       ]
+      },
+      {
+       "n": 6,
+       "q": "He earned his doctorate at ___.",
+       "a": [
+        "mit"
+       ]
+      },
+      {
+       "n": 7,
+       "q": "His research area: astrophysics and the early ___.",
+       "a": [
+        "universe"
+       ]
+      },
+      {
+       "n": 8,
+       "q": "He did his medical residency at ___ Medical School.",
+       "a": [
+        "harvard"
+       ]
+      },
+      {
+       "n": 9,
+       "q": "He says the universe is about ___ billion years old.",
+       "a": [
+        "13.8"
+       ]
+      },
+      {
+       "n": 10,
+       "q": "He says the universe is roughly ___ per cent helium.",
+       "a": [
+        "30",
+        "thirty"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Astronaut interview: photography and training",
+   "context": "You will hear the second part of the same interview. Listen once only.",
+   "audio": "https://traffic.megaphone.fm/NATIONALAERONAUTICSANDSPACEADMINISTRATION8717506981.mp3?updated=1763735986",
+   "start": 1065,
+   "end": 1405,
+   "transcript": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/positive-impacts/",
+   "source": "NASA, Houston We Have a Podcast, ep. 403 (public domain)",
+   "groups": [
+    {
+     "type": "mcq",
+     "from": 11,
+     "to": 13,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 11,
+       "q": "The host says astronauts often have what kind of goals besides the mission?",
+       "o": [
+        "personal",
+        "financial",
+        "political"
+       ],
+       "a": "A"
+      },
+      {
+       "n": 12,
+       "q": "What does he want to improve his photography with?",
+       "o": [
+        "a phone camera",
+        "DSLR cameras",
+        "a drone"
+       ],
+       "a": "B"
+      },
+      {
+       "n": 13,
+       "q": "How does he say his astrophysics background helps his work in space?",
+       "o": [
+        "directly",
+        "indirectly",
+        "not at all"
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 14,
+     "to": 20,
+     "instr": "Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 14,
+       "q": "Astronaut Don ___ inspired him to take photographs.",
+       "a": [
+        "pettit"
+       ]
+      },
+      {
+       "n": 15,
+       "q": "He plans experiments in image ___ with his photos.",
+       "a": [
+        "processing"
+       ]
+      },
+      {
+       "n": 16,
+       "q": "He hopes to share a unique ___ of Earth.",
+       "a": [
+        "perspective"
+       ]
+      },
+      {
+       "n": 17,
+       "q": "He is looking forward to feeling ___ (micro-G).",
+       "a": [
+        "microgravity",
+        "micro-g",
+        "micro g",
+        "micro gravity",
+        "micro-gravity"
+       ]
+      },
+      {
+       "n": 18,
+       "q": "He wonders about his brain having no up or ___.",
+       "a": [
+        "down"
+       ]
+      },
+      {
+       "n": 19,
+       "q": "He says astronauts all train to do ___.",
+       "a": [
+        "everything"
+       ]
+      },
+      {
+       "n": 20,
+       "q": "The next episode comes out in two ___.",
+       "a": [
+        "weeks"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "AI at NASA: introduction",
+   "context": "You will hear the start of an interview about artificial intelligence at NASA. Listen once only.",
+   "audio": "https://traffic.megaphone.fm/NATIONALAERONAUTICSANDSPACEADMINISTRATION8144252345.mp3",
+   "start": 0,
+   "end": 540,
+   "transcript": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/ai-at-nasa/",
+   "source": "NASA, Houston We Have a Podcast, ep. 424 (public domain)",
+   "groups": [
+    {
+     "type": "mcq",
+     "from": 21,
+     "to": 23,
+     "instr": "Choose the correct letter, A, B, C or D.",
+     "items": [
+      {
+       "n": 21,
+       "q": "According to the speaker, AI analyses data in order to",
+       "o": [
+        "reveal trends and patterns",
+        "replace scientists",
+        "store images",
+        "design rockets"
+       ],
+       "a": "A"
+      },
+      {
+       "n": 22,
+       "q": "Which example of AI use is NOT mentioned?",
+       "o": [
+        "satellite imagery",
+        "autonomous vehicles",
+        "predicting weather on Earth",
+        "finding planets outside our solar system"
+       ],
+       "a": "C"
+      },
+      {
+       "n": 23,
+       "q": "AI is used across many",
+       "o": [
+        "industries",
+        "planets",
+        "schools",
+        "oceans"
+       ],
+       "a": "A"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 24,
+     "to": 30,
+     "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 24,
+       "q": "At NASA, ___ and security are the top priority for AI.",
+       "a": [
+        "safety"
+       ]
+      },
+      {
+       "n": 25,
+       "q": "The speaker is Acting Chief ___ and AI Officer.",
+       "a": [
+        "data"
+       ]
+      },
+      {
+       "n": 26,
+       "q": "He is also Chief Science Data Officer for the ___ Mission Directorate.",
+       "a": [
+        "science"
+       ]
+      },
+      {
+       "n": 27,
+       "q": "AI learns patterns from ___ instead of hand-written rules.",
+       "a": [
+        "examples"
+       ]
+      },
+      {
+       "n": 28,
+       "q": "Typical inputs are text, images and ___ data.",
+       "a": [
+        "sensor"
+       ]
+      },
+      {
+       "n": 29,
+       "q": "In the 80s and 90s, ___ systems were popular.",
+       "a": [
+        "expert"
+       ]
+      },
+      {
+       "n": 30,
+       "q": "___ architectures power today's large language models.",
+       "a": [
+        "transformer",
+        "transformers"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "AI at NASA: applications and partnerships",
+   "context": "You will hear the final part of the same interview. Listen once only.",
+   "audio": "https://traffic.megaphone.fm/NATIONALAERONAUTICSANDSPACEADMINISTRATION8144252345.mp3",
+   "start": 1598,
+   "end": 2100,
+   "transcript": "https://www.nasa.gov/podcasts/houston-we-have-a-podcast/ai-at-nasa/",
+   "source": "NASA, Houston We Have a Podcast, ep. 424 (public domain)",
+   "groups": [
+    {
+     "type": "mcq",
+     "from": 31,
+     "to": 31,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 31,
+       "q": "On the Moon, regolith could become a landing pad using",
+       "o": [
+        "lasers and AI",
+        "water and wind",
+        "robot divers"
+       ],
+       "a": "A"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 32,
+     "to": 40,
+     "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 32,
+       "q": "Labels are used for animation and data ___.",
+       "a": [
+        "visualization",
+        "visualisation"
+       ]
+      },
+      {
+       "n": 33,
+       "q": "AI can also produce summaries of ___.",
+       "a": [
+        "documents"
+       ]
+      },
+      {
+       "n": 34,
+       "q": "Two key steps are validation and ___.",
+       "a": [
+        "verification"
+       ]
+      },
+      {
+       "n": 35,
+       "q": "AI must not carry out ___ actions.",
+       "a": [
+        "unsafe"
+       ]
+      },
+      {
+       "n": 36,
+       "q": "Future structures should be ___.",
+       "a": [
+        "lightweight"
+       ]
+      },
+      {
+       "n": 37,
+       "q": "Partners include industry, agencies and ___.",
+       "a": [
+        "academia"
+       ]
+      },
+      {
+       "n": 38,
+       "q": "One partner building foundation models is ___.",
+       "a": [
+        "ibm"
+       ]
+      },
+      {
+       "n": 39,
+       "q": "A mission example is the Solar ___ Observatory.",
+       "a": [
+        "dynamics"
+       ]
+      },
+      {
+       "n": 40,
+       "q": "He says to treat data as a ___ asset.",
+       "a": [
+        "strategic"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
