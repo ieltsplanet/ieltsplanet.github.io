@@ -1,0 +1,19 @@
+name: unzip
+on:
+  push:
+    paths: ['site.zip']
+permissions:
+  contents: write
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o site.zip -x '__MACOSX/*'
+          git rm -q site.zip
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add -A
+          git commit -m "Unpack site"
+          git push
