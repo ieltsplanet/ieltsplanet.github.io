@@ -1,5 +1,6 @@
 name: unzip
 on:
+  workflow_dispatch:
   push:
     paths: ['site.zip']
 permissions:
