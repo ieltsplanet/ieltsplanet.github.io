@@ -127,8 +127,8 @@ function mount(){
   var top=document.getElementById('top');
   if(top&&!document.getElementById('langsel')){
     var s=document.createElement('select');s.id='langsel';s.setAttribute('aria-label','Language');
-    s.style.cssText='margin-left:auto;margin-right:10px;border:1px solid #d7dde8;border-radius:999px;padding:6px 10px;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#1f3a63;cursor:pointer;max-width:110px';
-    LANGS.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===lang)o.selected=true;s.appendChild(o)});
+    
+    LANGS.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[0].toUpperCase();if(l[0]===lang)o.selected=true;s.appendChild(o)});
     s.onchange=function(){lang=s.value;try{localStorage.setItem('ip:lang',lang)}catch(e){}document.documentElement.lang=lang;if(window.IP_ROUTE)window.IP_ROUTE();run()};
     var acct=document.getElementById('acct');top.insertBefore(s,acct||null);
   }

@@ -433,3 +433,10 @@ body.inexam .solo{padding-left:18px;padding-right:28px}
 @media(max-width:1180px) and (min-width:521px){#top{flex-wrap:wrap;padding:10px 18px}#nav{order:3;width:100%;flex:none;margin:0;overflow:auto}#langsel{margin-left:auto}}
 @media(min-width:700px){.guide .ptabs{flex-wrap:wrap;border-radius:22px}}
 @media(max-width:520px){table.t th,table.t td{padding:8px 4px;font-size:12px}table.t .pill.sm{padding:4px 8px;font-size:11px}}
+
+/* language pill: muted gray, codes only */
+#langsel{appearance:none;-webkit-appearance:none;background:#eef0f4;color:#6b7280;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;text-align:center;text-align-last:center;cursor:pointer;opacity:.85;width:auto;min-width:52px;max-width:none;margin-left:auto;margin-right:6px}
+#langsel:hover{opacity:1;background:#e4e7ee}
+#langsel:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:520px){#langsel{min-width:44px;padding:6px 9px!important;font-size:12px!important;max-width:none!important;margin-right:2px!important}}
+@media(max-width:430px){#langsel{min-width:40px;padding:5px 7px!important;font-size:11px!important;max-width:none!important}}
