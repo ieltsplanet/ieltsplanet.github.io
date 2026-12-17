@@ -5,6 +5,7 @@ var D={
 'Ana sayfa':['Home','Inicio','Accueil'],
 'Planım':['My plan','Mi plan','Mon plan'],
 'Alıştırma':['Practice','Práctica','Entraînement'],
+'Deneme':['Mock test','Simulacro','Test blanc'],
 'Kelime':['Vocabulary','Vocabulario','Vocabulaire'],
 'Rehber':['Guide','Guía','Guide'],
 'Kurallar':['Rules','Reglas','Règles'],
