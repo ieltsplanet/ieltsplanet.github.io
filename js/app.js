@@ -1464,7 +1464,8 @@ function trQuiz(D,Q,cfg){
     var x=Q[Z.i],it=x.it,d=x.d;Z.ans=false;
     var body,pass='';
     if(d.pass)pass='<details class="mpass" open><summary>'+esc(d.pass.title)+' · metni göster/gizle</summary>'+d.pass.paras.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</details>';
-    if(it.t==='gap')body='<div class="row"><input class="srch" id="gi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabın" style="flex:1"><button class="pill p" id="gc">Kontrol et</button></div>';
+    if(it.t==='write')body='<textarea class="srch" id="wt" rows="5" style="width:100%" placeholder="Buraya yaz…"></textarea><div class="row" style="justify-content:space-between;margin-top:8px"><span class="mut" id="wc" style="font-size:13px">0 kelime</span><span><button class="pill sm" id="sk" type="button">Atla</button> <button class="pill p" id="wk" type="button">Kontrol et</button></span></div>';
+    else if(it.t==='gap')body='<div class="row"><input class="srch" id="gi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabın" style="flex:1"><button class="pill p" id="gc">Kontrol et</button></div>';
     else if(it.t==='tfng')body='<div class="qopts tri" id="qo">'+['TRUE','FALSE','NOT GIVEN'].map(function(o){return '<button type="button" class="qo" data-v="'+o+'"><span>'+o+'</span></button>'}).join('')+'</div>';
     else body='<div class="qopts" id="qo">'+it.o.map(function(o,j){return '<button type="button" class="qo" data-v="'+'ABCDEFG'[j]+'"><span class="qn">'+'ABCDEFG'[j]+'</span><span>'+esc(o)+'</span></button>'}).join('')+'</div>';
     var au=it.say?'<div class="row" style="margin:0 0 10px">'+(tts?'<button class="pill p" id="pl" type="button">▶ Dinle</button><span class="mut" style="font-size:13px">İstediğin kadar dinleyebilirsin. Gerçek sınavda kayıt bir kez çalar.</span><button class="pill sm" id="sh" type="button">Metni göster</button>':'<span class="mut">Bu tarayıcıda ses yok. Metin aşağıda.</span>')+'</div>'+(tts?'<p class="mut" id="tx" style="display:none">'+esc(it.say)+'</p>':'<p class="mut" id="tx">'+esc(it.say)+'</p>'):'';
@@ -1476,7 +1477,27 @@ function trQuiz(D,Q,cfg){
       $('#fb').innerHTML='<div class="fbk '+(right?'g':'b')+'"><b>'+(right?'✓ Doğru':'✗ Yanlış')+'</b>'+(right?'':' · Doğrusu: <b>'+esc(shown)+'</b>')+'</div><p style="margin:10px 0 0;font-size:15px">'+esc(it.w)+'</p>'+tx+'<div class="row" style="margin-top:12px"><button class="pill p" id="nx">'+(Z.i+1>=Q.length?'Bitir':'Sonraki →')+'</button></div>';
       $('#nx').onclick=function(){Z.i++;draw()};$('#nx').focus();
     }
-    if(it.t==='gap'){
+    if(it.t==='write'){
+      var ta=$('#wt'),wn=function(){return (ta.value.trim().match(/\S+/g)||[]).length};
+      var mn=(it.auto.filter(function(c){return c.min})[0]||{}).min||0,seen=false;
+      ta.oninput=function(){$('#wc').textContent=wn()+(mn?' / '+mn:'')+' kelime'};$('#wc').textContent='0'+(mn?' / '+mn:'')+' kelime';ta.focus();WKEY=null;
+      $('#sk').onclick=function(){if(Z.round===1&&!seen)Z.miss.push(x);Z.i++;draw()};
+      $('#wk').onclick=function(){
+        var v=ta.value,n=wn();if(n<3){$('#fb').innerHTML='<p class="mut">Önce kendi cevabını yaz. Bilmiyorsan Atla\'ya bas.</p>';return}
+        ta.disabled=true;$('#wk').disabled=true;$('#sk').disabled=true;
+        var ws=(v.toLowerCase().match(/[a-zçğıöşü']+/g)||[]),uq={};ws.forEach(function(w){uq[w]=1});
+        var STOP=/^(the|a|an|is|are|was|to|and|i|it|of|in|that|because|my|this|for|on|with|have|be|but|so|can|should|would|they|people|we|you|not|as)$/;
+        var stn=ws.filter(function(w){return STOP.test(w)}).length,tr=(v.match(/[çğıöşüÇĞİÖŞÜ]/g)||[]).length;
+        var imp=[{l:'İngilizce ve kendi cümlelerinle yazdın',p:stn>=3&&tr<=n*0.1&&Object.keys(uq).length>=ws.length*0.5&&n<=150}];
+        var rs2=[],rows=it.auto.map(function(c){var p=c.min?n>=c.min:c.not?v.toLowerCase().replace(/\s+/g,' ').indexOf(c.not.toLowerCase())<0:new RegExp(c.re,'i').test(v);rs2.push(p);return '<li class="'+(p?'ok':(c.re?'mut':'bad'))+'">'+(p?'✓ ':(c.re?'? ':'✗ '))+esc(c.l)+(!p&&c.re?' · bulamadım, kendin kontrol et':'')+'</li>'}).join('')+imp.map(function(c){return '<li class="'+(c.p?'ok':'bad')+'">'+(c.p?'✓ ':'✗ ')+esc(c.l)+'</li>'}).join('');
+        var right=imp[0].p&&it.auto.every(function(c,ix){return c.re?true:rs2[ix]});
+        if(Z.round===1&&!seen){if(right)Z.score++;else Z.miss.push(x)}
+        seen=true;
+        $('#fb').innerHTML='<div class="fbk '+(right?'g':'b')+'"><b>'+(right?'✓ Ölçütleri karşıladın':'Bazı ölçütler eksik')+'</b></div><ul style="list-style:none;padding:0;margin:10px 0">'+rows+'</ul><div class="row"><button class="pill" id="rw" type="button">Cevabı düzelt</button></div><p style="margin:8px 0 4px"><b>Örnek cevap</b></p><div class="gtip" style="margin:0">'+esc(it.model)+'</div><p class="mut" style="font-size:14px;margin:8px 0">'+esc(it.w)+'</p><p style="margin:8px 0 4px"><b>Kendini kontrol et</b></p>'+it.self.map(function(t){return '<label style="display:block;margin:4px 0"><input type="checkbox"> '+esc(t)+'</label>'}).join('')+'<div class="row" style="margin-top:12px"><button class="pill p" id="nx">'+(Z.i+1>=Q.length?'Bitir':'Sonraki →')+'</button></div>';
+        $('#rw').onclick=function(){ta.disabled=false;$('#wk').disabled=false;$('#sk').disabled=false;$('#fb').innerHTML='';ta.focus()};
+        $('#nx').onclick=function(){Z.i++;draw()};
+      };
+    }else if(it.t==='gap'){
       var inp=$('#gi');
       function nn(x){return nz(String(x).replace(/-/g,' ')).replace(/[.\s]+$/,'').replace(/^£\s*/,'').replace(/\s+/g,' ')}
       function chk(){if(Z.ans)return;var v=inp.value.trim();if(!v)return;inp.disabled=true;$('#gc').disabled=true;done(it.a.some(function(a){return nn(a)===nn(v)}),it.a[0])}
@@ -1514,7 +1535,7 @@ function trQuiz(D,Q,cfg){
 function trErrors(miss){
   loadDraft('errors').then(function(v){
     v=v||{list:[]};if(!v.list)v.list=[];
-    miss.forEach(function(x){
+    miss.filter(function(x){return x.it.t!=='write'}).forEach(function(x){
       var it=x.it,d=x.d,id='d:'+d.id+':'+x.i,ex=null;
       v.list.forEach(function(e){if(e.id===id)ex=e});
       var e=ex||{id:id,auto:true,reason:''};
