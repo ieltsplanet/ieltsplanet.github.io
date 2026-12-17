@@ -396,3 +396,4 @@ body.inexam .solo{padding-left:18px;padding-right:28px}
 
 #b-reset{font-size:13px!important;opacity:.85}
 @media(max-width:820px){#b-reset{font-size:0!important;padding:2px 6px}#b-reset::first-letter{font-size:18px}}
+.tipbox ol{margin:8px 0 0;padding-left:22px;font-size:14px;line-height:1.5}
