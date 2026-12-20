@@ -1439,15 +1439,19 @@ function trOff(skill){
 function trLesson(D,d){
   var l=d.lesson;
   APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="#/train">← Alıştırmalar</a><span class="mut">'+esc(KINDS[d.skill].t)+'</span></div><div class="guide" style="margin-top:12px">'+GD.hero(d.t,d.d,SK.filter(function(s){return s[0]===d.skill})[0][2])+GD.sec(1,l.h)+GD.cards(l.pts)+(l.trap?GD.tip(l.trap):'')+'</div>'+trOff(d.skill)+
+  '<label class="mut" style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" id="tmr"'+(lsGet('ip:trtimer','')?' checked':'')+'> Süre sayacı (isteğe bağlı, her soru için kaç saniye sürdüğünü gösterir)</label>'+
   '<div class="row" style="margin-top:18px"><button class="pill p lg" id="go">Soruları çöz ('+d.items.length+')</button></div>';
-  $('#go').onclick=function(){trQuiz(D,d.items.map(function(it,i){return {d:d,it:it,i:i}}),{d:d,title:d.t,back:'#/train'})};
+  $('#go').onclick=function(){lsSet('ip:trtimer',$('#tmr').checked?'1':'');trQuiz(D,d.items.map(function(it,i){return {d:d,it:it,i:i}}),{d:d,title:d.t,back:'#/train'})};
 }
 function trRun(D,d){trLesson(D,d)}
 function trMix(D){
   var pr=trProg(),pool=D.filter(function(d){return pr[d.id]});if(!pool.length)pool=D;
-  var all=[];pool.forEach(function(d){d.items.forEach(function(it,i){all.push({d:d,it:it,i:i})})});
-  for(var k=all.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=all[k];all[k]=all[j];all[j]=t}
-  trQuiz(D,all.slice(0,8),{d:null,title:'Karışık tekrar',back:'#/train'});
+  function mk(L){var a=[];L.forEach(function(d){var o=pr[d.id],acc=1;if(o&&o.tot){acc=o.best/o.tot;var rc=o.mxr!=null?o.mxr:o.last/o.tot;acc=(acc+rc)/2}else acc=0.5;var w=(1+(1-Math.min(1,acc))*3)/d.items.length;d.items.forEach(function(it,i){a.push({d:d,it:it,i:i,w:w})})});return a}
+  var all=mk(pool),pick=[];
+  function draw(){var tw=all.reduce(function(a,x){return a+x.w},0),r=Math.random()*tw,k=0;for(;k<all.length-1;k++){r-=all[k].w;if(r<=0)break}pick.push(all.splice(k,1)[0])}
+  while(pick.length<8&&all.length)draw();
+  if(pick.length<8){all=mk(D.filter(function(d){return pool.indexOf(d)<0}));while(pick.length<8&&all.length)draw()}
+  trQuiz(D,pick,{d:null,title:'Karışık tekrar',back:'#/train'});
 }
 function trSay(txt){
   try{var u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';u.rate=0.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
@@ -1473,13 +1477,17 @@ function trQuiz(D,Q,cfg){
     else if(it.t==='gap')body='<div class="row"><input class="srch" id="gi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabın" style="flex:1"><button class="pill p" id="gc">Kontrol et</button></div>';
     else if(it.t==='tfng')body='<div class="qopts tri" id="qo">'+['TRUE','FALSE','NOT GIVEN'].map(function(o){return '<button type="button" class="qo" data-v="'+o+'"><span>'+o+'</span></button>'}).join('')+'</div>';
     else body='<div class="qopts" id="qo">'+it.o.map(function(o,j){return '<button type="button" class="qo" data-v="'+'ABCDEFG'[j]+'"><span class="qn">'+'ABCDEFG'[j]+'</span><span>'+esc(o)+'</span></button>'}).join('')+'</div>';
+    var cf=(it.t==='mcq'||it.t==='tfng')?'<div class="row" id="cf" style="margin:0 0 8px;gap:8px;align-items:center"><span class="mut" style="font-size:13px">Ne kadar eminsin? (isteğe bağlı)</span><button type="button" class="pill sm" data-c="sure">Eminim</button><button type="button" class="pill sm" data-c="unsure">Emin değilim</button></div>':'';
+    Z.t0=Date.now();Z.conf='';
     var au=it.say?'<div class="row" style="margin:0 0 10px">'+(tts?'<button class="pill p" id="pl" type="button">▶ Dinle</button><span class="mut" style="font-size:13px">İstediğin kadar dinleyebilirsin. Gerçek sınavda kayıt bir kez çalar.</span><button class="pill sm" id="sh" type="button">Metni göster</button>':'<span class="mut">Bu tarayıcıda ses yok. Metin aşağıda.</span>')+'</div>'+(tts?'<p class="mut" id="tx" style="display:none">'+esc(it.say)+'</p>':'<p class="mut" id="tx">'+esc(it.say)+'</p>'):'';
-    APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="'+cfg.back+'">← Çık</a><span class="mut">'+(Z.round>1?'Yanlışları tekrar · ':'')+'Soru '+(Z.i+1)+'/'+Q.length+'</span></div><div class="pbar" style="margin:12px 0"><i style="width:'+Math.round(Z.i/Q.length*100)+'%"></i></div>'+(cfg.d?'':'<p class="mut" style="margin:0 0 6px;font-size:13px">'+esc(d.t)+'</p>')+pass+'<div class="card qcard">'+au+'<div class="qp"><span class="qx">'+esc(it.q)+'</span></div>'+body+'<div id="fb"></div></div>';
+    APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="'+cfg.back+'">← Çık</a><span class="mut">'+(Z.round>1?'Yanlışları tekrar · ':'')+'Soru '+(Z.i+1)+'/'+Q.length+'</span></div><div class="pbar" style="margin:12px 0"><i style="width:'+Math.round(Z.i/Q.length*100)+'%"></i></div>'+(cfg.d?'':'<p class="mut" style="margin:0 0 6px;font-size:13px">'+esc(d.t)+'</p>')+pass+'<div class="card qcard">'+au+'<div class="qp"><span class="qx">'+esc(it.q)+'</span></div>'+cf+body+'<div id="fb"></div></div>';
+    $$('#cf button').forEach(function(b){b.onclick=function(){Z.conf=b.getAttribute('data-c');$$('#cf button').forEach(function(y){y.classList.toggle('p',y===b)})}});
     if(it.say&&tts){$('#pl').onclick=function(){trSay(it.say)};$('#sh').onclick=function(){$('#tx').style.display='block';this.style.display='none'};setTimeout(function(){trSay(it.say)},250)}
     function done(right,shown){
-      Z.ans=true;if(right){if(Z.round===1)Z.score++}else{if(Z.round===1)Z.miss.push(x)}
+      Z.ans=true;if(right){if(Z.round===1)Z.score++}else{if(Z.round===1){Z.miss.push(x);if(Z.conf==='sure'){x.sw=1;Z.sw=(Z.sw||0)+1}}}
+      var secs=Math.round((Date.now()-Z.t0)/1000),tm=lsGet('ip:trtimer','')?' <span class="mut" style="font-size:13px">· '+secs+' sn</span>':'',cn=(!right&&Z.conf==='sure')?'<p class="mut" style="margin:8px 0 0;font-size:14px">Emin olup yanlış yaptın. Asıl tuzak bu: bu konuyu dersten bir daha oku.</p>':(!right&&Z.conf==='unsure'?'<p class="mut" style="margin:8px 0 0;font-size:14px">Emin olmaman normal. Dersi bir daha oku, sonra yeniden dene.</p>':(right&&Z.conf==='unsure'?'<p class="mut" style="margin:8px 0 0;font-size:14px">Emin değildin ama doğru bildin. Nedenini kendine açıkla, kalıcılaşır.</p>':''));$$('#cf button').forEach(function(y){y.disabled=true});
       var tx=it.say&&tts?'<p class="mut" style="margin:8px 0 0;font-size:14px">Metin: “'+esc(it.say)+'”</p>':'';
-      $('#fb').innerHTML='<div class="fbk '+(right?'g':'b')+'"><b>'+(right?'✓ Doğru':'✗ Yanlış')+'</b>'+(right?'':' · Doğrusu: <b>'+esc(shown)+'</b>')+'</div><p style="margin:10px 0 0;font-size:15px">'+esc(it.w)+'</p>'+tx+'<div class="row" style="margin-top:12px"><button class="pill p" id="nx">'+(Z.i+1>=Q.length?'Bitir':'Sonraki →')+'</button></div>';
+      $('#fb').innerHTML='<div class="fbk '+(right?'g':'b')+'"><b>'+(right?'✓ Doğru':'✗ Yanlış')+'</b>'+(right?'':' · Doğrusu: <b>'+esc(shown)+'</b>')+tm+'</div><p style="margin:10px 0 0;font-size:15px">'+esc(it.w)+'</p>'+cn+tx+'<div class="row" style="margin-top:12px"><button class="pill p" id="nx">'+(Z.i+1>=Q.length?'Bitir':'Sonraki →')+'</button></div>';
       $('#nx').onclick=function(){Z.i++;draw()};$('#nx').focus();
     }
     if(it.t==='write'){
@@ -1520,12 +1528,12 @@ function trQuiz(D,Q,cfg){
   function fin(){
     if(Z.round===1&&!Z.saved){
       Z.saved=true;
-      if(cfg.d)trSave(cfg.d.id,Z.score,first);
+      if(cfg.d)trSave(cfg.d.id,Z.score,first);else{var pg=trProg(),ag={};Q.forEach(function(x){var a=ag[x.d.id]||(ag[x.d.id]={n:0,m:0});a.n++});Z.miss.forEach(function(x){ag[x.d.id].m++});Object.keys(ag).forEach(function(k){var o=pg[k];if(!o||!o.tot)return;o.mxr=1-ag[k].m/ag[k].n});saveDraft('train',pg)}
       saveAttempt({kind:'drill',week:cfg.title,score:Z.score,total:first,band:null,data:{}});
       if(U&&Z.miss.length)trErrors(Z.miss);
     }
     if(Z.miss.length&&Z.round===1){
-      APP.innerHTML='<h2>'+esc(cfg.title)+'</h2><div class="card"><div class="stat"><span class="mut">Skorun</span><b>'+Z.score+' / '+first+'</b></div><p>'+Z.miss.length+' soruyu yanlış yaptın. Şimdi bunları yeniden dene. Hatayı hemen düzeltmek, öğrenmenin en güçlü adımıdır.</p><div class="row"><button class="pill p" id="rt">Yanlışları tekrar dene ('+Z.miss.length+')</button><a class="pill" href="'+cfg.back+'">Şimdilik bitir</a></div></div>';
+      APP.innerHTML='<h2>'+esc(cfg.title)+'</h2><div class="card"><div class="stat"><span class="mut">Skorun</span><b>'+Z.score+' / '+first+'</b></div><p>'+Z.miss.length+' soruyu yanlış yaptın.'+(Z.sw?' Bunların '+Z.sw+' tanesinde emindin, onlar en çok dikkat isteyen tuzaklar.':'')+' Şimdi bunları yeniden dene. Hatayı hemen düzeltmek, öğrenmenin en güçlü adımıdır.</p><div class="row"><button class="pill p" id="rt">Yanlışları tekrar dene ('+Z.miss.length+')</button><a class="pill" href="'+cfg.back+'">Şimdilik bitir</a></div></div>';
       $('#rt').onclick=function(){Q=Z.miss.slice();Z.miss=[];Z.i=0;Z.round=2;draw()};
       return;
     }
@@ -1547,7 +1555,7 @@ function trErrors(miss){
       e.date=new Date().toLocaleDateString('tr-TR');e.sec='Alıştırma · '+KINDS[d.skill].t;e.kind='drill';e.week=d.id;e.n=x.i+1;
       e.type=d.t;e.gtype=it.t;e.qtext=it.q+(it.say?' (Metin: '+it.say+')':'');e.opts=it.o||null;e.ans=it.a;
       e.right=(it.t==='mcq'?it.a+'. '+it.o['ABCDEFG'.indexOf(it.a)]:Array.isArray(it.a)?it.a[0]:it.a)+' — '+it.w;
-      e.mine='(yanlış cevap)';e.pass=d.pass?d.pass.paras.join(' '):null;e.reps=0;e.due=isoDay();
+      e.mine='(yanlış cevap)';if(x.sw&&!e.reason)e.reason='Emin olup yanlış yaptım';e.pass=d.pass?d.pass.paras.join(' '):null;e.reps=0;e.due=isoDay();
       if(!ex)v.list.unshift(e);
     });
     saveDraft('errors',v);
