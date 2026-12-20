@@ -1,0 +1,485 @@
+{
+ "title": "Reading Test 3",
+ "minutes": 60,
+ "passages": [
+  {
+   "id": "p1",
+   "title": "Keeping food cold: the making of the cold chain",
+   "paras": [
+    {
+     "l": "A",
+     "t": "For most of history, people kept food from spoiling by changing it. Salting, drying, smoking and pickling all slow the growth of the organisms that cause decay, but each also alters flavour and texture. Fresh produce, milk and meat, by contrast, had to be consumed within a day or two of production, which meant that towns depended on farms within a short cart ride. Diets followed the seasons closely, and a household in winter might see almost no fresh fruit or green vegetables. The ability to keep food cold, and therefore fresh, over long distances and long periods was one of the quiet revolutions of the modern age, yet it arrived gradually and through a series of commercial experiments rather than a single invention."
+    },
+    {
+     "l": "B",
+     "t": "The first step was to move natural cold from where it was plentiful to where it was needed. In the early nineteenth century a Boston merchant named Frederic Tudor began cutting blocks of ice from frozen New England ponds and shipping them, packed in sawdust, to the Caribbean and later to India. Many of his contemporaries considered the scheme absurd, and Tudor himself spent years in debt before the trade became profitable. By the middle of the century, however, ice was being stored in purpose-built warehouses and delivered to homes and shops in many American cities. The business had a fundamental weakness: supply depended on the weather. A mild winter could leave warehouses half empty and push prices sharply upwards."
+    },
+    {
+     "l": "C",
+     "t": "Mechanical refrigeration offered a way out. An American engineer, Jacob Perkins, received a British patent in 1834 for a machine that cooled by compressing and then expanding a volatile liquid, and in the 1850s James Harrison built working ice-making equipment in Australia. The German engineer Carl von Linde later produced more efficient machines that used ammonia as the working fluid. Breweries became some of the earliest customers, since brewers could now control fermentation temperatures throughout the year instead of only in the cooler months. Early machines were large, noisy and dangerous, because ammonia is poisonous when it leaks, so they were confined to factories and warehouses rather than kitchens."
+    },
+    {
+     "l": "D",
+     "t": "Meat provided the strongest commercial argument for cold. In North America, Chicago meatpackers introduced insulated railway wagons cooled by ice, which allowed animals to be slaughtered at a central point and sent east as meat rather than as live cattle. In 1882 the steamship Dunedin carried a cargo of frozen mutton from New Zealand to Britain, and the meat arrived in edible condition. Within a few decades, refrigerated vessels were bringing beef from Argentina and lamb from New Zealand to European ports. Farmers in distant countries gained access to a large market, while consumers in Britain benefited from falling prices. Not everyone gained, however: British livestock producers complained that imports undercut them, and early frozen meat was often regarded as inferior to fresh."
+    },
+    {
+     "l": "E",
+     "t": "Freezing, as opposed to chilling, took longer to win public acceptance. In the 1920s the American inventor Clarence Birdseye, having observed in Labrador that fish frozen rapidly in extremely cold air kept their texture when thawed, developed a method of freezing food quickly between chilled metal plates. Slow freezing allows large ice crystals to form and rupture the cells of the food, whereas rapid freezing produces tiny crystals that cause far less damage. Even so, frozen products spread slowly, because shops lacked freezer cabinets and most households lacked anywhere to keep the packages. Domestic refrigerators became common in the United States during the 1930s and 1940s, and in much of Europe only after the Second World War. Only then could the supermarket, with its chilled displays and weekly shopping habits, become the normal way to buy food."
+    },
+    {
+     "l": "F",
+     "t": "Today the cold chain describes the unbroken series of refrigerated stages, namely storage, transport, wholesale and retail, through which perishable goods pass. A single failure, such as a lorry with a faulty cooling unit or a pallet left in the sun on an airport apron, can spoil an entire consignment. The chain is also unevenly distributed. In many low-income regions, farmers have no cold storage near their fields, and a considerable proportion of fruit, vegetables and dairy products is lost before it reaches a market. Meanwhile, refrigeration itself carries environmental costs. Early refrigerants known as CFCs damaged the ozone layer and were phased out under the Montreal Protocol of 1987, but their replacements, the HFCs, are powerful greenhouse gases, and cooling consumes a large share of the world's electricity. Some researchers are therefore testing solar-powered cold rooms that smallholders can share, which would cut losses without adding to demand on the grid."
+    }
+   ],
+   "groups": [
+    {
+     "type": "tfng",
+     "from": 1,
+     "to": 6,
+     "instr": "Do the following statements agree with the information given in the passage? Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if there is no information on this.",
+     "items": [
+      {
+       "n": 1,
+       "q": "Some traditional methods of preserving food changed how the food tasted.",
+       "a": "TRUE"
+      },
+      {
+       "n": 2,
+       "q": "Frederic Tudor's ice trade made a profit from its first years.",
+       "a": "FALSE"
+      },
+      {
+       "n": 3,
+       "q": "James Harrison's equipment was later copied by engineers in Germany.",
+       "a": "NOT GIVEN"
+      },
+      {
+       "n": 4,
+       "q": "Brewers were among the first people to buy mechanical refrigeration equipment.",
+       "a": "TRUE"
+      },
+      {
+       "n": 5,
+       "q": "Chicago meatpackers sent live cattle to the east in refrigerated wagons.",
+       "a": "FALSE"
+      },
+      {
+       "n": 6,
+       "q": "Clarence Birdseye was the first person to freeze fish commercially.",
+       "a": "NOT GIVEN"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 7,
+     "to": 10,
+     "instr": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+     "items": [
+      {
+       "n": 7,
+       "q": "Tudor's ice was shipped to the Caribbean packed in ______.",
+       "a": [
+        "sawdust",
+        "saw dust"
+       ]
+      },
+      {
+       "n": 8,
+       "q": "A mild winter could leave ice warehouses half empty and push ______ sharply upwards.",
+       "a": [
+        "prices"
+       ]
+      },
+      {
+       "n": 9,
+       "q": "Slow freezing allows large ice ______ to form and rupture the cells of the food.",
+       "a": [
+        "crystals"
+       ]
+      },
+      {
+       "n": 10,
+       "q": "A lorry with a faulty cooling unit can spoil an entire ______.",
+       "a": [
+        "consignment"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 11,
+     "to": 13,
+     "instr": "Choose the correct letter, A, B, C or D.",
+     "items": [
+      {
+       "n": 11,
+       "q": "What was the main weakness of the natural ice trade?",
+       "o": [
+        "Ice melted before ships could reach their destinations.",
+        "The amount of ice available varied with the weather.",
+        "Ice was too expensive for ordinary households.",
+        "Few merchants were willing to invest in it."
+       ],
+       "a": "B"
+      },
+      {
+       "n": 12,
+       "q": "Why were the first mechanical refrigeration machines not used in kitchens?",
+       "o": [
+        "They could not cool anything below freezing point.",
+        "Breweries had bought all of the machines produced.",
+        "They were large and potentially hazardous.",
+        "Ammonia was too costly to obtain in large amounts."
+       ],
+       "a": "C"
+      },
+      {
+       "n": 13,
+       "q": "What is the writer's main point in paragraph F?",
+       "o": [
+        "The environmental damage caused by refrigeration outweighs its benefits.",
+        "The cold chain's benefits are unevenly shared and cooling has environmental costs.",
+        "Solar-powered cold rooms have solved the problem of food loss.",
+        "Most failures in the cold chain are caused by airport delays."
+       ],
+       "a": "B"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "The ocean as the planet's heat store",
+   "paras": [
+    {
+     "l": "A",
+     "t": "Seawater covers about seven-tenths of the planet's surface, and its capacity to hold heat is far greater than that of the air above it. Water needs a great deal of energy to rise by a single degree, and the uppermost few metres of the ocean already contain as much heat as the entire atmosphere. As a result, the oceans have taken up the large majority of the extra energy retained by the Earth since the industrial era, probably about nine-tenths of it. This absorption has acted as a buffer, so that the air has warmed far less than it otherwise would. The heat has not disappeared, however. It has been moved to places where it is harder to see, and it is now changing the sea itself."
+    },
+    {
+     "l": "B",
+     "t": "Knowing how much heat the ocean holds depends on measuring it, and for most of the twentieth century this was done badly. Temperature readings came from ships, which sail along established trade routes, so large areas of ocean, particularly in the Southern Hemisphere and at depth, were barely sampled. The situation changed in the early 2000s with the Argo programme, in which roughly four thousand autonomous floats drift through the oceans. Each float sinks to about a thousand metres, descends further to around two thousand metres, and then rises to the surface, recording temperature and salinity on the way up. It transmits the readings to a satellite and repeats the cycle about every ten days. Argo gave researchers their first near-global picture of ocean heat content. Its limits are real, however: most floats cannot sample below two thousand metres, and sea ice makes work in polar regions difficult."
+    },
+    {
+     "l": "C",
+     "t": "Heat stored in the ocean raises sea level because water expands as it warms. This thermal expansion works alongside the addition of water from melting glaciers and ice sheets, and separating the two contributions is a significant scientific task. Satellites that measure the height of the sea surface can be paired with others that detect tiny changes in the Earth's gravity field. The gravity measurements reveal how much extra mass has been added to the ocean from land ice, and subtracting this from the total rise leaves the share due to expansion. The relative importance of the two causes has not stayed constant. As ice loss has accelerated, melting has come to account for a growing proportion of the increase."
+    },
+    {
+     "l": "D",
+     "t": "The ocean also moves heat around. In the North Atlantic, cold, salty surface water becomes dense enough to sink and then flows southwards at depth, drawing warmer surface water northwards to replace it. This overturning circulation is often credited with keeping north-western Europe milder than other regions at similar latitudes. Since 2004, a line of instruments anchored across the Atlantic at about 26 degrees north has measured the flow continuously. The record shows large swings from year to year, and it is still too short for researchers to agree on whether a long-term weakening has begun. Computer models suggest that fresh water from melting ice could reduce the density of surface water and slow its sinking, but the models differ on how soon this might matter."
+    },
+    {
+     "l": "E",
+     "t": "Warming does not occur evenly, and periods of exceptional local heat are known as marine heatwaves. Researchers usually define one as a spell of unusually warm water lasting at least five days. Their effects can be severe. Off Western Australia, a heatwave in 2011 was followed by the loss of much of the kelp forest along part of the coast, and prolonged heat in the north-eastern Pacific between 2013 and 2016 disrupted food webs there. Reef-building corals are especially vulnerable, since they expel the algae that live in their tissues when water becomes too warm, a process called coral bleaching. Warm water also holds less dissolved oxygen than cool water, so animals can face heat and oxygen shortage at the same time."
+    },
+    {
+     "l": "F",
+     "t": "The ocean's role in the carbon cycle adds a further complication. It absorbs roughly a quarter of the carbon dioxide that human activity releases, which has slowed the rise of the gas in the air. Once dissolved, however, carbon dioxide reacts with water to form carbonic acid, and the average acidity of surface seawater has risen by about thirty per cent since the pre-industrial period. Animals that build shells, such as oysters and tiny swimming snails called pteropods, find it harder to form their shells in more acidic water. Warming also reduces how much gas water can hold, so a warmer ocean will probably absorb a smaller share of future emissions. Finally, because heat penetrating the deep ocean is released only slowly, climate scientists often say that the deep ocean has a long memory: even if emissions stopped tomorrow, sea level would continue to rise for centuries."
+    }
+   ],
+   "groups": [
+    {
+     "type": "match",
+     "from": 14,
+     "to": 18,
+     "instr": "The passage has six paragraphs, A-F. Which paragraph contains the following information? You may use any letter more than once.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "items": [
+      {
+       "n": 14,
+       "q": "a description of how scientists work out how much of sea-level rise is due to one particular cause",
+       "a": "C"
+      },
+      {
+       "n": 15,
+       "q": "a reference to the limited depth range of a modern monitoring system",
+       "a": "B"
+      },
+      {
+       "n": 16,
+       "q": "a comparison between the heat held by the top layer of the sea and by the air",
+       "a": "A"
+      },
+      {
+       "n": 17,
+       "q": "the minimum length of time that defines an unusually warm spell in the sea",
+       "a": "E"
+      },
+      {
+       "n": 18,
+       "q": "a reason why the sea may take up less carbon dioxide in future",
+       "a": "F"
+      }
+     ]
+    },
+    {
+     "type": "tfng",
+     "from": 19,
+     "to": 22,
+     "instr": "Do the following statements agree with the information given in the passage? Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if there is no information on this.",
+     "items": [
+      {
+       "n": 19,
+       "q": "Temperature readings taken from ships before the 2000s were concentrated along trade routes.",
+       "a": "TRUE"
+      },
+      {
+       "n": 20,
+       "q": "Argo floats send their data to a satellite every day.",
+       "a": "FALSE"
+      },
+      {
+       "n": 21,
+       "q": "Researchers have agreed that the Atlantic overturning circulation has weakened since 2004.",
+       "a": "FALSE"
+      },
+      {
+       "n": 22,
+       "q": "The kelp forests off Western Australia have recovered fully since 2011.",
+       "a": "NOT GIVEN"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 23,
+     "to": 26,
+     "instr": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+     "pre": "The oceans have absorbed most of the extra heat trapped by greenhouse gases, which has raised sea level in two ways: the water itself undergoes (23) ______, and melting land ice adds extra water. Unusually warm spells called marine heatwaves cause coral (24) ______ and damage kelp forests. Meanwhile, the carbon dioxide that the ocean absorbs forms (25) ______, which makes seawater more acidic. Because the deep ocean releases heat so slowly, it is said to have a long (26) ______.",
+     "items": [
+      {
+       "n": 23,
+       "q": "(23) ______",
+       "a": [
+        "thermal expansion",
+        "expansion"
+       ]
+      },
+      {
+       "n": 24,
+       "q": "(24) ______",
+       "a": [
+        "bleaching"
+       ]
+      },
+      {
+       "n": 25,
+       "q": "(25) ______",
+       "a": [
+        "carbonic acid"
+       ]
+      },
+      {
+       "n": 26,
+       "q": "(26) ______",
+       "a": [
+        "memory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Why struggling can help us learn",
+   "paras": [
+    {
+     "l": "A",
+     "t": "Most students prepare for examinations by reading their notes again and marking important lines with a highlighter. These habits feel productive, because material that has been read several times becomes familiar and easy to recognise. Cognitive psychologists have argued for decades that this feeling is misleading. In the 1990s Robert Bjork introduced the term \"desirable difficulties\" for study conditions that make progress seem slower in the short term but produce stronger long-term retention. Underlying the idea is a distinction between performance and learning: what a person can do at the end of a study session is an unreliable guide to what they will remember a month later."
+    },
+    {
+     "l": "B",
+     "t": "The first systematic evidence came from Hermann Ebbinghaus, who in the 1880s memorised lists of meaningless syllables and tested himself at intervals. He found that forgetting is steepest soon after learning and then slows. He also noticed that the same amount of study was more effective when it was divided across several days than when it was packed into a single sitting. Later experiments have confirmed this spacing effect with many kinds of material and age groups. One explanation is that each time a memory has begun to fade, the effort of retrieving it again strengthens it. Cramming, by contrast, can carry a student through tomorrow's test while leaving almost nothing for next month."
+    },
+    {
+     "l": "C",
+     "t": "A second finding concerns the act of recalling itself. In a well-known experiment published in 2006, Henry Roediger and Jeffrey Karpicke asked students to study short prose passages. One group read a passage several times. Another group read it once and then wrote down as much as they could remember without looking. When tested five minutes later, the re-readers did better, and they were also more confident of their knowledge. A week later, however, the group that had practised recall remembered considerably more. The result suggests that retrieval is not merely a way of measuring memory but a way of changing it, and later studies indicate that even unsuccessful attempts help, provided the correct answer is shown afterwards."
+    },
+    {
+     "l": "D",
+     "t": "A third technique is interleaving, in which different kinds of problem are mixed together rather than practised in separate blocks. In an experiment by Doug Rohrer and Kelli Taylor, students learned to calculate the volumes of several geometric solids. Those who practised one solid at a time scored well during practice, whereas those who mixed the problem types made more errors. A week later, though, the position was reversed, and the mixed-practice group achieved far higher test scores. The researchers proposed that blocked practice lets students apply the method they have just used without thinking, whereas mixed practice forces them to decide which method each problem requires, which is precisely what an examination demands."
+    },
+    {
+     "l": "E",
+     "t": "Given such evidence, it is striking how seldom students adopt these methods. It is easy to understand why. Techniques that feel effortful give an impression of slow progress, and learners tend to read this impression as a sign that the technique is not working, an error sometimes called the illusion of fluency. In a review published in 2013, John Dunlosky and his colleagues compared ten popular study techniques. They rated practice testing and spaced study as highly useful, but gave highlighting and re-reading a low rating. Teachers are not immune to the same misjudgment, since lessons in which pupils struggle can look to parents and inspectors like lessons that have gone badly."
+    },
+    {
+     "l": "F",
+     "t": "Not every difficulty is desirable, however. A task that lies far beyond a learner's current knowledge produces frustration, not learning. Novices in particular benefit from worked examples and explicit guidance, because their limited working memory is easily overloaded. As expertise grows, the same guidance becomes unnecessary and can even get in the way, a pattern that researchers call the expertise reversal effect. The challenge for teachers is to pitch the difficulty at the edge of what students can currently do, and to provide feedback quickly enough that mistakes are corrected rather than rehearsed."
+    },
+    {
+     "l": "G",
+     "t": "Several schools have now built these ideas into their routines, for example by opening lessons with short, low-stakes quizzes on earlier topics and by setting homework that revisits material from previous weeks. Reports of improvement are encouraging, but most come from small projects, and controlled trials in ordinary classrooms remain much scarcer than laboratory studies. The sensible conclusion is to introduce the methods gradually and to measure their effects, instead of reorganising whole curricula at once. Students are also more likely to persist with demanding methods if teachers explain at the outset why they feel harder, since otherwise the discomfort itself may persuade learners to abandon exactly the techniques that serve them best."
+    }
+   ],
+   "groups": [
+    {
+     "type": "headings",
+     "from": 27,
+     "to": 32,
+     "instr": "The passage has seven paragraphs, A-G. Choose the correct heading for paragraphs B-G from the list of headings below. There are more headings than paragraphs, so you will not use all of them.",
+     "headings": [
+      {
+       "id": "i",
+       "t": "The risks of testing students too often"
+      },
+      {
+       "id": "ii",
+       "t": "Timing: an old discovery about when to study"
+      },
+      {
+       "id": "iii",
+       "t": "Recalling information as a way of strengthening it"
+      },
+      {
+       "id": "iv",
+       "t": "Why mixed practice outperforms repetition of one type"
+      },
+      {
+       "id": "v",
+       "t": "Learners' confidence in the wrong techniques"
+      },
+      {
+       "id": "vi",
+       "t": "When struggle stops being useful"
+      },
+      {
+       "id": "vii",
+       "t": "Putting the findings into practice, with caution"
+      },
+      {
+       "id": "viii",
+       "t": "The decline of traditional examinations"
+      },
+      {
+       "id": "ix",
+       "t": "A teaching method rejected by researchers"
+      }
+     ],
+     "items": [
+      {
+       "n": 27,
+       "p": "B",
+       "a": "ii"
+      },
+      {
+       "n": 28,
+       "p": "C",
+       "a": "iii"
+      },
+      {
+       "n": 29,
+       "p": "D",
+       "a": "iv"
+      },
+      {
+       "n": 30,
+       "p": "E",
+       "a": "v"
+      },
+      {
+       "n": 31,
+       "p": "F",
+       "a": "vi"
+      },
+      {
+       "n": 32,
+       "p": "G",
+       "a": "vii"
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 33,
+     "to": 36,
+     "instr": "Choose the correct letter, A, B, C or D.",
+     "items": [
+      {
+       "n": 33,
+       "q": "According to paragraph B, why may spaced study work better than cramming?",
+       "o": [
+        "Students have more time to rest between sessions.",
+        "Retrieving a fading memory again makes it stronger.",
+        "It prevents forgetting from slowing down after the first day.",
+        "It allows students to cover a larger amount of material."
+       ],
+       "a": "B"
+      },
+      {
+       "n": 34,
+       "q": "What did the experiment described in paragraph C show?",
+       "o": [
+        "Students who re-read a passage remembered more at both test times.",
+        "Students who practised recall did better soon afterwards but worse after a week.",
+        "Students who re-read did better soon afterwards, but those who practised recall did better after a week.",
+        "Both groups remembered the passage equally well after a week."
+       ],
+       "a": "C"
+      },
+      {
+       "n": 35,
+       "q": "Why does the writer describe the mathematics experiment in paragraph D?",
+       "o": [
+        "To show that blocked practice is of no use to students.",
+        "To show that methods which look less effective during practice can lead to better results later.",
+        "To suggest that students find geometry harder than other subjects.",
+        "To prove that mixed practice is easier than blocked practice."
+       ],
+       "a": "B"
+      },
+      {
+       "n": 36,
+       "q": "What does the writer say about novices in paragraph F?",
+       "o": [
+        "They should be kept away from difficult tasks altogether.",
+        "They are helped more by detailed guidance than experienced learners are.",
+        "They should be taught using interleaved practice only.",
+        "They make fewer mistakes than experts when given feedback."
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "ynng",
+     "from": 37,
+     "to": 40,
+     "instr": "Do the following statements agree with the views of the writer? Choose YES if the statement agrees with the views of the writer, NO if it contradicts the views of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "items": [
+      {
+       "n": 37,
+       "q": "It is understandable that students favour techniques which make material feel familiar.",
+       "a": "YES"
+      },
+      {
+       "n": 38,
+       "q": "Any kind of difficulty will improve learning if it is applied consistently.",
+       "a": "NO"
+      },
+      {
+       "n": 39,
+       "q": "Students are more likely to keep using demanding methods if teachers explain why they feel harder.",
+       "a": "YES"
+      },
+      {
+       "n": 40,
+       "q": "Teachers should receive additional training in cognitive psychology.",
+       "a": "NOT GIVEN"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

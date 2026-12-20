@@ -1,0 +1,58 @@
+{
+ "task1": {
+  "minutes": 20,
+  "minWords": 150,
+  "prompt": "The chart below shows the percentage of electricity generated from renewable sources in five countries in 2010 and in 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "note": "Practice data, invented for this exercise.",
+  "chart": {
+   "type": "bar",
+   "title": "Share of electricity from renewable sources, 2010 and 2020",
+   "unit": "% of total electricity",
+   "categories": [
+    "Norland",
+    "Verdia",
+    "Kestrel",
+    "Amberg",
+    "Solvik"
+   ],
+   "series": [
+    {
+     "name": "2010",
+     "values": [
+      45,
+      22,
+      10,
+      31,
+      5
+     ]
+    },
+    {
+     "name": "2020",
+     "values": [
+      62,
+      41,
+      28,
+      33,
+      19
+     ]
+    }
+   ]
+  }
+ },
+ "task2": [
+  {
+   "id": "t2a",
+   "minutes": 40,
+   "minWords": 250,
+   "prompt": "Some people believe that children should learn mainly through group activities at school, while others think individual study is more effective. Discuss both views and give your own opinion.",
+   "hint": "Discussion essay. Give each view its own paragraph, then state your opinion clearly in the introduction and conclusion."
+  },
+  {
+   "id": "t2b",
+   "minutes": 40,
+   "minWords": 250,
+   "prompt": "In many cities, the amount of household food waste is growing every year. What problems does this cause, and what measures could be taken to reduce it?",
+   "hint": "Problem-solution essay. Cover causes/effects briefly, then give two or three realistic solutions with examples."
+  }
+ ]
+}

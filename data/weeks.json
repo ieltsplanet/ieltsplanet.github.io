@@ -5,5 +5,17 @@
   "dates": "14-20 Aralık 2026",
   "base": "data/week-01/",
   "start": "2026-12-14"
+ },
+ {
+  "id": "set-02",
+  "title": "Deneme Seti 2",
+  "dates": "Yeni set",
+  "base": "data/set-02/"
+ },
+ {
+  "id": "set-03",
+  "title": "Deneme Seti 3",
+  "dates": "Yeni set",
+  "base": "data/set-03/"
  }
 ]

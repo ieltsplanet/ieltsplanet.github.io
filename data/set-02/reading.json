@@ -1,0 +1,484 @@
+{
+ "title": "Reading Test 2",
+ "minutes": 60,
+ "passages": [
+  {
+   "id": "p1",
+   "title": "The bicycle and the changing world",
+   "paras": [
+    {
+     "l": "A",
+     "t": "The bicycle has a longer history than most people assume. In 1817 a German official, Karl von Drais, built a wooden two-wheeled machine that riders propelled by pushing their feet against the ground. It had no pedals, and it remained a curiosity for the wealthy. Pedals attached directly to the front wheel appeared in France in the 1860s, but the iron-rimmed machines that resulted were so uncomfortable on rough streets that they were nicknamed 'boneshakers'. The next design, the high-wheeler, carried its rider far above the ground on an enormous front wheel. It was fast, yet a sudden stop could throw the cyclist headlong over the handlebars, and it was ridden mainly by young, athletic men."
+    },
+    {
+     "l": "B",
+     "t": "The decisive change came in the 1880s with the so-called safety bicycle. It had two wheels of roughly equal size, and a chain connected the pedals to the rear wheel, which meant that the rider could sit low and stay in control. Within a few years the invention of the pneumatic tyre, a rubber tube filled with air, removed most of the vibration that had made earlier models so punishing. Manufacturers adopted mass-production methods, prices fell, and in the 1890s the bicycle moved from being an expensive sport to an affordable tool. Skilled workers could now buy one with a few months' savings, something that had never been possible with a horse."
+    },
+    {
+     "l": "C",
+     "t": "The effects on everyday life were considerable. Before the bicycle, most people in industrial towns lived within walking distance of their employment, because trams and trains were either costly or did not run to the right places. A bicycle allowed a worker to live several kilometres from the factory, in cleaner and cheaper surroundings, and it also widened the circle of people whom a young person might meet. Historians have suggested that this growth in mobility helped to loosen the isolation of small villages, although the evidence for this is stronger for some countries than for others."
+    },
+    {
+     "l": "D",
+     "t": "Women benefited in particular. A woman on a bicycle could travel alone, without a chaperone and without depending on a male relative to harness a horse. Campaigners for women's rights welcomed the machine as a symbol of independence, and cycling encouraged practical changes in dress, with shorter skirts and divided garments replacing the long, heavy clothing that was dangerous near the chain. Critics complained that such behaviour was unladylike, but the habit spread quickly, and within a decade few people found the sight of a female cyclist remarkable."
+    },
+    {
+     "l": "E",
+     "t": "Cyclists also changed the landscape. Roads in the 1890s were mostly dirt or loose stone, and in the United States organisations of cyclists led what became known as the Good Roads Movement, lobbying governments to pave main routes. Their campaign took place before motor vehicles were common, and it was the motorists who later enjoyed many of the results. The industry had other legacies. Making a bicycle required precision parts such as ball bearings, light steel tubing and spoked wheels, and the workshops that produced them trained a generation of mechanics. Several pioneers of the motor car and the aeroplane began in the bicycle trade, among them the Wright brothers, who built and repaired bicycles in Ohio before they constructed their first aircraft."
+    },
+    {
+     "l": "F",
+     "t": "After the Second World War, cheap cars pushed the bicycle to the margins of transport in many wealthy countries, even though it remained essential in much of Asia and Africa. In the Netherlands the picture changed in the 1970s. Public anger about the deaths of children in road accidents, combined with a sharp rise in oil prices, led to campaigns for safer streets, and the government began to build separate cycle paths. Today, bicycle-sharing schemes and electric bicycles are attracting new users in cities across the world. The Dutch experience suggests that what matters most is not the enthusiasm of individual cyclists but whether ordinary people feel safe on the road. Cities that build protected lanes tend to see far more cycling than those that merely encourage it, and the bicycle's second century may well depend on that lesson, which planners have been slow to learn."
+    }
+   ],
+   "groups": [
+    {
+     "type": "tfng",
+     "from": 1,
+     "to": 6,
+     "instr": "Do the following statements agree with the information given in the passage? Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if there is no information on this.",
+     "items": [
+      {
+       "n": 1,
+       "q": "The earliest bicycle-like machine had no pedals.",
+       "a": "TRUE"
+      },
+      {
+       "n": 2,
+       "q": "The first pedal-driven bicycles were praised for their comfort on rough streets.",
+       "a": "FALSE"
+      },
+      {
+       "n": 3,
+       "q": "By the 1890s many skilled workers could afford to buy a bicycle.",
+       "a": "TRUE"
+      },
+      {
+       "n": 4,
+       "q": "Cycling clubs in the 1890s were more popular in Britain than in the United States.",
+       "a": "NOT GIVEN"
+      },
+      {
+       "n": 5,
+       "q": "Cyclists' campaigns for better roads began after motor vehicles had become common.",
+       "a": "FALSE"
+      },
+      {
+       "n": 6,
+       "q": "The Wright brothers sold more bicycles than they built aircraft.",
+       "a": "NOT GIVEN"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 7,
+     "to": 10,
+     "instr": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+     "items": [
+      {
+       "n": 7,
+       "q": "In a safety bicycle, the rear wheel is driven by a ______ connected to the pedals.",
+       "a": [
+        "chain"
+       ]
+      },
+      {
+       "n": 8,
+       "q": "The introduction of the ______ tyre removed most of the vibration of earlier bicycles.",
+       "a": [
+        "pneumatic"
+       ]
+      },
+      {
+       "n": 9,
+       "q": "In the United States, cyclists lobbied for paved roads as part of the Good Roads ______.",
+       "a": [
+        "movement"
+       ]
+      },
+      {
+       "n": 10,
+       "q": "In the 1970s, Dutch campaigners were angered by the deaths of ______ in road accidents.",
+       "a": [
+        "children"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 11,
+     "to": 13,
+     "instr": "Choose the correct letter, A, B, C or D.",
+     "items": [
+      {
+       "n": 11,
+       "q": "What does the writer say about the bicycle and the place where workers lived?",
+       "o": [
+        "It forced workers to move closer to their factories.",
+        "It allowed workers to live further from their workplaces.",
+        "It made trams and trains unnecessary.",
+        "It encouraged workers to move into larger towns."
+       ],
+       "a": "B"
+      },
+      {
+       "n": 12,
+       "q": "Why does the writer mention the Wright brothers?",
+       "o": [
+        "To show that cycling inspired the first flights.",
+        "To suggest that they were the best-known cyclists of their time.",
+        "To illustrate that bicycle makers often campaigned for better roads.",
+        "To give an example of people who moved from the bicycle trade into other forms of transport."
+       ],
+       "a": "D"
+      },
+      {
+       "n": 13,
+       "q": "What lesson does the writer draw from the Dutch experience?",
+       "o": [
+        "People cycle more when they feel safe on the road.",
+        "Rising oil prices are the main reason for the growth of cycling.",
+        "Electric bicycles are essential to the future of cycling.",
+        "Governments should discourage the use of cars."
+       ],
+       "a": "A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "The partnership beneath the waves",
+   "paras": [
+    {
+     "l": "A",
+     "t": "Coral reefs cover less than one per cent of the ocean floor, yet they shelter roughly a quarter of all marine species, which is why they are often compared to rainforests. They also protect coastlines by absorbing the force of waves, and they support fisheries and tourism on which millions of people depend. A reef is the work of coral polyps, tiny animals that are closely related to jellyfish and sea anemones. Each polyp secretes a hard skeleton of calcium carbonate, and over centuries the accumulated skeletons of countless generations build structures, some of them large enough to be seen from space. The oldest living reefs in existence today have been growing for thousands of years."
+    },
+    {
+     "l": "B",
+     "t": "Reef-building corals cannot do this alone. Their tissues contain microscopic algae known as zooxanthellae, and the relationship between the two is one of the best-known partnerships in biology. The algae use sunlight to make sugars, most of which they pass to the coral, while the coral provides shelter and the chemical compounds the algae need. Although polyps also catch drifting plankton with their tentacles at night, the sugars supplied by the algae account for the greater part of their energy. This dependence explains why reef-building corals are found mainly in shallow, clear, sunlit water, and why most of them thrive only within a narrow band of warm temperatures, broadly between 23 and 29 degrees Celsius. The algae are also responsible for the rich colours of a healthy reef."
+    },
+    {
+     "l": "C",
+     "t": "The partnership is fragile. When the water remains unusually warm for several weeks, the algae begin to produce harmful compounds as a result of heat stress, and the coral responds by expelling them. Without its algae a coral loses its colour and appears white, because its transparent tissue reveals the skeleton beneath, hence the term bleaching. A bleached coral is not necessarily dead. If temperatures fall quickly enough, algae can return and the colony recovers. If the stress continues, however, the coral starves, and the dead skeleton is soon overgrown by seaweed, which makes it harder for new corals to settle."
+    },
+    {
+     "l": "D",
+     "t": "Mass bleaching was rare before the 1980s, but it has become far more frequent as the oceans have warmed. Australia's Great Barrier Reef, for example, has suffered several widespread events since the late 1990s, some of them in successive years. The interval between events matters as much as their severity. Fast-growing branching corals may regrow within about a decade, whereas slower, boulder-shaped species need much longer, and a reef that is struck again before it has recovered may be unable to rebuild. The shorter the gap between marine heatwaves, the lower the chances of recovery, and for the most vulnerable reefs the margin for error is already very small."
+    },
+    {
+     "l": "E",
+     "t": "Not every coral reacts in the same way, and this variation has encouraged some hope. Certain colonies host types of algae that cope better with unusually high temperatures, and corals in naturally hot seas, such as parts of the Persian Gulf, tolerate conditions that would kill their relatives elsewhere. Researchers are therefore experimenting with selective breeding and with moving heat-tolerant colonies to threatened reefs, an approach sometimes called assisted evolution. Others focus on the pressures that can be reduced locally. Pollution, overfishing and the runoff of fertiliser from farmland all weaken reefs, and protecting the herbivorous fish that graze on seaweed gives young corals room to grow. Such measures cannot prevent bleaching, but they may improve a reef's chances of recovering from it."
+    },
+    {
+     "l": "F",
+     "t": "Most scientists nonetheless agree that these interventions are, at best, a way of buying time. Breeding programmes are small compared with the size of the world's reefs, and heat tolerance may come at a cost, such as slower growth. A 2018 report by the Intergovernmental Panel on Climate Change estimated that, if warming reached 1.5 degrees Celsius above pre-industrial levels, between 70 and 90 per cent of warm-water reefs would be lost, and that at 2 degrees virtually all of them would disappear. Whatever else is done, the future of reefs depends chiefly on how quickly greenhouse gas emissions are reduced."
+    }
+   ],
+   "groups": [
+    {
+     "type": "tfng",
+     "from": 14,
+     "to": 18,
+     "instr": "Do the following statements agree with the information given in the passage? Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if there is no information on this.",
+     "items": [
+      {
+       "n": 14,
+       "q": "Coral polyps are closely related to jellyfish.",
+       "a": "TRUE"
+      },
+      {
+       "n": 15,
+       "q": "Reef-building corals obtain all of their energy from their algae.",
+       "a": "FALSE"
+      },
+      {
+       "n": 16,
+       "q": "A coral that has bleached has necessarily died.",
+       "a": "FALSE"
+      },
+      {
+       "n": 17,
+       "q": "The Great Barrier Reef has suffered more mass bleaching events than any other reef.",
+       "a": "NOT GIVEN"
+      },
+      {
+       "n": 18,
+       "q": "Corals in some naturally hot seas can survive conditions that would kill corals elsewhere.",
+       "a": "TRUE"
+      }
+     ]
+    },
+    {
+     "type": "match",
+     "from": 19,
+     "to": 22,
+     "instr": "The passage has six paragraphs, A-F. Which paragraph contains the following information? You may use any letter more than once.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "items": [
+      {
+       "n": 19,
+       "q": "an explanation of why reef-building corals are found mainly in shallow water",
+       "a": "B"
+      },
+      {
+       "n": 20,
+       "q": "a description of what a coral does with its algae when it is stressed by heat",
+       "a": "C"
+      },
+      {
+       "n": 21,
+       "q": "an estimate of how long some corals may need to regrow",
+       "a": "D"
+      },
+      {
+       "n": 22,
+       "q": "a prediction about how much reef would be lost at different levels of warming",
+       "a": "F"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 23,
+     "to": 26,
+     "instr": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+     "pre": "Corals build reefs by secreting a skeleton of (23) ______ . They depend on algae living in their tissues, which supply them with sugars. If the water stays too warm, the coral expels the algae and turns white, a process known as (24) ______ . Some colonies host algae that cope better with unusually high (25) ______ , which gives researchers a basis for selective breeding. Reducing local pressures such as pollution and (26) ______ may also help reefs to recover.",
+     "items": [
+      {
+       "n": 23,
+       "q": "(23) ______",
+       "a": [
+        "calcium carbonate"
+       ]
+      },
+      {
+       "n": 24,
+       "q": "(24) ______",
+       "a": [
+        "bleaching"
+       ]
+      },
+      {
+       "n": 25,
+       "q": "(25) ______",
+       "a": [
+        "temperatures",
+        "temperature"
+       ]
+      },
+      {
+       "n": 26,
+       "q": "(26) ______",
+       "a": [
+        "overfishing"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "Keeping languages alive",
+   "paras": [
+    {
+     "l": "A",
+     "t": "Linguists generally estimate that around seven thousand languages are spoken in the world today, but they are distributed very unevenly. A handful, such as Mandarin and Spanish, have hundreds of millions of speakers, while many others have fewer than a thousand. A frequently quoted projection holds that roughly half of all languages could fall silent by the end of this century. Such figures deserve caution, since they rest on assumptions about how quickly communities will change their habits, yet few specialists doubt the general direction. What disappears with a language is not merely a set of words but a way of classifying the world, including local knowledge of plants, weather and navigation that has often never been written down."
+    },
+    {
+     "l": "B",
+     "t": "It is tempting to imagine that languages die because they are suppressed, and in some places punitive school policies, under which children were punished for speaking their home language, did great damage. More often, however, the process is quieter. Parents conclude that a dominant language offers their children better prospects in education and employment, and they gradually stop using the home language with them. The pattern is usually visible across three generations: grandparents speak the language fluently, their children understand it but answer in the majority language, and the grandchildren know only a few phrases. The decisive moment is therefore not a law or a war but a decision made within families, often without anyone recognising it as a decision at all."
+    },
+    {
+     "l": "C",
+     "t": "Linguists have responded by documenting endangered languages, recording vocabulary, grammar and traditional stories and storing them in digital archives. This work is valuable, and the writer would not wish it to stop, since a recording may be the only record that survives. Nevertheless, documentation is not the same as preservation. A dictionary keeps a language in much the way a museum keeps an object: it can be studied and admired, but it no longer does the work for which it was made. A language lives only while people use it to joke, to argue and to bring up children."
+    },
+    {
+     "l": "D",
+     "t": "Hebrew is the example most often cited by optimists. For many centuries it was used mainly for prayer and scholarship, and it had no community of native speakers. From the late nineteenth century, activists promoted it as an everyday language, and in the twentieth century it became the first language of millions of people. It is tempting to treat this as a template, yet the circumstances were unusual. Immigrants who arrived from many countries needed a shared language, and a strong national project gave them a reason to choose one that belonged to none of the existing groups. Few endangered languages today enjoy comparable conditions, and the writer is therefore wary of drawing general lessons from this single case."
+    },
+    {
+     "l": "E",
+     "t": "More modest examples may be more instructive. In New Zealand, Māori communities established 'language nests', known as kōhanga reo, in 1982. These were preschools in which elderly fluent speakers cared for young children entirely in Māori, and parents were encouraged to learn alongside them. The movement was later extended to primary and secondary schooling. In Wales, a combination of bilingual education, broadcasting and legislation has slowed a decline that once seemed inevitable. Although the details differ, both cases share an important feature: the initiative came largely from the speakers themselves, and the language was given roles in homes and institutions alike. Revival programmes imposed by distant authorities, the writer suggests, tend to produce signage rather than speakers."
+    },
+    {
+     "l": "F",
+     "t": "Digital technology raises both hopes and doubts. Young speakers of small languages now use messaging applications and social media to write in ways their grandparents never imagined, and learning applications make basic instruction available to people who live far from any teacher. Yet many languages still lack keyboards, fonts or spell-checkers, and the languages that dominate the internet continue to attract the most attention and investment. The writer's own view is that technology can widen the places in which a language is heard, but a learning application cannot substitute for the conversations at the kitchen table where children actually acquire it."
+    },
+    {
+     "l": "G",
+     "t": "What, then, predicts survival? The number of speakers matters less than is commonly supposed, since a language with a few thousand speakers who raise their children in it is in a stronger position than one with a million speakers whose children have stopped learning it. Two conditions seem especially important: that children acquire the language at home or in immersion schooling, and that speakers have places where they can use it without embarrassment. Governments can support both conditions, but they cannot create the motivation. That belongs to the speakers, and any policy that overlooks their own wishes, or treats a language as an ornament of national heritage, is unlikely to succeed."
+    }
+   ],
+   "groups": [
+    {
+     "type": "headings",
+     "from": 27,
+     "to": 32,
+     "instr": "The passage has seven paragraphs, A-G. Choose the correct heading for paragraphs B-G from the list of headings below. There are more headings than paragraphs, so you will not use all of them.",
+     "headings": [
+      {
+       "id": "i",
+       "t": "Communities taking the lead"
+      },
+      {
+       "id": "ii",
+       "t": "Official bans as the chief cause of decline"
+      },
+      {
+       "id": "iii",
+       "t": "Why a recorded language is not a living one"
+      },
+      {
+       "id": "iv",
+       "t": "The promise and limits of digital tools"
+      },
+      {
+       "id": "v",
+       "t": "The conditions that help a language to survive"
+      },
+      {
+       "id": "vi",
+       "t": "A success that may not be repeatable"
+      },
+      {
+       "id": "vii",
+       "t": "A quiet decision made within families"
+      },
+      {
+       "id": "viii",
+       "t": "The economic value of linguistic diversity"
+      },
+      {
+       "id": "ix",
+       "t": "A comparison of the world's writing systems"
+      }
+     ],
+     "items": [
+      {
+       "n": 27,
+       "p": "B",
+       "a": "vii"
+      },
+      {
+       "n": 28,
+       "p": "C",
+       "a": "iii"
+      },
+      {
+       "n": 29,
+       "p": "D",
+       "a": "vi"
+      },
+      {
+       "n": 30,
+       "p": "E",
+       "a": "i"
+      },
+      {
+       "n": 31,
+       "p": "F",
+       "a": "iv"
+      },
+      {
+       "n": 32,
+       "p": "G",
+       "a": "v"
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 33,
+     "to": 36,
+     "instr": "Choose the correct letter, A, B, C or D.",
+     "items": [
+      {
+       "n": 33,
+       "q": "In paragraph A, how does the writer regard the projection that half of all languages may disappear?",
+       "o": [
+        "As an exaggeration that specialists have rejected.",
+        "As a certain fact about the coming century.",
+        "As a reasonable sign of the general trend, though not a precise forecast.",
+        "As a figure that has no basis in evidence."
+       ],
+       "a": "C"
+      },
+      {
+       "n": 34,
+       "q": "What point does the writer make about language shift in paragraph B?",
+       "o": [
+        "It usually happens gradually, through choices made by parents.",
+        "It occurs only when governments ban a language.",
+        "It can be completed within a single generation.",
+        "It affects grandparents more than their grandchildren."
+       ],
+       "a": "A"
+      },
+      {
+       "n": 35,
+       "q": "What is the purpose of the comparison with a museum in paragraph C?",
+       "o": [
+        "To criticise the accuracy of dictionaries.",
+        "To argue that recordings should be kept in museums.",
+        "To suggest that archives are too expensive to maintain.",
+        "To show that recording a language does not keep it alive."
+       ],
+       "a": "D"
+      },
+      {
+       "n": 36,
+       "q": "What does the writer suggest about Hebrew in paragraph D?",
+       "o": [
+        "It had never existed in written form.",
+        "Its special circumstances limit its usefulness as a model.",
+        "It has been less successful than activists hoped.",
+        "Immigrants resisted learning it."
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "ynng",
+     "from": 37,
+     "to": 40,
+     "instr": "Do the following statements agree with the views of the writer? Choose YES if the statement agrees with the views of the writer, NO if it contradicts the views of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "items": [
+      {
+       "n": 37,
+       "q": "Parents who stop using a home language are usually thinking about their children's future.",
+       "a": "YES"
+      },
+      {
+       "n": 38,
+       "q": "Documenting endangered languages is a waste of effort.",
+       "a": "NO"
+      },
+      {
+       "n": 39,
+       "q": "Languages with a long written tradition are easier to revive than those without one.",
+       "a": "NOT GIVEN"
+      },
+      {
+       "n": 40,
+       "q": "Whether children learn a language at home is a better guide to its survival than the number of its speakers.",
+       "a": "YES"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

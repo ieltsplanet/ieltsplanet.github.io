@@ -1,0 +1,81 @@
+{
+ "part1": [
+  {
+   "topic": "Your home",
+   "qs": [
+    "Do you live in a house or a flat?",
+    "What is your favourite room in your home?",
+    "Would you like to change anything about where you live?",
+    "Do you think you will live in the same place in ten years?"
+   ]
+  },
+  {
+   "topic": "Neighbours",
+   "qs": [
+    "Do you know your neighbours well?",
+    "How often do you talk to people who live near you?",
+    "What makes someone a good neighbour?",
+    "Have neighbours ever helped you with something?"
+   ]
+  },
+  {
+   "topic": "Food and cooking",
+   "qs": [
+    "Do you enjoy cooking?",
+    "What did you eat for breakfast today?",
+    "Do you prefer eating at home or in restaurants?",
+    "Is there a dish from your country you would recommend to visitors?"
+   ]
+  }
+ ],
+ "part2": [
+  {
+   "id": "c1",
+   "cue": "Describe a meal that you enjoyed with other people.",
+   "say": [
+    "when and where it took place",
+    "who you ate with",
+    "what you ate",
+    "and explain why you enjoyed it."
+   ],
+   "part3": [
+    "Why are shared meals important in many cultures?",
+    "Are family meals less common than in the past?",
+    "Do you think fast food will replace traditional cooking?",
+    "How can people be encouraged to eat more healthily?"
+   ]
+  },
+  {
+   "id": "c2",
+   "cue": "Describe a person who lives near you and whom you find interesting.",
+   "say": [
+    "who the person is",
+    "how you know them",
+    "what they are like",
+    "and explain why you find them interesting."
+   ],
+   "part3": [
+    "Why do some people not know their neighbours in big cities?",
+    "How has technology changed the way communities connect?",
+    "What can local governments do to build stronger communities?",
+    "Is it better to live in a quiet area or a lively one?"
+   ]
+  },
+  {
+   "id": "c3",
+   "cue": "Describe a time when you moved to a new place or changed something in your home.",
+   "say": [
+    "what changed",
+    "when it happened",
+    "how you felt about it",
+    "and explain what difference it made to you."
+   ],
+   "part3": [
+    "Why do people often find change difficult?",
+    "Do you think people should move house more often?",
+    "How does the place we live in affect our mood?",
+    "Will homes look very different in the future?"
+   ]
+  }
+ ]
+}

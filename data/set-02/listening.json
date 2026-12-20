@@ -1,0 +1,909 @@
+{
+ "title": "Listening · Set 2 · Pottery, farm park, bees, heat islands",
+ "minutes": 40,
+ "sections": [
+  {
+   "id": "s1",
+   "title": "Booking a pottery course",
+   "context": "You will hear a telephone call between a studio receptionist and a customer. Listen once only.",
+   "speakers": [
+    "A",
+    "B"
+   ],
+   "script": [
+    {
+     "s": "A",
+     "t": "Good morning, Clay Studio, Hartley Road. How can I help?"
+    },
+    {
+     "s": "B",
+     "t": "Hello. I'd like to join one of your pottery courses. Do you still have places?"
+    },
+    {
+     "s": "A",
+     "t": "Yes, we do. Are you interested in the hand building course, or the wheel course?"
+    },
+    {
+     "s": "B",
+     "t": "Hand building, I think. I saw it on your website."
+    },
+    {
+     "s": "A",
+     "t": "I'm afraid that one is fully booked until April. But the wheel course has spaces. It's called Beginners' Wheel Throwing, and many people prefer it anyway."
+    },
+    {
+     "s": "B",
+     "t": "Then the wheel is fine. I've always wanted to try it."
+    },
+    {
+     "s": "A",
+     "t": "Great. Let me take some details. The next course starts on the twelfth of February. Oh, wait. The studio is closed that week for new electrical work. So the first class is actually on the nineteenth of February."
+    },
+    {
+     "s": "B",
+     "t": "That's fine. Which day of the week is that?"
+    },
+    {
+     "s": "A",
+     "t": "Thursday. All our classes run on Thursday evenings, from 7 o'clock until 9."
+    },
+    {
+     "s": "B",
+     "t": "Perfect. How long is the course?"
+    },
+    {
+     "s": "A",
+     "t": "It lasts eight weeks. The last class is a glazing session."
+    },
+    {
+     "s": "B",
+     "t": "And how much does it cost?"
+    },
+    {
+     "s": "A",
+     "t": "The fee is 240 pounds. It was 260 until the end of last month, but we have reduced it. That includes all the clay, and two firings of your pieces."
+    },
+    {
+     "s": "B",
+     "t": "Good. Do I need to buy any tools?"
+    },
+    {
+     "s": "A",
+     "t": "No, we provide everything. Just bring an apron, because the clay gets everywhere. We don't have any spare ones."
+    },
+    {
+     "s": "B",
+     "t": "An apron. Noted."
+    },
+    {
+     "s": "A",
+     "t": "May I ask why you want to join? It helps our teacher to plan the lessons."
+    },
+    {
+     "s": "B",
+     "t": "Well, my sister is getting married in June, and for a moment I thought I could make bowls as wedding gifts. But honestly, that sounds far too ambitious. Mostly, I just want something relaxing after long days at the office. I stare at screens all day."
+    },
+    {
+     "s": "A",
+     "t": "That is a very common reason. You will love it."
+    },
+    {
+     "s": "B",
+     "t": "Do I have to pay everything now?"
+    },
+    {
+     "s": "A",
+     "t": "No. You only need to pay a deposit of 40 pounds to hold your place. You can pay the rest on the first evening."
+    },
+    {
+     "s": "B",
+     "t": "Can I pay the deposit by bank transfer?"
+    },
+    {
+     "s": "A",
+     "t": "I'm sorry, we don't accept transfers. Only cards over the phone, or cash at the desk."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll use my card now. Hold on, let me find it."
+    },
+    {
+     "s": "A",
+     "t": "Thank you. That's done. I'll send you an email confirmation in a few minutes. It will include a short safety leaflet about clay dust. Please read it before the first class. There is nothing else to prepare."
+    },
+    {
+     "s": "B",
+     "t": "Will do. And where can I park?"
+    },
+    {
+     "s": "A",
+     "t": "There is free parking behind the library. It's only a two minute walk from the studio. The street outside is for permit holders only."
+    },
+    {
+     "s": "B",
+     "t": "Great, thank you very much."
+    },
+    {
+     "s": "A",
+     "t": "You're welcome. See you on the nineteenth, Daniel. Goodbye!"
+    }
+   ],
+   "groups": [
+    {
+     "type": "gap",
+     "from": 1,
+     "to": 6,
+     "instr": "Complete the booking form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 1,
+       "q": "Course chosen: Beginners' ___ Throwing",
+       "a": [
+        "wheel"
+       ]
+      },
+      {
+       "n": 2,
+       "q": "First class: ___ February",
+       "a": [
+        "19",
+        "19th",
+        "nineteenth",
+        "nineteen"
+       ]
+      },
+      {
+       "n": 3,
+       "q": "Classes start at ___ o'clock on Thursday evenings.",
+       "a": [
+        "7",
+        "seven"
+       ]
+      },
+      {
+       "n": 4,
+       "q": "Length of course: ___ weeks",
+       "a": [
+        "8",
+        "eight"
+       ]
+      },
+      {
+       "n": 5,
+       "q": "Fee: £___",
+       "a": [
+        "240"
+       ]
+      },
+      {
+       "n": 6,
+       "q": "Students must bring an ___.",
+       "a": [
+        "apron"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 7,
+     "to": 7,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 7,
+       "q": "Why does Daniel mainly want to take the course?",
+       "o": [
+        "to make wedding gifts",
+        "to relax after work",
+        "to start a small business"
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 8,
+     "to": 8,
+     "instr": "Complete the sentence. Write ONE WORD AND/OR A NUMBER.",
+     "items": [
+      {
+       "n": 8,
+       "q": "Deposit to hold a place: £___",
+       "a": [
+        "40"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 9,
+     "to": 9,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 9,
+       "q": "How will Daniel pay the deposit?",
+       "o": [
+        "by card",
+        "by bank transfer",
+        "in cash at the desk"
+       ],
+       "a": "A"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 10,
+     "to": 10,
+     "instr": "Complete the sentence. Write ONE WORD AND/OR A NUMBER.",
+     "items": [
+      {
+       "n": 10,
+       "q": "Free parking is available behind the ___.",
+       "a": [
+        "library"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Welcome to Riverside Farm Park",
+   "context": "You will hear a guide welcoming visitors to a farm park. Listen once only.",
+   "speakers": [
+    "A"
+   ],
+   "script": [
+    {
+     "s": "A",
+     "t": "Good morning, everyone, and welcome to Riverside Farm Park. My name is Priya, and I will be your guide for the next hour. Before we begin, there are a few things you need to know."
+    },
+    {
+     "s": "A",
+     "t": "Normally, our tours begin at the main gate, and you will see that on your map. But because of road works this week, the main gate is closed. So today, we are starting here, at the Visitor Centre. Please ignore the gate on the map."
+    },
+    {
+     "s": "A",
+     "t": "Our first stop is the animal barns. The goats are the stars of the show. At 11 o'clock, children can feed them, and I will hand out the special food. Please do not feed the pigs, because they have a strict diet. You will also see ducks near the pond, but they are wild, so no bread, please."
+    },
+    {
+     "s": "A",
+     "t": "Now, a word about the paths. Most of the park is open, but the pond path is closed today. The recent rain has made it muddy and unsafe. The big barn is fine, and the path through the orchard is the best way to reach the other side of the park."
+    },
+    {
+     "s": "A",
+     "t": "What about lunch? There is a café next to the Visitor Centre, but many families bring a picnic. The best place, in my opinion, is the herb garden. It has tables, it is sheltered from the wind, and it smells wonderful. The orchard has no tables, and the pond area is always too busy."
+    },
+    {
+     "s": "A",
+     "t": "After lunch, there is a cheese making demonstration in the dairy at 1:30. It lasts about forty minutes, and you can taste the cheese at the end."
+    },
+    {
+     "s": "A",
+     "t": "On your way out, visit the farm shop. You will find honey, jam and fresh bread. This week's special offer is apple juice, which is pressed here on the farm. If you buy two bottles, you get the third one free."
+    },
+    {
+     "s": "A",
+     "t": "If the ground is wet, you can borrow wellington boots from the boot room, next to the toilets. They are free, but please return them before you leave."
+    },
+    {
+     "s": "A",
+     "t": "The tractor ride is very popular. It costs 3 pounds per person, and children under three go free. It leaves from the north gate, every half hour. Please buy your tickets at the Visitor Centre, and not from the driver."
+    },
+    {
+     "s": "A",
+     "t": "Finally, a reminder about transport. If you are going back to town by bus, the last bus leaves at 5 pm, from the stop outside the main gate. Please don't miss it, because the next one is not until tomorrow morning."
+    },
+    {
+     "s": "A",
+     "t": "The goats are friendly, but please wash your hands afterwards. There are sinks beside the barn. That's everything. Now, if you would like to follow me, we will go and meet the goats."
+    }
+   ],
+   "groups": [
+    {
+     "type": "mcq",
+     "from": 11,
+     "to": 14,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 11,
+       "q": "Today, the tour starts at",
+       "o": [
+        "the main gate",
+        "the Visitor Centre",
+        "the café"
+       ],
+       "a": "B"
+      },
+      {
+       "n": 12,
+       "q": "Which animals can children feed?",
+       "o": [
+        "the pigs",
+        "the ducks",
+        "the goats"
+       ],
+       "a": "C"
+      },
+      {
+       "n": 13,
+       "q": "Which path is closed today?",
+       "o": [
+        "the orchard path",
+        "the big barn path",
+        "the pond path"
+       ],
+       "a": "C"
+      },
+      {
+       "n": 14,
+       "q": "The guide recommends having a picnic",
+       "o": [
+        "in the orchard",
+        "in the herb garden",
+        "near the pond"
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 15,
+     "to": 20,
+     "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 15,
+       "q": "Cheese making demonstration at ___ pm",
+       "a": [
+        "1:30",
+        "1.30",
+        "130",
+        "half past one"
+       ]
+      },
+      {
+       "n": 16,
+       "q": "Special offer in the farm shop: ___ juice",
+       "a": [
+        "apple"
+       ]
+      },
+      {
+       "n": 17,
+       "q": "Boots can be borrowed from the ___ room.",
+       "a": [
+        "boot"
+       ]
+      },
+      {
+       "n": 18,
+       "q": "Tractor ride: £___ per person",
+       "a": [
+        "3",
+        "three"
+       ]
+      },
+      {
+       "n": 19,
+       "q": "The tractor leaves from the ___ gate.",
+       "a": [
+        "north"
+       ]
+      },
+      {
+       "n": 20,
+       "q": "The last bus leaves at ___ pm.",
+       "a": [
+        "5",
+        "five"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Student project: urban beekeeping",
+   "context": "You will hear two students, Maya and Tom, discussing a project with their tutor, Dr Collins. Listen once only.",
+   "speakers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "script": [
+    {
+     "s": "A",
+     "t": "Hi, Tom. Thanks for coming early. Shall we go through our presentation on urban beekeeping before Dr Collins arrives?"
+    },
+    {
+     "s": "B",
+     "t": "Sure. I've been thinking about why we chose this topic. It was that newspaper article about bees in the city, wasn't it? You showed it to me."
+    },
+    {
+     "s": "A",
+     "t": "Actually, no. That came a bit later. What really started it was the hives on the roof of the science building. I walk past the beekeeper every week, and I was curious."
+    },
+    {
+     "s": "B",
+     "t": "Right, of course. The rooftop hives. I'd forgotten."
+    },
+    {
+     "s": "A",
+     "t": "So in the introduction, I'd like to explain that. Then we move on to our findings."
+    },
+    {
+     "s": "B",
+     "t": "OK. The thing that surprised me most while reading was that city bees often make more honey than country bees. I expected the opposite, because of pollution."
+    },
+    {
+     "s": "A",
+     "t": "Me too. Apparently, gardens and parks have a wider range of flowers across the season, so food is available for longer. Farmland has just one crop, and it only flowers once."
+    },
+    {
+     "s": "B",
+     "t": "Yes, so we should spend a few minutes on that, with a chart."
+    },
+    {
+     "s": "A",
+     "t": "Good idea. Now, the method. We counted bees on flowers in the campus gardens, in the mornings, for six weeks."
+    },
+    {
+     "s": "B",
+     "t": "Six, yes. Though the original plan said eight."
+    },
+    {
+     "s": "A",
+     "t": "We shortened it because of the exam period. We should say that honestly."
+    },
+    {
+     "s": "B",
+     "t": "Agreed. And we should mention the weaknesses of our method. I think the biggest one was that we only had two hives to study."
+    },
+    {
+     "s": "A",
+     "t": "True. The weather didn't matter much, because we only counted on dry days. And nobody forgot to record data, thankfully."
+    },
+    {
+     "s": "B",
+     "t": "So the small number of hives is the main limitation."
+    },
+    {
+     "s": "A",
+     "t": "We should also explain how we chose the gardens. There are three on campus, and each one has a different mix of plants."
+    },
+    {
+     "s": "B",
+     "t": "Yes. And the beekeeper told us that bees usually fly up to about two miles from the hive, so all of the gardens were within reach."
+    },
+    {
+     "s": "C",
+     "t": "Good morning, both. Sorry I'm late. How is the presentation going?"
+    },
+    {
+     "s": "A",
+     "t": "Nearly done. We were just talking about the limitations."
+    },
+    {
+     "s": "C",
+     "t": "Good. Let me see your slides. Hmm. Overall, it's clear. The introduction can stay as it is. Where I would make a change is the results section. You say the bees preferred lavender. How many flowers did you actually count?"
+    },
+    {
+     "s": "B",
+     "t": "Over a thousand across the six weeks. Lavender had the highest numbers, followed by sunflowers."
+    },
+    {
+     "s": "C",
+     "t": "Then put that in a simple table, and add a map of the garden, so the audience can see where each plant was. I think the map will help a lot."
+    },
+    {
+     "s": "A",
+     "t": "Great. Would you suggest we interview a beekeeper too?"
+    },
+    {
+     "s": "C",
+     "t": "That would be nice, but you don't have time. Skip that."
+    },
+    {
+     "s": "B",
+     "t": "That is a relief. We already have a lot to do this week."
+    },
+    {
+     "s": "B",
+     "t": "We also found a report from the city council about planting more flowers along roads."
+    },
+    {
+     "s": "C",
+     "t": "Excellent source. Use it to support your recommendations. What will you recommend?"
+    },
+    {
+     "s": "A",
+     "t": "That the council plants more flowers beside busy roads, and that new buildings include rooftop gardens."
+    },
+    {
+     "s": "C",
+     "t": "Fine. But be careful with the wording in your conclusion. With such a small sample, say that the data may support this idea. Don't say it proves anything, and don't say it will increase honey production."
+    },
+    {
+     "s": "B",
+     "t": "Understood. So next week, we practise the presentation, and Maya will email the final slides on Friday."
+    },
+    {
+     "s": "C",
+     "t": "Please send them to me by Thursday instead, so I have time to read them."
+    },
+    {
+     "s": "A",
+     "t": "Thursday. OK, no problem."
+    },
+    {
+     "s": "C",
+     "t": "Good. I am looking forward to seeing the final version. I think this could be one of the best projects in the group."
+    }
+   ],
+   "groups": [
+    {
+     "type": "mcq",
+     "from": 21,
+     "to": 22,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 21,
+       "q": "What first made Maya interested in the topic?",
+       "o": [
+        "an article in a newspaper",
+        "hives on the roof of a campus building",
+        "a family member who kept bees"
+       ],
+       "a": "B"
+      },
+      {
+       "n": 22,
+       "q": "What surprised Tom about city bees?",
+       "o": [
+        "They fly further than country bees.",
+        "They make more honey than country bees.",
+        "They are harmed less by pollution."
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 23,
+     "to": 24,
+     "instr": "Complete the notes about the method. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 23,
+       "q": "Bees were counted on flowers in the campus ___.",
+       "a": [
+        "gardens",
+        "garden"
+       ]
+      },
+      {
+       "n": 24,
+       "q": "Length of the survey: ___ weeks",
+       "a": [
+        "6",
+        "six"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 25,
+     "to": 25,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 25,
+       "q": "According to the students, the biggest weakness of the method was",
+       "o": [
+        "the number of hives",
+        "the weather",
+        "forgotten records"
+       ],
+       "a": "A"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 26,
+     "to": 26,
+     "instr": "Complete the sentence. Write ONE WORD.",
+     "items": [
+      {
+       "n": 26,
+       "q": "The bees preferred ___ most.",
+       "a": [
+        "lavender"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 27,
+     "to": 27,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 27,
+       "q": "What does Dr Collins suggest adding to the results section?",
+       "o": [
+        "a video",
+        "a map",
+        "an interview"
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 28,
+     "to": 28,
+     "instr": "Complete the sentence. Write ONE WORD.",
+     "items": [
+      {
+       "n": 28,
+       "q": "A useful source is a report from the city ___.",
+       "a": [
+        "council"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 29,
+     "to": 29,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 29,
+       "q": "In the conclusion, Dr Collins wants the students to say that the data",
+       "o": [
+        "will increase honey production",
+        "may support their idea",
+        "prove their idea"
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 30,
+     "to": 30,
+     "instr": "Complete the sentence. Write ONE WORD.",
+     "items": [
+      {
+       "n": 30,
+       "q": "The students must send the slides to Dr Collins by ___.",
+       "a": [
+        "thursday"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Lecture: urban heat islands",
+   "context": "You will hear part of a lecture on urban heat islands. Listen once only.",
+   "speakers": [
+    "A"
+   ],
+   "script": [
+    {
+     "s": "A",
+     "t": "Good afternoon. Today I would like to talk about the urban heat island effect. It is something every one of you has experienced, even if you didn't know its name. In simple terms, it means that the centre of a city is warmer than the countryside around it."
+    },
+    {
+     "s": "A",
+     "t": "Let me begin with a surprise. You might assume that the effect is strongest in the middle of a sunny day. In fact, it is usually most noticeable after sunset. During the day, both the city and the countryside warm up. But at night, rural areas cool down quickly, while the city stays warm. That is when the difference is greatest."
+    },
+    {
+     "s": "A",
+     "t": "The phenomenon was first described in London, by an amateur meteorologist who recorded temperatures in the city and in nearby villages at the beginning of the nineteenth century. He noticed that city nights were consistently warmer. Today, we can measure this much more precisely. People often say that the difference is two or three degrees. That is a fair average. But on calm, clear nights in large cities, the gap can reach ten degrees Celsius. That is a huge difference."
+    },
+    {
+     "s": "A",
+     "t": "So, what causes it? There are three main factors. The first is the materials we build with. Surfaces such as asphalt, brick and concrete absorb heat during the day and release it slowly at night. Of these, asphalt stores the most, because it is so dark. Glass buildings reflect some light, and wood is rare in city centres, so neither of them is the main problem."
+    },
+    {
+     "s": "A",
+     "t": "The second factor is the lack of plants. Trees give shade, of course, but they also cool the air in another way. They release water through their leaves, and as that water evaporates, the air around them becomes cooler. When we replace trees with pavement, we lose this natural cooling."
+    },
+    {
+     "s": "A",
+     "t": "The third factor is human activity. Vehicles, factories and air conditioners all produce waste heat. There is a cruel irony here. Air conditioners cool the inside of a building, but they push hot air outside. That makes the street warmer, which makes people switch on their air conditioning even more."
+    },
+    {
+     "s": "A",
+     "t": "Why does this matter? Mainly because of health. Hot nights are dangerous, because the body cannot recover from the heat of the day. The group most at risk is the elderly, especially those who live alone on the upper floors of buildings. Young children are also vulnerable, but the data shows that older adults have the highest rate of heat related hospital visits. Athletes can choose when to train, so they are less affected."
+    },
+    {
+     "s": "A",
+     "t": "Another point is that teenagers and adults suffer differently, but we will leave that for another day. Let us turn to solutions."
+    },
+    {
+     "s": "A",
+     "t": "What can cities do? The simplest answer is the cool roof. If a roof is painted white, it reflects sunlight instead of absorbing it. This costs little, and it works quickly. A second approach is greening. Some cities have planted trees along their streets. Others have built green roofs on top of buildings. In one pilot project, which I will show you in a moment, bus shelters were fitted with green roofs, planted with grass and small flowers. The temperature underneath dropped noticeably, and passengers said that waiting felt much more pleasant."
+    },
+    {
+     "s": "A",
+     "t": "Some of you may be thinking that these solutions are expensive. In practice, the cost depends on the scale. Painting a roof is cheap, while building a large park is not. Cities usually combine several small measures, rather than relying on one big project."
+    },
+    {
+     "s": "A",
+     "t": "Finally, planning. New districts can be designed with open spaces and wide corridors, which let the wind move through. This is cheaper than correcting problems later. I will show you two examples next, so please look at the slides."
+    },
+    {
+     "s": "A",
+     "t": "Before our seminar next week, I would like each of you to prepare one thing. You do not need to read the whole report on the case study, and there is no need to visit the site. Instead, please submit a one page outline of your case study by Monday. Thank you."
+    }
+   ],
+   "groups": [
+    {
+     "type": "mcq",
+     "from": 31,
+     "to": 31,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 31,
+       "q": "The lecturer says the heat island effect is usually most noticeable",
+       "o": [
+        "at midday",
+        "after sunset",
+        "in winter"
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 32,
+     "to": 33,
+     "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 32,
+       "q": "The effect was first described in ___.",
+       "a": [
+        "london"
+       ]
+      },
+      {
+       "n": 33,
+       "q": "On calm, clear nights the gap can reach ___ degrees Celsius.",
+       "a": [
+        "10",
+        "ten"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 34,
+     "to": 34,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 34,
+       "q": "Which material stores the most heat?",
+       "o": [
+        "asphalt",
+        "glass",
+        "wood"
+       ],
+       "a": "A"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 35,
+     "to": 36,
+     "instr": "Complete the notes. Write NO MORE THAN TWO WORDS for each answer.",
+     "items": [
+      {
+       "n": 35,
+       "q": "Trees cool the air by releasing ___ through their leaves.",
+       "a": [
+        "water"
+       ]
+      },
+      {
+       "n": 36,
+       "q": "Waste heat is produced by vehicles, factories and ___.",
+       "a": [
+        "air conditioners",
+        "air conditioning",
+        "air conditioner"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 37,
+     "to": 37,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 37,
+       "q": "Which group is most at risk from hot nights?",
+       "o": [
+        "athletes",
+        "young children",
+        "the elderly"
+       ],
+       "a": "C"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 38,
+     "to": 39,
+     "instr": "Complete the notes. Write ONE WORD for each answer.",
+     "items": [
+      {
+       "n": 38,
+       "q": "A roof painted ___ reflects sunlight.",
+       "a": [
+        "white"
+       ]
+      },
+      {
+       "n": 39,
+       "q": "In the pilot project, bus shelters were fitted with ___ roofs.",
+       "a": [
+        "green"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 40,
+     "to": 40,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 40,
+       "q": "Before next week's seminar, students must",
+       "o": [
+        "visit the case study site",
+        "read the whole report",
+        "submit an outline"
+       ],
+       "a": "C"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

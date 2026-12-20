@@ -1,0 +1,81 @@
+{
+ "part1": [
+  {
+   "topic": "Weather",
+   "qs": [
+    "What is the weather like in your hometown?",
+    "Which season do you like most?",
+    "Does the weather affect your mood?",
+    "Do you check the forecast before going out?"
+   ]
+  },
+  {
+   "topic": "Music",
+   "qs": [
+    "What kind of music do you enjoy?",
+    "Do you play any musical instrument?",
+    "When do you usually listen to music?",
+    "Has your taste in music changed over the years?"
+   ]
+  },
+  {
+   "topic": "Travelling",
+   "qs": [
+    "Do you enjoy long journeys?",
+    "How do you usually travel to places far from home?",
+    "What do you do to pass the time while travelling?",
+    "Where would you like to travel next?"
+   ]
+  }
+ ],
+ "part2": [
+  {
+   "id": "c1",
+   "cue": "Describe a song or piece of music that is special to you.",
+   "say": [
+    "what it is",
+    "when you first heard it",
+    "what it sounds like or is about",
+    "and explain why it is special to you."
+   ],
+   "part3": [
+    "Why does music affect people's emotions so strongly?",
+    "Should schools spend more time teaching music?",
+    "Is live music better than recorded music?",
+    "How has the way people discover music changed?"
+   ]
+  },
+  {
+   "id": "c2",
+   "cue": "Describe a journey that did not go as planned.",
+   "say": [
+    "where you were going",
+    "what went wrong",
+    "how you dealt with it",
+    "and explain what you learned from it."
+   ],
+   "part3": [
+    "Why do some people prefer to plan every detail of a trip?",
+    "Is travelling more stressful today than before?",
+    "How can travellers stay safe in unfamiliar places?",
+    "Do unexpected events make a trip more memorable?"
+   ]
+  },
+  {
+   "id": "c3",
+   "cue": "Describe a day when the weather was very important.",
+   "say": [
+    "when it was",
+    "what the weather was like",
+    "what you did",
+    "and explain why the weather mattered that day."
+   ],
+   "part3": [
+    "How does climate influence the way people live?",
+    "Do you think weather forecasts are reliable?",
+    "How might extreme weather change our cities?",
+    "Why do people talk about the weather so often?"
+   ]
+  }
+ ]
+}

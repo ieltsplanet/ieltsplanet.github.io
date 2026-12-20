@@ -217,7 +217,7 @@ function trErr(m){
 function renderPractice(){
   APP.innerHTML='<h2>Deneme</h2><p class="mut" style="margin-top:-6px">Burası gerçek IELTS bilgisayar sınavı ekranıdır. Süre, kurallar ve ekran sınavdaki gibidir. Öğrenmek ve konuları çalışmak için <a href="#/train" style="color:var(--blue);font-weight:700">Alıştırma</a> bölümünü kullan.</p><div class="row"><span class="mut">Set:</span><select class="sel" id="wk"></select>'+(U?'':'<span class="badge">Misafir: ilerleme bu tarayıcıda kalır</span>')+'</div><div class="kinds" id="ks"></div>';
   loadWeeks().then(function(ws){
-    var cur=sessionStorage.getItem('ip:wk')||ws[ws.length-1].id;
+    var cur=sessionStorage.getItem('ip:wk');if(!cur){var nd=ws.filter(function(w){return ['reading','listening','writing'].some(function(k){var d=peekDraft('exam:'+k+':'+w.id);return !(d&&d.done)})})[0];cur=(nd||ws[ws.length-1]).id}
     $('#wk').innerHTML=ws.map(function(w){return '<option value="'+w.id+'"'+(w.id===cur?' selected':'')+'>'+esc(w.title)+' · '+esc(w.dates)+'</option>'}).join('');
     $('#wk').onchange=function(){sessionStorage.setItem('ip:wk',this.value);drawKinds()};
     drawKinds();
@@ -247,8 +247,10 @@ function renderHistory(){
 }
 
 /* ---------- listening audio (real recordings) ---------- */
-var SP={on:false,id:0},LA={a:null,t:null};
+var SP={on:false,id:0},LA={a:null,t:null},LS_TOK=0;
 function stopAudio(){
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  LS_TOK++;
   if(LA.t){clearTimeout(LA.t);LA.t=null}
   if(LA.a){try{LA.a.pause()}catch(e){}LA.a.ontimeupdate=null;LA.a.onended=null;LA.a=null}
   var b=document.getElementById('lsb');if(b)b.remove();
@@ -269,6 +271,7 @@ function lsPrompt(pi){
 function lsPlay(pi){
   var sec=EX.parts[pi].section;EX.played[pi]=true;
   stopAudio();
+  if(sec.script)return lsSpeak(pi,sec);
   var a=new Audio();a.preload='auto';LA.a=a;
   var started=false,endT=sec.end;
   function begin(){
@@ -284,6 +287,26 @@ function lsPlay(pi){
   a.onended=function(){lsDone(pi)};
   a.onerror=function(){lsBanner('The recording could not be loaded. Check your internet connection.');EX.played[pi]=false};
   a.src=sec.audio;a.load();
+}
+function lsSpeak(pi,sec){
+  var tok=LS_TOK,lines=[],sp=sec.speakers||['A'];
+  sec.script.forEach(function(l){String(l.t).split(/(?<=[.!?])\s+/).forEach(function(x){if(x.trim())lines.push({s:l.s,t:x.trim()})})});
+  LA.a={pause:function(){try{speechSynthesis.cancel()}catch(e){}},ontimeupdate:null,onended:null};
+  if(!(window.speechSynthesis&&window.SpeechSynthesisUtterance)){lsBanner('This browser has no speech. Open the page in Chrome, Edge or Safari.');EX.played[pi]=false;return}
+  var vs=speechSynthesis.getVoices().filter(function(v){return /^en[-_]/i.test(v.lang)}),i=0;
+  if(!vs.length)lsBanner('No English voice was found on this device. The recording may be silent. Use Chrome, Edge or Safari with an English voice installed.');
+  function vFor(s){var k=Math.max(0,sp.indexOf(s));return vs.length?vs[k%vs.length]:null}
+  function next(){
+    if(tok!==LS_TOK)return;
+    if(i>=lines.length){lsDone(pi);return}
+    var l=lines[i++],u=new SpeechSynthesisUtterance(l.t),k=Math.max(0,sp.indexOf(l.s));
+    u.lang='en-GB';u.rate=0.92;u.pitch=sp.length>1?(k%2?0.8:1.15):1;var v=vFor(l.s);if(v){u.voice=v;u.lang=v.lang}
+    var gone=false;function adv(d){if(gone)return;gone=true;clearTimeout(wd);setTimeout(next,d)}
+    var wd=setTimeout(function(){adv(0)},Math.max(4000,l.t.length*160));
+    u.onend=function(){adv(l.t.length>60?250:150)};u.onerror=function(){adv(50)};
+    speechSynthesis.speak(u);
+  }
+  speechSynthesis.cancel();setTimeout(next,200);
 }
 function lsDone(pi){
   if(!LA.a)return;
@@ -426,7 +449,7 @@ function chartSVG(c){
   if(!c)return '';
   var W=560,H=300,L=52,B=70,T=48,R=14,pw=W-L-R,ph=H-T-B;
   var max=0;c.series.forEach(function(s){s.values.forEach(function(v){if(v>max)max=v})});
-  var step=max>40?10:max>20?5:2;var top=Math.ceil(max/step)*step;
+  var step=max>400?100:max>200?50:max>100?20:max>40?10:max>20?5:2;var top=Math.ceil(max/step)*step;
   var cols=['#2b2b2b','#8a8a8a','#cfcfcf'];
   var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(c.title)+'" font-family="Arial" font-size="11"><text x="'+W/2+'" y="16" text-anchor="middle" font-weight="700" font-size="13">'+esc(c.title.length>70?c.title.slice(0,70)+'…':c.title)+'</text>';
   for(var v=0;v<=top;v+=step){var y=T+ph-ph*v/top;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#999" stroke-width=".7"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+v+'</text>'}
@@ -780,7 +803,8 @@ function finish(){
   h+='<table class="t"><tr><th>#</th><th>Senin cevabın</th><th>Doğru cevap</th><th></th><th>Neden?</th></tr>'+rows.map(function(r){return '<tr><td>'+r.n+'</td><td>'+(r.v?esc(r.v):'<span class="mut">boş</span>')+'</td><td>'+esc(r.a)+'</td><td class="'+(r.ok?'ok':'bad')+'">'+(r.ok?'✓':'✗')+'</td><td>'+(r.ok?'':'<select class="sel rsn" data-rn="'+r.n+'"><option value="">Seç</option>'+REASONS.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select>')+'</td></tr>'}).join('')+'</table>'+(WR.length?'<div class="card" style="margin-top:12px"><b>'+WR.length+' yanlışın Hata defterine eklendi.</b><p class="mut" style="margin:4px 0 8px;font-size:14px">Her yanlış için nedenini seçersen hangi tür hatayı sık yaptığını görürüz. Sana belirli aralıklarla bu soruları tekrar soracağım.</p><a class="pill p" href="#/plan/errors">Hata defterini aç</a></div>':'');
   if(EX.kind==='listening'){
     h+='<h2 style="margin-top:28px">Transkriptler</h2><p class="mut">Cevaplarını transkriptte kontrol et: yanlış yaptığın her soru için cevabın geçtiği cümleyi bul ve neden kaçırdığını not et (eş anlamlı mı, sayı mı, yazım mı).</p>';
-    var seen={};EX.parts.forEach(function(p){var sc=p.section;h+='<div class="card" style="margin:8px 0"><b>'+esc(p.title)+': '+esc(sc.title)+'</b><br><span class="mut">Kayıt dakikası: '+Math.floor(sc.start/60)+':'+pad(sc.start%60)+' – '+Math.floor(sc.end/60)+':'+pad(Math.round(sc.end%60))+'</span><br><a href="'+esc(sc.transcript)+'" target="_blank" rel="noopener">NASA transkript sayfası</a><br><span class="mut" style="font-size:12px">'+esc(sc.source)+'</span></div>'});
+    var seen={};EX.parts.forEach(function(p){var sc=p.section;if(sc.script){h+='<div class="card" style="margin:8px 0"><b>'+esc(p.title)+': '+esc(sc.title)+'</b><details style="margin-top:6px"><summary class="mut">Kayıt metnini göster (Yanlışlarını burada kanıtla)</summary>'+sc.script.map(function(l){return '<p style="margin:6px 0">'+(sc.speakers&&sc.speakers.length>1?'<b>'+esc(l.s)+':</b> ':'')+esc(l.t)+'</p>'}).join('')+'</details></div>';return}
+      h+='<div class="card" style="margin:8px 0"><b>'+esc(p.title)+': '+esc(sc.title)+'</b><br><span class="mut">Kayıt dakikası: '+Math.floor(sc.start/60)+':'+pad(sc.start%60)+' – '+Math.floor(sc.end/60)+':'+pad(Math.round(sc.end%60))+'</span><br><a href="'+esc(sc.transcript)+'" target="_blank" rel="noopener">NASA transkript sayfası</a><br><span class="mut" style="font-size:12px">'+esc(sc.source)+'</span></div>'});
   }
   APP.innerHTML=h;window.scrollTo(0,0);
   $$('.rsn').forEach(function(sel){sel.onchange=function(){var n=sel.getAttribute('data-rn'),val=sel.value,id='a:'+EX.kind+':'+EX.week+':'+n;ERRP.then(function(){return loadDraft('errors')}).then(function(v){v=v||{list:[]};v.list.forEach(function(e){if(e.id===id)e.reason=val});saveDraft('errors',v)})}});
@@ -847,7 +871,7 @@ function wireSpeaking(week){
 function loadWk(wk,f){var k=wk+'/'+f;if(S.cache[k])return Promise.resolve(S.cache[k]);return jget('data/'+wk+'/'+f+'.json').then(function(d){S.cache[k]=d;return d},function(){return null})}
 function diffDays(iso){var a=new Date(iso+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((n-a)/864e5)}
 function fmtDate(iso){return new Date(iso+'T00:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'short'})}
-function curWeek(ws){for(var i=0;i<ws.length;i++){if(ws[i].start){var d=diffDays(ws[i].start);if(d>=0&&d<=6)return ws[i]}}return ws[ws.length-1]}
+function curWeek(ws){for(var i=0;i<ws.length;i++){if(ws[i].start){var d=diffDays(ws[i].start);if(d>=0&&d<=6)return ws[i]}}var wsd=ws.filter(function(x){return x.start});return wsd[wsd.length-1]||ws[ws.length-1]}
 function loadSt(wk){return loadDraft('plan:'+wk).then(function(v){v=v||{};['done','notes','vm','vn'].forEach(function(k){if(!v[k])v[k]={}});return v})}
 function saveSt(wk,st){saveDraft('plan:'+wk,st)}
 function later(fn,ms){var t=null;return function(){var a=arguments;clearTimeout(t);t=setTimeout(function(){fn.apply(null,a)},ms||600)}}
@@ -862,6 +886,7 @@ function renderPlan(p){
   if(sub==='errors')return drawErrors();
   if(sub==='next')return drawNext();
   loadWeeks().then(function(ws){
+    ws=ws.filter(function(x){return x.start});
     var id=sessionStorage.getItem('ip:pwk');
     var w=ws.filter(function(x){return x.id===id})[0]||curWeek(ws);
     var sel='<div class="row" style="margin-bottom:14px"><span class="mut">Hafta:</span><select class="sel" id="pwk">'+ws.map(function(x){return '<option value="'+x.id+'"'+(x.id===w.id?' selected':'')+'>'+esc(x.title)+' · '+esc(x.dates)+'</option>'}).join('')+'</select>'+(U?'':'<span class="badge">Misafir: ilerleme bu tarayıcıda kalır</span>')+'</div>';

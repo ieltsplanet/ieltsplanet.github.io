@@ -1,0 +1,922 @@
+{
+ "title": "Listening · Set 3 · Bike hire, science museum, food waste, sleep and memory",
+ "minutes": 40,
+ "sections": [
+  {
+   "id": "s1",
+   "title": "Hiring bicycles for a trip",
+   "context": "You will hear a telephone call between a bike shop assistant and a customer. Listen once only.",
+   "speakers": [
+    "A",
+    "B"
+   ],
+   "script": [
+    {
+     "s": "A",
+     "t": "Good afternoon, Greenway Bike Hire. How can I help you?"
+    },
+    {
+     "s": "B",
+     "t": "Hi. I'd like to hire some bikes for a weekend trip along the canal path."
+    },
+    {
+     "s": "A",
+     "t": "Of course. How many bikes do you need?"
+    },
+    {
+     "s": "B",
+     "t": "Two, please. One for me and one for my brother."
+    },
+    {
+     "s": "A",
+     "t": "And for how long?"
+    },
+    {
+     "s": "B",
+     "t": "Two days, I think. Actually, hold on. My brother says the path is forty miles each way, so we had better take three days."
+    },
+    {
+     "s": "A",
+     "t": "Three days, then. When would you like to collect the bikes?"
+    },
+    {
+     "s": "B",
+     "t": "On Saturday morning, if that's possible."
+    },
+    {
+     "s": "A",
+     "t": "Saturday is fine. What kind of bike would you like? A road bike, perhaps?"
+    },
+    {
+     "s": "B",
+     "t": "I was going to say road bikes, but the canal path is gravel in many places, isn't it?"
+    },
+    {
+     "s": "A",
+     "t": "Yes, it's quite rough in the northern section. I would recommend mountain bikes. They are much more comfortable on that surface."
+    },
+    {
+     "s": "B",
+     "t": "Then mountain bikes it is."
+    },
+    {
+     "s": "A",
+     "t": "Good choice. Both bikes have gears and a basket on the front, if you want to carry a picnic."
+    },
+    {
+     "s": "B",
+     "t": "A basket will be very useful, thanks."
+    },
+    {
+     "s": "A",
+     "t": "What height are you both?"
+    },
+    {
+     "s": "B",
+     "t": "I'm about one metre eighty. My brother is a bit shorter."
+    },
+    {
+     "s": "A",
+     "t": "Then a large for you, and a medium for him. The price is 14 pounds per bike for each day. But for three days, we give a discount, so it comes to 36 pounds per bike in total."
+    },
+    {
+     "s": "B",
+     "t": "That's good. Does that include a helmet?"
+    },
+    {
+     "s": "A",
+     "t": "No, helmets are an extra. They cost 3 pounds each for the whole hire. Locks are free."
+    },
+    {
+     "s": "B",
+     "t": "We will take the helmets, please."
+    },
+    {
+     "s": "A",
+     "t": "Lovely. Now, you collect the bikes from our shop on Mill Street. It's next to the bakery. Please don't go to the station branch, because that one is only for returns."
+    },
+    {
+     "s": "B",
+     "t": "I see. And when do we have to return them?"
+    },
+    {
+     "s": "A",
+     "t": "By 6 pm on Monday, at the station branch. If you are late, there is an extra charge."
+    },
+    {
+     "s": "B",
+     "t": "No problem. Is there a deposit?"
+    },
+    {
+     "s": "A",
+     "t": "Yes. It's a refundable deposit of 50 pounds per bike. It has to be paid by credit card. We cannot take cash for deposits."
+    },
+    {
+     "s": "B",
+     "t": "That's fine. Do we need to show any identification?"
+    },
+    {
+     "s": "A",
+     "t": "Yes, a passport or driving licence for each person. A student card isn't accepted."
+    },
+    {
+     "s": "B",
+     "t": "And what about insurance?"
+    },
+    {
+     "s": "A",
+     "t": "The basic insurance covers theft, but not damage to the bike. We do offer damage cover for 5 pounds, but it's optional."
+    },
+    {
+     "s": "B",
+     "t": "Hmm. I'll ask my brother. Actually, no, let's skip it. We will be careful."
+    },
+    {
+     "s": "A",
+     "t": "That's fine. I'll book everything now. See you on Saturday."
+    },
+    {
+     "s": "A",
+     "t": "One last thing. The forecast looks dry, but please bring a waterproof jacket anyway. The path can be very windy near the hills."
+    },
+    {
+     "s": "B",
+     "t": "Good advice. We will pack one each."
+    },
+    {
+     "s": "B",
+     "t": "Thanks very much. Goodbye."
+    }
+   ],
+   "groups": [
+    {
+     "type": "gap",
+     "from": 1,
+     "to": 8,
+     "instr": "Complete the booking form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 1,
+       "q": "Length of hire: ___ days",
+       "a": [
+        "3",
+        "three"
+       ]
+      },
+      {
+       "n": 2,
+       "q": "Collection: Saturday ___",
+       "a": [
+        "morning"
+       ]
+      },
+      {
+       "n": 3,
+       "q": "Type of bike: ___ bikes",
+       "a": [
+        "mountain"
+       ]
+      },
+      {
+       "n": 4,
+       "q": "Sizes: one large and one ___",
+       "a": [
+        "medium"
+       ]
+      },
+      {
+       "n": 5,
+       "q": "Total price for three days: £___ per bike",
+       "a": [
+        "36"
+       ]
+      },
+      {
+       "n": 6,
+       "q": "Extra equipment: ___ (£3 each)",
+       "a": [
+        "helmets",
+        "helmet"
+       ]
+      },
+      {
+       "n": 7,
+       "q": "Collect from the shop on ___ Street.",
+       "a": [
+        "mill"
+       ]
+      },
+      {
+       "n": 8,
+       "q": "Return to the station branch by ___ pm on Monday.",
+       "a": [
+        "6",
+        "six"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 9,
+     "to": 10,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 9,
+       "q": "How must the deposit be paid?",
+       "o": [
+        "by credit card",
+        "in cash",
+        "by bank transfer"
+       ],
+       "a": "A"
+      },
+      {
+       "n": 10,
+       "q": "What do the customers decide about damage cover?",
+       "o": [
+        "They will pay 5 pounds for it.",
+        "They will not take it.",
+        "They will decide when they collect the bikes."
+       ],
+       "a": "B"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Open day at the science museum",
+   "context": "You will hear an announcement at the start of a museum open day. Listen once only.",
+   "speakers": [
+    "A"
+   ],
+   "script": [
+    {
+     "s": "A",
+     "t": "Good morning, ladies and gentlemen, and a very warm welcome to the Harbour Science Museum. Today is a special day. We are celebrating fifty years since the museum first opened its doors, and we have planned many activities for you."
+    },
+    {
+     "s": "A",
+     "t": "First, some good news about tickets. Entry is free for everyone today, but we also want to thank our young visitors. Children under 12 can enter the planetarium and all the workshops at no cost."
+    },
+    {
+     "s": "A",
+     "t": "Every child should pick up an activity sheet. Normally these are given out at the ticket desk, but the queue there is very long today. So please collect your sheet from the cloakroom, which is just on your left. Complete the sheet, and you will win a small prize."
+    },
+    {
+     "s": "A",
+     "t": "Now, the highlights. The robot show begins at 11:15 in the Discovery Theatre. It lasts about thirty minutes, and you will meet a robot that can paint pictures. Please arrive ten minutes early, because the theatre is small."
+    },
+    {
+     "s": "A",
+     "t": "The planetarium is also very popular. Tickets are free, but places are limited. You cannot book in advance, and you do not need to bring anything from home. Instead, please collect a timed ticket from the information desk. Each ticket shows when your show begins."
+    },
+    {
+     "s": "A",
+     "t": "For children aged six to ten, there is a workshop called Build a Rocket. Children make a small rocket from paper and plastic, and then launch it outside. The workshop takes place in the Science Studio, on the first floor. There is a small charge of 4 pounds for materials."
+    },
+    {
+     "s": "A",
+     "t": "Parents are welcome to join the workshop, but there are only twenty places in each session, so please arrive early. Free lockers for coats and bags are on the ground floor, next to the toilets."
+    },
+    {
+     "s": "A",
+     "t": "Please note that the dinosaur gallery is closed today. We are installing a new display, and we hope to open it again next month. Everything else, including the space gallery and the ice gallery, is open as usual."
+    },
+    {
+     "s": "A",
+     "t": "If you have questions during the day, look for our guides. They wear green shirts, and they are happy to help with directions, stories about the museum, or ideas for what to see next."
+    },
+    {
+     "s": "A",
+     "t": "If you are hungry, our café has prepared a special menu. We recommend the vegetable soup, which is made fresh this morning. There are also sandwiches and cakes, and you can sit outside if the weather stays dry."
+    },
+    {
+     "s": "A",
+     "t": "One more thing. The museum normally closes at 5 pm. However, because it is a celebration, we will stay open until 7 pm tonight. Some evening events will begin at six, and you can find the programme at the information desk."
+    },
+    {
+     "s": "A",
+     "t": "Thank you for listening, and please enjoy your day at the Harbour Science Museum."
+    }
+   ],
+   "groups": [
+    {
+     "type": "mcq",
+     "from": 11,
+     "to": 11,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 11,
+       "q": "The museum is holding an open day to",
+       "o": [
+        "raise money for a new building",
+        "celebrate its anniversary",
+        "introduce a new director"
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 12,
+     "to": 12,
+     "instr": "Complete the sentence. Write ONE WORD AND/OR A NUMBER.",
+     "items": [
+      {
+       "n": 12,
+       "q": "Children under ___ can enter the planetarium and workshops free of charge.",
+       "a": [
+        "12",
+        "twelve"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 13,
+     "to": 13,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 13,
+       "q": "Where can children collect an activity sheet today?",
+       "o": [
+        "at the ticket desk",
+        "at the cloakroom",
+        "at the information desk"
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 14,
+     "to": 14,
+     "instr": "Complete the sentence. Write ONE WORD.",
+     "items": [
+      {
+       "n": 14,
+       "q": "The robot show takes place in the ___ Theatre.",
+       "a": [
+        "discovery"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 15,
+     "to": 15,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 15,
+       "q": "To see the planetarium show, visitors must",
+       "o": [
+        "book online",
+        "collect a timed ticket",
+        "pay at the door"
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 16,
+     "to": 17,
+     "instr": "Complete the notes about the workshop. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 16,
+       "q": "Workshop: Build a ___",
+       "a": [
+        "rocket"
+       ]
+      },
+      {
+       "n": 17,
+       "q": "Cost for materials: £___",
+       "a": [
+        "4",
+        "four"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 18,
+     "to": 18,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 18,
+       "q": "Which gallery is closed today?",
+       "o": [
+        "the dinosaur gallery",
+        "the space gallery",
+        "the ice gallery"
+       ],
+       "a": "A"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 19,
+     "to": 20,
+     "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 19,
+       "q": "The café recommends the vegetable ___.",
+       "a": [
+        "soup"
+       ]
+      },
+      {
+       "n": 20,
+       "q": "The museum closes at ___ pm tonight.",
+       "a": [
+        "7",
+        "seven"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Student project: food waste in school canteens",
+   "context": "You will hear two students, Hannah and Leo, and their tutor, Mr Okafor, discussing a research project. Listen once only.",
+   "speakers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "script": [
+    {
+     "s": "A",
+     "t": "Leo, I've finished entering the data from the canteens. Shall we plan the report now?"
+    },
+    {
+     "s": "B",
+     "t": "Great. Remind me, we looked at food waste in secondary schools. And our main aim was to find out which meals were thrown away most, wasn't it?"
+    },
+    {
+     "s": "A",
+     "t": "Well, that was the first idea. But Mr Okafor said it was too narrow. So our final aim is to suggest ways that schools could reduce waste."
+    },
+    {
+     "s": "B",
+     "t": "How did we separate the waste from the different meals again? I want to describe the method clearly."
+    },
+    {
+     "s": "A",
+     "t": "We asked the kitchen staff to use separate bins. One for rice and pasta, one for vegetables, one for meat and fish, and one for bread. Then we weighed each bin on the same scale every day."
+    },
+    {
+     "s": "B",
+     "t": "And the pupil survey was voluntary, wasn't it?"
+    },
+    {
+     "s": "A",
+     "t": "Yes. Each pupil who agreed filled in a short online form. We asked about portion size, taste and time. We did not collect names, so everything was anonymous."
+    },
+    {
+     "s": "B",
+     "t": "Good. We should mention that in the ethics section."
+    },
+    {
+     "s": "B",
+     "t": "Right. Let me check my notes. We visited four schools."
+    },
+    {
+     "s": "A",
+     "t": "Five. We added the one on Park Road, remember?"
+    },
+    {
+     "s": "B",
+     "t": "Of course. Five schools, over two weeks."
+    },
+    {
+     "s": "A",
+     "t": "And we weighed the leftovers every day at lunchtime. The total was nearly 300 kilograms."
+    },
+    {
+     "s": "B",
+     "t": "That's more than I expected. I assumed the most wasted food would be vegetables. But the heaviest waste by far was rice."
+    },
+    {
+     "s": "A",
+     "t": "Yes, and pasta came second. The question is why so much food was wasted. We had three ideas. Portions that were too large, food that tasted bad, or not enough time."
+    },
+    {
+     "s": "B",
+     "t": "The survey suggests the portions were fine, and most pupils liked the taste."
+    },
+    {
+     "s": "A",
+     "t": "Exactly. The real problem was time. Lunch lasted only twenty minutes, and the queues took about ten of them. Pupils simply did not have time to finish eating."
+    },
+    {
+     "s": "B",
+     "t": "I remember one boy who left half of his lunch because the bell rang while he was still in the queue."
+    },
+    {
+     "s": "A",
+     "t": "We can use that as a quotation. It makes the problem feel real."
+    },
+    {
+     "s": "C",
+     "t": "Hello, both. I hope I'm not interrupting. How is the report going?"
+    },
+    {
+     "s": "A",
+     "t": "Quite well, Mr Okafor. We were just discussing our recommendations. I wanted to recommend longer lunch breaks."
+    },
+    {
+     "s": "C",
+     "t": "I understand, but schools rarely change their timetables. It's not very practical. A better idea is to suggest a second serving counter, so the queues become shorter. That gives pupils more time to eat."
+    },
+    {
+     "s": "B",
+     "t": "That makes sense. We can say it would save at least five minutes."
+    },
+    {
+     "s": "C",
+     "t": "Good. Now, about the presentation of your results. I liked your pupil survey. Please show the main findings in a pie chart. It will make the different reasons for waste easy to compare."
+    },
+    {
+     "s": "A",
+     "t": "A pie chart. OK."
+    },
+    {
+     "s": "C",
+     "t": "And remember to cite the government report on school meals. It was published in 2022, so make sure you use that edition and not the older one."
+    },
+    {
+     "s": "B",
+     "t": "Got it. Is there anything else we should check?"
+    },
+    {
+     "s": "C",
+     "t": "The word limit. The handbook says four thousand words, but that is for the full course. For this project, the limit is 3000."
+    },
+    {
+     "s": "A",
+     "t": "3000. Thank you, that is very useful. And thank you for your advice today, Mr Okafor. It has made our plan much clearer."
+    },
+    {
+     "s": "C",
+     "t": "Send me a draft next week, and we will see how it looks."
+    }
+   ],
+   "groups": [
+    {
+     "type": "mcq",
+     "from": 21,
+     "to": 21,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 21,
+       "q": "What is the final aim of the project?",
+       "o": [
+        "to find the most wasted meals",
+        "to suggest ways to reduce waste",
+        "to improve the taste of school meals"
+       ],
+       "a": "B"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 22,
+     "to": 24,
+     "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 22,
+       "q": "Number of schools visited: ___",
+       "a": [
+        "5",
+        "five"
+       ]
+      },
+      {
+       "n": 23,
+       "q": "Total weight of leftovers: nearly ___ kilograms",
+       "a": [
+        "300",
+        "three hundred"
+       ]
+      },
+      {
+       "n": 24,
+       "q": "The food wasted most was ___.",
+       "a": [
+        "rice"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 25,
+     "to": 25,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 25,
+       "q": "According to the students, the main reason for waste was",
+       "o": [
+        "large portions",
+        "unpopular food",
+        "lack of time"
+       ],
+       "a": "C"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 26,
+     "to": 26,
+     "instr": "Complete the sentence. Write ONE WORD AND/OR A NUMBER.",
+     "items": [
+      {
+       "n": 26,
+       "q": "Lunch lasted only ___ minutes.",
+       "a": [
+        "20",
+        "twenty"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 27,
+     "to": 27,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 27,
+       "q": "What does Mr Okafor recommend the students should suggest?",
+       "o": [
+        "longer lunch breaks",
+        "cheaper meals",
+        "a second serving counter"
+       ],
+       "a": "C"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 28,
+     "to": 30,
+     "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 28,
+       "q": "Show the survey findings in a ___ chart.",
+       "a": [
+        "pie"
+       ]
+      },
+      {
+       "n": 29,
+       "q": "Cite the government report published in ___.",
+       "a": [
+        "2022"
+       ]
+      },
+      {
+       "n": 30,
+       "q": "Word limit for this project: ___ words",
+       "a": [
+        "3000",
+        "3,000",
+        "three thousand"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Lecture: sleep and memory",
+   "context": "You will hear part of a psychology lecture on sleep and memory. Listen once only.",
+   "speakers": [
+    "A"
+   ],
+   "script": [
+    {
+     "s": "A",
+     "t": "Good morning, everyone. Today's lecture is about sleep and memory. We spend about one third of our lives asleep, so it is reasonable to ask what all that time is for."
+    },
+    {
+     "s": "A",
+     "t": "Until the middle of the twentieth century, most scientists believed that sleep was a passive state. They thought that the brain simply switched off, like a lamp, and then switched on again in the morning. This view changed completely when researchers recorded brain activity during the night. In 1953, a team in Chicago identified a stage called REM sleep, in which the eyes move quickly and the brain is very active. After that, nobody could say that the sleeping brain was inactive."
+    },
+    {
+     "s": "A",
+     "t": "We now know that a night of sleep is made of repeating cycles. For many years, textbooks said that a cycle lasts about sixty minutes. More careful measurement shows that the average is closer to 90 minutes. Each cycle contains lighter sleep, deep sleep, and REM sleep. So, in a normal night, we pass through four or five cycles."
+    },
+    {
+     "s": "A",
+     "t": "To understand why this matters, think about how a memory is formed. When you learn something new, the information is first held in a small, temporary store in the brain. During sleep, the brain replays the events of the day, and moves the important parts into more permanent storage. You can think of this as a night shift, when the brain sorts and files everything that was collected during the day."
+    },
+    {
+     "s": "A",
+     "t": "What does each stage do for memory? Researchers believe that deep sleep helps us to store factual memories, such as vocabulary, dates and names. REM sleep seems to be more important for emotional memories and for creative problem solving. However, we should be careful. The field is still developing, and these links are not completely proven."
+    },
+    {
+     "s": "A",
+     "t": "Let me describe a classic experiment. Students were asked to learn a list of word pairs in the evening. One group then went to bed. The other group stayed awake for the same number of hours. After this, both groups were tested. The students who had slept remembered about 20 per cent more of the word pairs. Importantly, the difference did not come from tiredness. The test was repeated with the awake group after they had also slept, and their results improved."
+    },
+    {
+     "s": "A",
+     "t": "Other studies have found similar results with skills as well as facts. Musicians who practised a difficult piece in the evening played it more smoothly after a night of sleep, even without any extra practice. So the benefit is not limited to words and dates."
+    },
+    {
+     "s": "A",
+     "t": "This brings us to young people. Many of you are students, so this part is relevant to you. During the teenage years, the body clock shifts. Teenagers naturally become sleepy later in the evening, and they want to wake up later in the morning. Their body clocks run later than those of adults. This is biological, and not simply laziness. Teenagers do not need less sleep than adults. In fact, they need slightly more."
+    },
+    {
+     "s": "A",
+     "t": "What about naps? Many people believe that a nap must last half an hour to be useful. In fact, several studies suggest that a nap of just 10 minutes can improve alertness. Longer naps can help memory, but they may leave you feeling heavy and slow when you wake up."
+    },
+    {
+     "s": "A",
+     "t": "Our modern habits also matter. The light from phones, tablets and computers tells the brain that it is still daytime. As a result, using screens late at night delays the production of a hormone called melatonin, and this makes it harder to fall asleep."
+    },
+    {
+     "s": "A",
+     "t": "So what should you do with this information? Staying up all night to revise is the worst strategy, and coffee only hides tiredness, it does not cure it. A much better approach is to keep a regular bedtime, and to wake up at the same time every day, including at weekends. This helps your body clock to stay stable, and it gives your brain the cycles it needs to store what you have learned."
+    },
+    {
+     "s": "A",
+     "t": "In the next part of the lecture, we will look at what happens to memory when sleep is disturbed for a long period. Please keep this experiment in mind."
+    }
+   ],
+   "groups": [
+    {
+     "type": "mcq",
+     "from": 31,
+     "to": 31,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 31,
+       "q": "Until the middle of the twentieth century, many scientists believed that sleep was",
+       "o": [
+        "a time when the brain is inactive",
+        "a time for the body to grow",
+        "a habit that people learn"
+       ],
+       "a": "A"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 32,
+     "to": 34,
+     "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 32,
+       "q": "REM sleep was identified in ___.",
+       "a": [
+        "1953"
+       ]
+      },
+      {
+       "n": 33,
+       "q": "The average length of a sleep cycle is about ___ minutes.",
+       "a": [
+        "90",
+        "ninety"
+       ]
+      },
+      {
+       "n": 34,
+       "q": "Deep sleep helps to store ___ memories.",
+       "a": [
+        "factual"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 35,
+     "to": 35,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 35,
+       "q": "In the classic experiment, the students had to learn",
+       "o": [
+        "a list of word pairs",
+        "a set of puzzles",
+        "a short story"
+       ],
+       "a": "A"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 36,
+     "to": 36,
+     "instr": "Complete the sentence. Write ONE WORD AND/OR A NUMBER.",
+     "items": [
+      {
+       "n": 36,
+       "q": "The students who slept remembered about ___ per cent more.",
+       "a": [
+        "20",
+        "twenty"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 37,
+     "to": 37,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 37,
+       "q": "What does the lecturer say about teenagers' body clocks?",
+       "o": [
+        "They run later than adults' body clocks.",
+        "They need less sleep than adults.",
+        "They are the same as adults' body clocks."
+       ],
+       "a": "A"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "from": 38,
+     "to": 39,
+     "instr": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "items": [
+      {
+       "n": 38,
+       "q": "A nap of just ___ minutes can improve alertness.",
+       "a": [
+        "10",
+        "ten"
+       ]
+      },
+      {
+       "n": 39,
+       "q": "Screens late at night delay the production of ___.",
+       "a": [
+        "melatonin"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "from": 40,
+     "to": 40,
+     "instr": "Choose the correct letter, A, B or C.",
+     "items": [
+      {
+       "n": 40,
+       "q": "The lecturer's main advice to students is to",
+       "o": [
+        "study late at night",
+        "keep a regular bedtime",
+        "drink coffee when tired"
+       ],
+       "a": "B"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
