@@ -331,31 +331,31 @@
      "headings": [
       {
        "id": "i",
-       "t": "The risks of testing students too often"
-      },
-      {
-       "id": "ii",
-       "t": "Timing: an old discovery about when to study"
-      },
-      {
-       "id": "iii",
-       "t": "Recalling information as a way of strengthening it"
-      },
-      {
-       "id": "iv",
-       "t": "Why mixed practice outperforms repetition of one type"
-      },
-      {
-       "id": "v",
-       "t": "Learners' confidence in the wrong techniques"
-      },
-      {
-       "id": "vi",
        "t": "When struggle stops being useful"
       },
       {
-       "id": "vii",
+       "id": "ii",
+       "t": "Why mixed practice outperforms repetition of one type"
+      },
+      {
+       "id": "iii",
        "t": "Putting the findings into practice, with caution"
+      },
+      {
+       "id": "iv",
+       "t": "Timing: an old discovery about when to study"
+      },
+      {
+       "id": "v",
+       "t": "The risks of testing students too often"
+      },
+      {
+       "id": "vi",
+       "t": "Learners' confidence in the wrong techniques"
+      },
+      {
+       "id": "vii",
+       "t": "Recalling information as a way of strengthening it"
       },
       {
        "id": "viii",
@@ -370,32 +370,32 @@
       {
        "n": 27,
        "p": "B",
-       "a": "ii"
+       "a": "iv"
       },
       {
        "n": 28,
        "p": "C",
-       "a": "iii"
+       "a": "vii"
       },
       {
        "n": 29,
        "p": "D",
-       "a": "iv"
+       "a": "ii"
       },
       {
        "n": 30,
        "p": "E",
-       "a": "v"
+       "a": "vi"
       },
       {
        "n": 31,
        "p": "F",
-       "a": "vi"
+       "a": "i"
       },
       {
        "n": 32,
        "p": "G",
-       "a": "vii"
+       "a": "iii"
       }
      ]
     },
