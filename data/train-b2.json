@@ -1,0 +1,825 @@
+[
+ {
+  "id": "w-type-b",
+  "fix": true,
+  "skill": "writing",
+  "t": "Task 2: Essay türünü tanı (Set 2)",
+  "d": "Soruyu doğru oku, doğru yapıyı seç.",
+  "min": 5,
+  "lesson": {
+   "h": "Soru kalıbından türü bul",
+   "pts": [
+    [
+     "Anahtar ifadeyi ara",
+     "'Agree', 'both views', 'causes', 'outweigh' gibi kelimeler türü belli eder."
+    ],
+    [
+     "Soru işaretlerini say",
+     "'Problems ... solutions' kalıbı Problem–Solution'dır. Birbirinden bağımsız iki soru varsa (örneğin neden oluyor? olumsuz mu?) iki parçalı sorudur. İkisini de cevapla."
+    ],
+    [
+     "Planı türe göre kur",
+     "Tür belli olunca paragraf planı da belli olur. Önce planı yaz, sonra essay'e geç."
+    ]
+   ],
+   "trap": "'Discuss' görünce hemen kendi görüşünü savunma. Önce iki tarafı da adil anlat."
+  },
+  "items": [
+   {
+    "t": "mcq",
+    "q": "Some people say that zoos should be closed because animals deserve to live in the wild. Do you agree or disagree?",
+    "o": [
+     "Opinion (agree / disagree)",
+     "Discussion of both views",
+     "Problem – Solution",
+     "Advantages – Disadvantages",
+     "Two-part question"
+    ],
+    "a": "A",
+    "w": "'Do you agree or disagree' = görüş sorusu. Net bir pozisyon al ve baştan söyle."
+   },
+   {
+    "t": "mcq",
+    "q": "Some employers prefer hiring experienced staff, while others choose young graduates. Discuss both views and give your opinion.",
+    "o": [
+     "Opinion (agree / disagree)",
+     "Discussion of both views",
+     "Problem – Solution",
+     "Advantages – Disadvantages",
+     "Two-part question"
+    ],
+    "a": "B",
+    "w": "'Discuss both views' = iki tarafı da işle, sonra kendi görüşünü ekle."
+   },
+   {
+    "t": "mcq",
+    "q": "Many teenagers spend hours playing video games. What problems can this cause, and how can parents deal with it?",
+    "o": [
+     "Opinion (agree / disagree)",
+     "Discussion of both views",
+     "Problem – Solution",
+     "Advantages – Disadvantages",
+     "Two-part question"
+    ],
+    "a": "C",
+    "w": "'Problems' ve 'how can ... deal with it' = sorun ve çözüm. İkisine ayrı paragraf ayır."
+   },
+   {
+    "t": "mcq",
+    "q": "Nowadays many families buy most of their food from supermarkets rather than local markets. Do the advantages of this outweigh the disadvantages?",
+    "o": [
+     "Opinion (agree / disagree)",
+     "Discussion of both views",
+     "Problem – Solution",
+     "Advantages – Disadvantages",
+     "Two-part question"
+    ],
+    "a": "D",
+    "w": "'Outweigh' = hangisi ağır basıyor. İki tarafı da yaz ve sonunda karar ver."
+   },
+   {
+    "t": "mcq",
+    "q": "Fewer young people are learning a musical instrument today. Why is this happening? Is it a negative trend?",
+    "o": [
+     "Opinion (agree / disagree)",
+     "Discussion of both views",
+     "Problem – Solution",
+     "Advantages – Disadvantages",
+     "Two-part question"
+    ],
+    "a": "E",
+    "w": "Cevaplanacak iki ayrı soru var: neden ve olumsuz mu. Her birine ayrı cevap ver."
+   },
+   {
+    "t": "mcq",
+    "q": "Some argue that the best way to reduce crime is to give longer prison sentences. To what extent do you agree?",
+    "o": [
+     "Opinion (agree / disagree)",
+     "Discussion of both views",
+     "Problem – Solution",
+     "Advantages – Disadvantages",
+     "Two-part question"
+    ],
+    "a": "A",
+    "w": "'To what extent do you agree' = görüş sorusu. Katılma derecen net olmalı."
+   }
+  ]
+ },
+ {
+  "id": "w-para-b",
+  "skill": "writing",
+  "t": "Giriş cümlesini paraphrase et (Set 2)",
+  "d": "Soruyu kopyalama, kendi cümlenle yaz.",
+  "min": 5,
+  "lesson": {
+   "h": "Paraphrase'te üç hamle",
+   "pts": [
+    [
+     "Kelime grubunu değiştir",
+     "'Young people' yerine 'the younger generation' gibi bütün bir grubu değiştir."
+    ],
+    [
+     "Cümlenin sırasını çevir",
+     "Cümleyi 'It is widely thought that ...' ile başlatıp yapıyı değiştir."
+    ],
+    [
+     "Güç derecesini koru",
+     "'Must' ile 'could' aynı güçte değildir. Anlamı kaydırma."
+    ]
+   ],
+   "trap": "Eş anlamlıyı yanlış yere koyarsan cümle bozulur. Emin olmadığın kelimeyi değiştirme."
+  },
+  "items": [
+   {
+    "t": "mcq",
+    "q": "Best paraphrase (different wording, same meaning): Young people today read fewer books than in the past.",
+    "o": [
+     "The younger generation reads less literature than before.",
+     "Young people today read fewer books than in the past years.",
+     "Books are read by nobody today.",
+     "Young peoples reads fewer books."
+    ],
+    "a": "A",
+    "w": "'Young people' = 'the younger generation', 'books' = 'literature', 'in the past' = 'before'. Anlam aynı."
+   },
+   {
+    "t": "mcq",
+    "q": "Best paraphrase (different wording, same meaning): Air travel is harmful to the environment.",
+    "o": [
+     "Air travel is harmful for the environment.",
+     "Flying damages the natural world.",
+     "Aeroplanes are very fast.",
+     "Environment harm air travel."
+    ],
+    "a": "B",
+    "w": "'Air travel' = 'flying', 'harmful' = 'damages'. Birinci seçenekte sadece bir edat değişti."
+   },
+   {
+    "t": "mcq",
+    "q": "Best paraphrase (different wording, same meaning): Companies should offer flexible working hours.",
+    "o": [
+     "Companies ought to offer flexible working hours.",
+     "Firms should stop employing workers.",
+     "Businesses ought to allow employees to choose when they work.",
+     "Flexible hours are offered by Companies."
+    ],
+    "a": "C",
+    "w": "'Companies' = 'businesses', 'flexible hours' = 'choose when they work'. Yapı ve kelime değişti, anlam aynı."
+   },
+   {
+    "t": "mcq",
+    "q": "Best paraphrase (different wording, same meaning): Healthy eating habits should be taught in schools.",
+    "o": [
+     "Schools must ban unhealthy food.",
+     "Healthy eating habits ought to be taught at schools.",
+     "Children are not healthy.",
+     "Pupils ought to be educated about nutritious diets in the classroom."
+    ],
+    "a": "D",
+    "w": "'Healthy eating habits' = 'nutritious diets', 'taught' = 'educated about'. Diğerleri ya aynı ya da farklı anlam."
+   },
+   {
+    "t": "mcq",
+    "q": "Best paraphrase (different wording, same meaning): The cost of living has risen sharply in recent years.",
+    "o": [
+     "Living costs have increased considerably over the last few years.",
+     "The cost of living has risen sharply recently.",
+     "Prices never change.",
+     "Cost of living are rise sharp."
+    ],
+    "a": "A",
+    "w": "'Cost of living' = 'living costs', 'risen sharply' = 'increased considerably'. İkinci seçenek neredeyse kopya."
+   },
+   {
+    "t": "mcq",
+    "q": "Which paraphrase CHANGES the meaning? Original: Many people believe that exercise is essential for good health.",
+    "o": [
+     "A large number of individuals think physical activity is vital for staying healthy.",
+     "It is widely held that exercise plays a key role in good health.",
+     "Everyone knows that exercise is dangerous for health.",
+     "Numerous people consider sport necessary for well-being."
+    ],
+    "a": "C",
+    "w": "'Dangerous' anlamı tersine çevirir. Diğer üçü eş anlamlı ve anlamı korur."
+   }
+  ]
+ },
+ {
+  "id": "w-t1-b",
+  "skill": "writing",
+  "t": "Task 1: Karşılaştırma ve sayı kalıpları (Set 2)",
+  "d": "Genel tabloyu yaz, trendi doğru anlat.",
+  "min": 5,
+  "lesson": {
+   "h": "Veriyi kıyaslayarak anlat",
+   "pts": [
+    [
+     "Karşılaştırma yap",
+     "'Twice as high as' ve 'higher than' gibi kalıplarla iki veriyi birbirine bağla."
+    ],
+    [
+     "Yaklaşık ifadeleri kullan",
+     "'Approximately' ve 'just over' gibi kalıplar yuvarlak ya da yaklaşık sayılar için doğal ve güvenlidir."
+    ],
+    [
+     "Tabloyu gruplayarak anlat",
+     "Benzer veriyi aynı paragrafa koy. Her sayıyı sırayla sıralama."
+    ]
+   ],
+   "trap": "Sayıyı yanlış okumak en pahalı hatadır. Birimi (%, million, tonnes) mutlaka yaz."
+  },
+  "items": [
+   {
+    "t": "mcq",
+    "q": "A bar chart shows that 40% of visitors came by car and 20% by bus. Which sentence is correct?",
+    "o": [
+     "Bus use was twice as high as car use.",
+     "Car use was twice as high as bus use.",
+     "Car use was half of bus use.",
+     "Both were exactly equal."
+    ],
+    "a": "B",
+    "w": "40, 20'nin iki katıdır. 'Twice as high as' doğru kalıptır."
+   },
+   {
+    "t": "mcq",
+    "q": "Choose the best word: Exports ____ at 50 million in 2018, the highest figure in the period.",
+    "o": [
+     "peaked",
+     "bottomed out",
+     "levelled off",
+     "dipped"
+    ],
+    "a": "A",
+    "w": "'Peaked' = zirveye ulaştı. En yüksek değer için kullanılır."
+   },
+   {
+    "t": "mcq",
+    "q": "The figure was 49.8%. Which phrase is most suitable?",
+    "o": [
+     "exactly 40%",
+     "well over 60%",
+     "approximately 50%",
+     "just under 30%"
+    ],
+    "a": "C",
+    "w": "49.8 neredeyse 50'dir. 'Approximately 50%' doğru yuvarlamadır."
+   },
+   {
+    "t": "mcq",
+    "q": "Which sentence uses data correctly?",
+    "o": [
+     "The percentage of women rose than men.",
+     "The percentage of women rose from 30% to 45%, while that of men stayed at 35%.",
+     "Women is increase and men no change.",
+     "I feel women have a better life."
+    ],
+    "a": "B",
+    "w": "Başlangıç ve bitiş değerleri verilmiş ve karşılaştırma 'while' ile yapılmış. Kişisel yorum yok."
+   },
+   {
+    "t": "mcq",
+    "q": "A table has no dates, only categories (food, rent, travel). What is the best overview?",
+    "o": [
+     "In 2010 food was 30 dollars.",
+     "The table is interesting.",
+     "People should spend less on food.",
+     "Food and rent were the largest expenses, while travel was the smallest."
+    ],
+    "a": "D",
+    "w": "Overview büyük farkı ve genel resmi sayı vermeden söyler."
+   },
+   {
+    "t": "mcq",
+    "q": "Which verb fits? Sales stayed at 2 million between March and May, with no change at all.",
+    "o": [
+     "soared",
+     "collapsed",
+     "remained stable",
+     "doubled"
+    ],
+    "a": "C",
+    "w": "Değer aynı kalmış. 'Remained stable' doğru kalıptır."
+   }
+  ]
+ },
+ {
+  "id": "w-err-b",
+  "skill": "writing",
+  "t": "Sık yapılan dilbilgisi hataları (Set 2)",
+  "d": "Türkçe konuşanların en sık düştüğü tuzaklar.",
+  "min": 6,
+  "lesson": {
+   "h": "Altı yeni tuzak",
+   "pts": [
+    [
+     "Sayılamayan isim",
+     "Information, advice, research, equipment: -s almaz. 'An information' denmez."
+    ],
+    [
+     "Fewer / less",
+     "Sayılan isimle fewer (fewer cars), sayılamayanla less (less traffic)."
+    ],
+    [
+     "Depend on",
+     "'Depend' ile 'on' birlikte gelir. 'Depend of' yazılmaz."
+    ],
+    [
+     "Because / because of",
+     "Because'tan sonra cümle gelir, because of'tan sonra isim."
+    ],
+    [
+     "Make / do",
+     "Make a decision, do homework. Karıştırmak sık hatadır."
+    ],
+    [
+     "Used to + fiil",
+     "'I used to live' (eskiden). 'I am used to living' (alışkınım) farklı kalıptır."
+    ]
+   ],
+   "trap": "Türkçedeki kalıbı kelime kelime çevirme. Kalıbı İngilizce öğren."
+  },
+  "items": [
+   {
+    "t": "mcq",
+    "q": "Choose the correct sentence.",
+    "o": [
+     "Students need more informations about universities.",
+     "Students need more information about universities.",
+     "Students need more an information about universities.",
+     "Students need much informations about universities."
+    ],
+    "a": "B",
+    "w": "'Information' sayılamaz, -s almaz."
+   },
+   {
+    "t": "mcq",
+    "q": "Choose the correct sentence.",
+    "o": [
+     "There are less cars on the road today.",
+     "There is fewer cars on the road today.",
+     "There are fewer cars on the road today.",
+     "There are fewer car on the road today."
+    ],
+    "a": "C",
+    "w": "Cars sayılabilir olduğu için 'fewer' kullanılır, fiil de çoğul olur."
+   },
+   {
+    "t": "mcq",
+    "q": "Choose the correct sentence.",
+    "o": [
+     "Success depends of hard work.",
+     "Success depends on hard work.",
+     "Success depend on hard work.",
+     "Success depends to hard work."
+    ],
+    "a": "B",
+    "w": "'Depend on' sabit kalıptır. Özne tekil olduğu için 'depends' olur."
+   },
+   {
+    "t": "mcq",
+    "q": "Choose the correct word: The match was cancelled ___ the heavy rain.",
+    "o": [
+     "because",
+     "because of",
+     "although",
+     "despite of"
+    ],
+    "a": "B",
+    "w": "Sonrasında isim grubu (the heavy rain) olduğu için 'because of' kullanılır."
+   },
+   {
+    "t": "mcq",
+    "q": "Choose the correct sentence.",
+    "o": [
+     "I did a decision about my career.",
+     "I made a decision about my career.",
+     "I did decision about my career.",
+     "I made decision of my career."
+    ],
+    "a": "B",
+    "w": "'Make a decision' sabit kalıptır. 'Do' ile kullanılmaz."
+   },
+   {
+    "t": "mcq",
+    "q": "Choose the correct sentence.",
+    "o": [
+     "Everybody have their own opinion.",
+     "Every people has their own opinion.",
+     "Everybody has their own opinion.",
+     "Everybodys has their own opinion."
+    ],
+    "a": "C",
+    "w": "'Everybody' tekil sayılır, fiil 'has' olur."
+   }
+  ]
+ },
+ {
+  "id": "w-write-b",
+  "skill": "writing",
+  "t": "Yaz: görüş + gerekçe paragrafı (Set 2)",
+  "d": "Tanımak yetmez, kendin yaz. Paraphrase + görüşün.",
+  "min": 10,
+  "lesson": {
+   "h": "Görüş, neden, sonuç",
+   "pts": [
+    [
+     "1. cümle: net görüş",
+     "'I believe that ...' veya 'In my view, ...' ile ana fikrini ver."
+    ],
+    [
+     "2. cümle: neden",
+     "'This is because ...' veya 'The main reason is that ...' ile destekle."
+    ],
+    [
+     "Kontrol et",
+     "Görüşün tek bir yöne mi gidiyor? Neden ile görüş birbirine bağlı mı?"
+    ]
+   ],
+   "trap": "Neden yazmadan sadece görüş söylemek zayıf bir paragraf oluşturur."
+  },
+  "items": [
+   {
+    "t": "write",
+    "q": "Statement: Many people think that children should do household chores. Write two sentences: give your opinion and support it with one reason.",
+    "auto": [
+     {
+      "l": "En az 25 kelime yazdın",
+      "min": 25
+     },
+     {
+      "l": "Soruyu aynen kopyalamadın",
+      "not": "children should do household chores"
+     },
+     {
+      "l": "Görüşünü belirttin (ipucu)",
+      "re": "\\b(i (strongly |fully |completely |totally |partly |partially |largely |do not |don't |would |tend to |also |personally )?(agree|disagree|believe|think|feel|reckon|argue|say|support|oppose|am convinced|am against|am in favou?r)|i'd (argue|say)|in my (opinion|view)|from my (point of view|perspective)|to my mind|personally|i am of the opinion)\\b"
+     },
+     {
+      "l": "Bir neden yazdın: because, the reason, so that… (ipucu)",
+      "re": "\\b(because|since|the reason|this is why|that is why|as a result|which means|so that|due to|thanks to|therefore|for this reason)\\b"
+     }
+    ],
+    "self": [
+     "Görüşüm ve nedenim birbirine bağlı",
+     "Dilbilgisi hatası yok (özne-fiil uyumu, artikel)"
+    ],
+    "model": "In my opinion, young people ought to help with tasks at home, because this teaches them responsibility from an early age. It also gives parents more free time to spend with the family.",
+    "w": "Görüş net, neden 'because' ile verilmiş. Üçüncü bir cümle fazladan destek verir."
+   },
+   {
+    "t": "write",
+    "q": "Statement: Some people believe that cities should ban cars from the centre. Write two sentences: give your opinion and support it with one reason.",
+    "auto": [
+     {
+      "l": "En az 25 kelime yazdın",
+      "min": 25
+     },
+     {
+      "l": "Soruyu aynen kopyalamadın",
+      "not": "cities should ban cars from the centre"
+     },
+     {
+      "l": "Görüşünü belirttin (ipucu)",
+      "re": "\\b(i (strongly |fully |completely |totally |partly |partially |largely |do not |don't |would |tend to |also |personally )?(agree|disagree|believe|think|feel|reckon|argue|say|support|oppose|am convinced|am against|am in favou?r)|i'd (argue|say)|in my (opinion|view)|from my (point of view|perspective)|to my mind|personally|i am of the opinion)\\b"
+     },
+     {
+      "l": "Bir neden yazdın: because, the reason, so that… (ipucu)",
+      "re": "\\b(because|since|the reason|this is why|that is why|as a result|which means|so that|due to|thanks to|therefore|for this reason)\\b"
+     }
+    ],
+    "self": [
+     "Görüşüm ve nedenim birbirine bağlı",
+     "Dilbilgisi hatası yok (özne-fiil uyumu, artikel)"
+    ],
+    "model": "I strongly agree that vehicles should be kept out of downtown areas, since this would cut air pollution and make streets safer for pedestrians. Residents could then enjoy quieter and healthier neighbourhoods.",
+    "w": "Görüş 'I strongly agree', neden 'since' ile. Kopyalama yok: 'cars' = 'vehicles', 'centre' = 'downtown areas'."
+   },
+   {
+    "t": "write",
+    "q": "Statement: Some say that learning a foreign language is more useful than learning mathematics. Write two sentences: give your opinion and support it with one reason.",
+    "auto": [
+     {
+      "l": "En az 25 kelime yazdın",
+      "min": 25
+     },
+     {
+      "l": "Soruyu aynen kopyalamadın",
+      "not": "learning a foreign language is more useful than learning mathematics"
+     },
+     {
+      "l": "Görüşünü belirttin (ipucu)",
+      "re": "\\b(i (strongly |fully |completely |totally |partly |partially |largely |do not |don't |would |tend to |also |personally )?(agree|disagree|believe|think|feel|reckon|argue|say|support|oppose|am convinced|am against|am in favou?r)|i'd (argue|say)|in my (opinion|view)|from my (point of view|perspective)|to my mind|personally|i am of the opinion)\\b"
+     },
+     {
+      "l": "Bir neden yazdın: because, the reason, so that… (ipucu)",
+      "re": "\\b(because|since|the reason|this is why|that is why|as a result|which means|so that|due to|thanks to|therefore|for this reason)\\b"
+     }
+    ],
+    "self": [
+     "Görüşüm ve nedenim birbirine bağlı",
+     "Dilbilgisi hatası yok (özne-fiil uyumu, artikel)"
+    ],
+    "model": "Personally, I disagree with this idea, because mathematics develops logical thinking that is needed in almost every career. Language skills are valuable, but they are not necessarily more important.",
+    "w": "Görüş 'Personally, I disagree', neden 'because'. Karşı görüş kısaca kabul edilmiş."
+   }
+  ]
+ },
+ {
+  "id": "s-p1-b",
+  "skill": "speaking",
+  "t": "Part 1: Cevabı doğal şekilde uzat (Set 2)",
+  "d": "Kısa cevap yetmez. Sebep ve örnek ekle.",
+  "min": 5,
+  "lesson": {
+   "h": "Bağlaçla akıcılık",
+   "pts": [
+    [
+     "Cevabı bağla",
+     "'Because', 'so', 'although' ile cümleleri birbirine bağla."
+    ],
+    [
+     "Doğal kalıp kullan",
+     "'To be honest', 'I would say' gibi kalıplar konuşmayı doğal yapar."
+    ],
+    [
+     "Soruyu geri çevirme",
+     "Soruyu aynen tekrarlama. Direkt cevaba geç."
+    ]
+   ],
+   "trap": "Çok uzun konuşup konudan çıkma. 2-3 cümle Part 1 için yeterlidir."
+  },
+  "items": [
+   {
+    "t": "mcq",
+    "q": "Do you like your neighbourhood? Which answer is best?",
+    "o": [
+     "Yes, I do. It is quiet and green, and last month a neighbour helped me carry my shopping.",
+     "Yes.",
+     "A neighbourhood is an area where people live.",
+     "Maybe."
+    ],
+    "a": "A",
+    "w": "Cevap, sebep ve küçük bir örnek var. Tanım soruya cevap değil."
+   },
+   {
+    "t": "mcq",
+    "q": "Which is the most natural way to start an answer?",
+    "o": [
+     "Question is about my hobby, I answer now.",
+     "I will repeat the question first.",
+     "To be honest, I am not really a morning person.",
+     "No comment."
+    ],
+    "a": "C",
+    "w": "'To be honest' doğal bir başlangıçtır. Soruyu tekrarlamak puan kazandırmaz."
+   },
+   {
+    "t": "mcq",
+    "q": "You don't understand a question. What is the best thing to say?",
+    "o": [
+     "Silence",
+     "Sorry, could you repeat the question, please?",
+     "Turkish answer",
+     "Yes, yes."
+    ],
+    "a": "B",
+    "w": "Tekrar istemek normaldir ve sınavda cezalandırılmaz."
+   },
+   {
+    "t": "mcq",
+    "q": "Do you often use public transport? Which answer sounds most fluent?",
+    "o": [
+     "Yes. Often. Bus.",
+     "I am using bus.",
+     "Public transport is a system.",
+     "Fairly often, because I don't own a car, so the bus is my daily choice."
+    ],
+    "a": "D",
+    "w": "Sebep ve sonuç bağlaçla bağlanmış ('because', 'so'). Dilbilgisi doğru."
+   },
+   {
+    "t": "mcq",
+    "q": "Which answer includes a contrast connector?",
+    "o": [
+     "I like winter because I enjoy snow.",
+     "I cook every day.",
+     "Although I enjoy cooking, I rarely have time for it during the week.",
+     "Cooking is nice and good."
+    ],
+    "a": "C",
+    "w": "'Although' zıtlık kurar ve cümleyi daha gelişmiş yapar."
+   },
+   {
+    "t": "mcq",
+    "q": "What should you do if the examiner asks a simple question?",
+    "o": [
+     "Answer directly, then add a reason or detail",
+     "Give a one-word answer",
+     "Ask a question back each time",
+     "Memorise a speech"
+    ],
+    "a": "A",
+    "w": "Önce cevap, sonra sebep ya da ayrıntı. Part 1'in formülü budur."
+   }
+  ]
+ },
+ {
+  "id": "s-p2-b",
+  "skill": "speaking",
+  "t": "Part 2: Anlatı ve duygu kalıpları (Set 2)",
+  "d": "1 dakika hazırlık, 1-2 dakika konuşma.",
+  "min": 4,
+  "lesson": {
+   "h": "Kartı hikâyeye çevir",
+   "pts": [
+    [
+     "Kronolojik anlat",
+     "'First', 'then', 'in the end' ile olayı sıraya diz."
+    ],
+    [
+     "Duyguyu ekle",
+     "'I felt ...' ve 'It made me ...' ile duygunu söyle. Konuşma canlanır."
+    ],
+    [
+     "Bağla ve bitir",
+     "Son cümlede 'overall' ile neden önemli olduğunu söyle."
+    ]
+   ],
+   "trap": "Karttaki son soru çoğunlukla 'why' ile biter. Mutlaka cevapla."
+  },
+  "items": [
+   {
+    "t": "mcq",
+    "q": "Which phrase helps you organise a story in order?",
+    "o": [
+     "In conclusion of conclusion",
+     "Maybe or not",
+     "First of all ... then ... in the end",
+     "Because because"
+    ],
+    "a": "C",
+    "w": "Sıra kalıpları dinleyen kişinin seni takip etmesini sağlar."
+   },
+   {
+    "t": "mcq",
+    "q": "The card says 'explain why this was important to you'. When do you answer this?",
+    "o": [
+     "Include it, usually at the end",
+     "Never, it is optional",
+     "Before the other points only",
+     "Only if the examiner asks"
+    ],
+    "a": "A",
+    "w": "Karttaki her başlığa değin. 'Why' kısmı genellikle sona bırakılır."
+   },
+   {
+    "t": "mcq",
+    "q": "Which sentence adds a feeling?",
+    "o": [
+     "I went to the festival in July.",
+     "The festival has many stalls.",
+     "There were three bands.",
+     "It made me feel proud and a little nervous at the same time."
+    ],
+    "a": "D",
+    "w": "Duygu sözcükleri (proud, nervous) anlatıyı kişiselleştirir."
+   },
+   {
+    "t": "mcq",
+    "q": "You cannot remember a detail. What is the best response?",
+    "o": [
+     "Stop talking",
+     "Say 'I can't remember exactly, but I think ...' and continue",
+     "Say 'I forgot' and finish",
+     "Change the topic completely"
+    ],
+    "a": "B",
+    "w": "Akıcılığı korumak, sessizlikten daha iyidir."
+   }
+  ]
+ },
+ {
+  "id": "s-say-b",
+  "skill": "speaking",
+  "t": "Konuş: Part 1 cevabını kendin kur (Set 2)",
+  "d": "Önce yüksek sesle söyle, sonra özetini yaz.",
+  "min": 10,
+  "lesson": {
+   "h": "Sesli prova, kısa not",
+   "pts": [
+    [
+     "Sesli söyle",
+     "Cevabı kendi sesinle söyle. Kulağın doğru kalıbı tanır."
+    ],
+    [
+     "Yaz ve karşılaştır",
+     "Yazdığın metinde bağlaç ve örnek var mı bak."
+    ],
+    [
+     "Bir kez daha söyle",
+     "Düzelttiğin hâli tekrar söyle. İkinci deneme genelde daha akıcı olur."
+    ]
+   ],
+   "trap": "Yazı yazar gibi konuşma. Konuşma dili kısa ve doğal olmalı."
+  },
+  "items": [
+   {
+    "t": "write",
+    "q": "Do you like going to the cinema? Say your answer aloud, then write what you said.",
+    "auto": [
+     {
+      "l": "En az 15 kelime yazdın",
+      "min": 15
+     },
+     {
+      "l": "Bir sebep verdin: because, the reason, which helps… (ipucu)",
+      "re": "\\b(because|since|the reason|that's why|that is why|which is why|which helps|this helps|it helps|so that|so i|, so|due to|thanks to)\\b"
+     },
+     {
+      "l": "Bir örnek ya da an anlattın: for example, last week, ago… (ipucu)",
+      "re": "(\\bfor example\\b|\\bfor instance\\b|\\be\\.g\\.|\\bsuch as\\b|\\blast (night|week|month|year|summer|winter|spring|weekend)\\b|\\bago\\b|\\byesterday\\b|\\brecently\\b|\\bonce\\b|\\bone time\\b|\\bthe other day\\b|\\bthis (morning|week|month)\\b|\\bwhen i was\\b|\\bon (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b)"
+     }
+    ],
+    "self": [
+     "Yüksek sesle de söyledim",
+     "Doğal konuştum, ezber değil"
+    ],
+    "model": "Yes, I do. I enjoy it because the big screen makes films feel more exciting. For example, last month I watched a comedy with my friends and we laughed all night.",
+    "w": "Cevap, sebep ve küçük bir örnek var."
+   },
+   {
+    "t": "write",
+    "q": "What do you usually eat for breakfast? Say your answer aloud, then write what you said.",
+    "auto": [
+     {
+      "l": "En az 15 kelime yazdın",
+      "min": 15
+     },
+     {
+      "l": "Bir sebep verdin: because, the reason, which helps… (ipucu)",
+      "re": "\\b(because|since|the reason|that's why|that is why|which is why|which helps|this helps|it helps|so that|so i|, so|due to|thanks to)\\b"
+     },
+     {
+      "l": "Bir örnek ya da an anlattın: for example, last week, ago… (ipucu)",
+      "re": "(\\bfor example\\b|\\bfor instance\\b|\\be\\.g\\.|\\bsuch as\\b|\\blast (night|week|month|year|summer|winter|spring|weekend)\\b|\\bago\\b|\\byesterday\\b|\\brecently\\b|\\bonce\\b|\\bone time\\b|\\bthe other day\\b|\\bthis (morning|week|month)\\b|\\bwhen i was\\b|\\bon (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b)"
+     }
+    ],
+    "self": [
+     "Yüksek sesle de söyledim",
+     "Doğal konuştum, ezber değil"
+    ],
+    "model": "I usually have bread, cheese and tea, because it keeps me full until lunch. For instance, this morning I also added some olives and a boiled egg.",
+    "w": "Rutini sebeple açıkladı ve bugünden bir örnek verdi."
+   },
+   {
+    "t": "write",
+    "q": "Do you prefer living in a city or in the countryside? Say your answer aloud, then write what you said.",
+    "auto": [
+     {
+      "l": "En az 15 kelime yazdın",
+      "min": 15
+     },
+     {
+      "l": "Bir sebep verdin: because, the reason, which helps… (ipucu)",
+      "re": "\\b(because|since|the reason|that's why|that is why|which is why|which helps|this helps|it helps|so that|so i|, so|due to|thanks to)\\b"
+     },
+     {
+      "l": "Bir örnek ya da an anlattın: for example, last week, ago… (ipucu)",
+      "re": "(\\bfor example\\b|\\bfor instance\\b|\\be\\.g\\.|\\bsuch as\\b|\\blast (night|week|month|year|summer|winter|spring|weekend)\\b|\\bago\\b|\\byesterday\\b|\\brecently\\b|\\bonce\\b|\\bone time\\b|\\bthe other day\\b|\\bthis (morning|week|month)\\b|\\bwhen i was\\b|\\bon (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b)"
+     }
+    ],
+    "self": [
+     "Yüksek sesle de söyledim",
+     "Doğal konuştum, ezber değil"
+    ],
+    "model": "I prefer the city because there are more jobs and things to do. For example, two years ago I moved to Istanbul and I met many interesting people.",
+    "w": "Tercih, sebep ve gerçek bir an. Üç parça da var."
+   },
+   {
+    "t": "write",
+    "q": "How often do you use your phone during the day? Say your answer aloud, then write what you said.",
+    "auto": [
+     {
+      "l": "En az 15 kelime yazdın",
+      "min": 15
+     },
+     {
+      "l": "Bir sebep verdin: because, the reason, which helps… (ipucu)",
+      "re": "\\b(because|since|the reason|that's why|that is why|which is why|which helps|this helps|it helps|so that|so i|, so|due to|thanks to)\\b"
+     },
+     {
+      "l": "Bir örnek ya da an anlattın: for example, last week, ago… (ipucu)",
+      "re": "(\\bfor example\\b|\\bfor instance\\b|\\be\\.g\\.|\\bsuch as\\b|\\blast (night|week|month|year|summer|winter|spring|weekend)\\b|\\bago\\b|\\byesterday\\b|\\brecently\\b|\\bonce\\b|\\bone time\\b|\\bthe other day\\b|\\bthis (morning|week|month)\\b|\\bwhen i was\\b|\\bon (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b)"
+     }
+    ],
+    "self": [
+     "Yüksek sesle de söyledim",
+     "Doğal konuştum, ezber değil"
+    ],
+    "model": "I use it all the time, mostly for messages, because my family and friends live in different cities. Yesterday, for example, I spent almost three hours on video calls.",
+    "w": "Sıklık, sebep ve dünden somut bir örnek."
+   }
+  ]
+ }
+]

@@ -1,0 +1,518 @@
+[
+ {
+  "id": "r-tfng-b",
+  "skill": "reading",
+  "t": "True / False / Not Given (Set 2)",
+  "d": "Bilgi metinde var mı, tersi mi, hiç yok mu?",
+  "min": 6,
+  "lesson": {
+   "h": "Derece ve belirsizlik sözcükleri",
+   "pts": [
+    [
+     "Kesinlik derecesi",
+     "'May', 'hope', 'some', 'few' gibi sözcükler iddiayı yumuşatır. Soru 'will', 'all', 'definitely' derse metinle uyuşmayabilir."
+    ],
+    [
+     "FALSE için çelişki gerek",
+     "Metin tersini açıkça söylemiyorsa FALSE değildir. Konuya hiç girmiyorsa NOT GIVEN seç."
+    ],
+    [
+     "Karşılaştırma ve neden",
+     "Soru 'more than', 'because' gibi bir bağ kuruyorsa, metin bu bağı gerçekten kuruyor mu diye bak."
+    ]
+   ],
+   "trap": "Konu metinde geçiyor diye TRUE deme. Sorudaki her parça (sayı, karşılaştırma, sebep) metinde ayrı ayrı doğrulanmalı."
+  },
+  "pass": {
+   "title": "Tidal power",
+   "paras": [
+    "Tidal power stations generate electricity from the regular rise and fall of the sea. Unlike wind or sunshine, tides can be predicted years in advance, which makes the output easy to plan around. The first large station opened in France in 1966 and is still running today.",
+    "Yet tidal energy remains rare. Barrages built across river mouths can damage the habitats of fish and wading birds, and construction is expensive. Engineers are now testing underwater turbines that resemble small wind turbines, hoping they will be cheaper and less harmful, although results so far come from only a few sites."
+   ]
+  },
+  "items": [
+   {
+    "t": "tfng",
+    "q": "Tide times can be forecast a long time before they happen.",
+    "a": "TRUE",
+    "w": "Metin 'tides can be predicted years in advance' diyor. 'Forecast a long time before' bunun paraphrase'i."
+   },
+   {
+    "t": "tfng",
+    "q": "The large French station opened in 1966 has since stopped operating.",
+    "a": "FALSE",
+    "w": "Metin istasyonun 'is still running today' olduğunu söylüyor. Soru kapandığını iddia ediyor, bu çelişki."
+   },
+   {
+    "t": "tfng",
+    "q": "Wind farms produce more electricity worldwide than tidal stations.",
+    "a": "NOT GIVEN",
+    "w": "Metin rüzgârı yalnızca 'tides are predictable, unlike wind' bağlamında anıyor. Üretim miktarı karşılaştırması verilmemiş."
+   },
+   {
+    "t": "tfng",
+    "q": "Barrages across river mouths may harm the places where some birds and fish live.",
+    "a": "TRUE",
+    "w": "'Can damage the habitats of fish and wading birds' ifadesi 'may harm the places where they live' ile aynı anlama geliyor."
+   },
+   {
+    "t": "tfng",
+    "q": "Underwater turbines have already been tested at a large number of sites.",
+    "a": "FALSE",
+    "w": "Metin sonuçların 'only a few sites'tan geldiğini söylüyor. Few ile a large number zıttır."
+   },
+   {
+    "t": "tfng",
+    "q": "European governments give money to tidal energy research.",
+    "a": "NOT GIVEN",
+    "w": "Metin hükümetlerden ya da finansmandan hiç söz etmiyor. Tahmin etme, kanıt yoksa NOT GIVEN."
+   }
+  ]
+ },
+ {
+  "id": "r-gap-b",
+  "skill": "reading",
+  "t": "Boşluk doldurma ve kelime sınırı (Set 2)",
+  "d": "Cevap metinden, aynen ve sınıra uyarak yazılır.",
+  "min": 6,
+  "lesson": {
+   "h": "Doğru sayıyı ve doğru kelimeyi seç",
+   "pts": [
+    [
+     "Cevaplar sırayla gelir",
+     "Boşluk doldurma soruları çoğunlukla metindeki sırayı izler. Bir önceki cevabın bulunduğu yerden aramaya devam et."
+    ],
+    [
+     "Aynı türden birkaç aday",
+     "Metinde iki yıl ya da iki sayı varsa soruyu dikkatle oku: hangisi olay, hangisi başka bir şey?"
+    ],
+    [
+     "Dilbilgisi uyumu",
+     "Boşluktan önceki 'a', 'an', 'the' ve çoğul ekleri ipucudur. Cevabı metindeki hâliyle yaz."
+    ]
+   ],
+   "trap": "Sayıyı rakamla da yazsan kelimeyle de yazsan cevap kabul edilebilir, ama kelime sınırına yine uy. 1974 ile 1890 gibi iki yılı karıştırma."
+  },
+  "pass": {
+   "title": "The harbour museum",
+   "paras": [
+    "The harbour museum was founded in 1974 by a retired sea captain who wanted to preserve the stories of local fishermen. It occupies a restored warehouse beside the old lighthouse. The most popular exhibit is a full-size wooden rowing boat built in 1890.",
+    "Entry is free for children under twelve, while adults pay six euros. The museum is closed on Mondays, but on Saturdays it offers guided tours in three languages. Volunteers, who number about forty, also run a small shop selling maps and postcards."
+   ]
+  },
+  "items": [
+   {
+    "t": "gap",
+    "q": "The museum was started by a retired ______. (NO MORE THAN TWO WORDS)",
+    "a": [
+     "sea captain"
+    ],
+    "w": "'A retired sea captain' ifadesinden 'sea captain' alınır. İki kelime sınırına uyuyor."
+   },
+   {
+    "t": "gap",
+    "q": "The museum is housed in a restored ______. (ONE WORD)",
+    "a": [
+     "warehouse"
+    ],
+    "w": "'It occupies a restored warehouse' cümlesi. Occupies yerine 'is housed in' kullanılmış, bu paraphrase."
+   },
+   {
+    "t": "gap",
+    "q": "The rowing boat on display was built in ______. (ONE NUMBER)",
+    "a": [
+     "1890"
+    ],
+    "w": "1974 müzenin kuruluş yılı, 1890 ise teknenin yapım yılı. Soru tekneyi soruyor."
+   },
+   {
+    "t": "gap",
+    "q": "Adults must pay ______ euros to enter. (ONE NUMBER)",
+    "a": [
+     "6",
+     "six"
+    ],
+    "w": "'Adults pay six euros.' 6 ya da six kabul edilir."
+   },
+   {
+    "t": "gap",
+    "q": "Guided tours on Saturdays are available in ______ languages. (ONE NUMBER)",
+    "a": [
+     "3",
+     "three"
+    ],
+    "w": "'Guided tours in three languages' ifadesi. Cumartesi turları kastediliyor."
+   },
+   {
+    "t": "gap",
+    "q": "The volunteers' shop sells postcards and ______. (ONE WORD)",
+    "a": [
+     "maps"
+    ],
+    "w": "'A small shop selling maps and postcards' cümlesinde postcards dışında kalan kelime maps."
+   }
+  ]
+ },
+ {
+  "id": "r-head-b",
+  "skill": "reading",
+  "t": "Başlık eşleştirme (Set 2)",
+  "d": "Her paragrafın ana fikrine uyan başlığı seç.",
+  "min": 5,
+  "lesson": {
+   "h": "Başlığın genişliğini ölç",
+   "pts": [
+    [
+     "Çok dar başlık",
+     "Paragrafın sadece bir ayrıntısını anlatan başlık yanlıştır. Başlık bütün paragrafı kapsamalı."
+    ],
+    [
+     "Olumlu mu olumsuz mu?",
+     "Paragraf bir sorundan mı yoksa bir yarardan mı söz ediyor? Başlığın tonu paragrafla uyuşmalı."
+    ],
+    [
+     "Kim, ne yapıyor?",
+     "Özneyi ve ana eylemi bul: halk mı, uzmanlar mı, doğa mı? Başlıklar bunu yansıtır."
+    ]
+   ],
+   "trap": "Dördüncü paragrafta 'hospital' geçer, ama başlık hastane değil, yeşil görüntünün sağlığa etkisidir. Tek kelime değil, paragrafın ana mesajı belirleyici."
+  },
+  "fix": true,
+  "items": [
+   {
+    "t": "mcq",
+    "q": "Paragraph 1: On hot days, streets lined with trees can be several degrees cooler than those without. Leaves shade the pavement, and water evaporating from them takes heat out of the air.",
+    "o": [
+     "Cooling the streets",
+     "A costly conflict beneath the pavement",
+     "Homes for wildlife",
+     "Health gains from green views",
+     "Planting trees together",
+     "The history of the timber trade"
+    ],
+    "a": "A",
+    "w": "Gölge ve buharlaşma ile sokakların serinlemesi anlatılıyor. Ana fikir: Cooling the streets."
+   },
+   {
+    "t": "mcq",
+    "q": "Paragraph 2: Not all effects are welcome. As roots grow, they push up paving stones and crack underground pipes, and councils spend large sums repairing the damage every year.",
+    "o": [
+     "Cooling the streets",
+     "A costly conflict beneath the pavement",
+     "Homes for wildlife",
+     "Health gains from green views",
+     "Planting trees together",
+     "The history of the timber trade"
+    ],
+    "a": "B",
+    "w": "Kökler kaldırımı ve boruları bozuyor, belediyeler onarıma para harcıyor. Olumsuz ve maliyetli bir durum: A costly conflict beneath the pavement."
+   },
+   {
+    "t": "mcq",
+    "q": "Paragraph 3: A single mature oak may shelter hundreds of insect species, and these in turn feed birds and bats that would otherwise leave the city.",
+    "o": [
+     "Cooling the streets",
+     "A costly conflict beneath the pavement",
+     "Homes for wildlife",
+     "Health gains from green views",
+     "Planting trees together",
+     "The history of the timber trade"
+    ],
+    "a": "C",
+    "w": "Ağaç böceklere, böcekler de kuş ve yarasalara yuva ve besin oluyor. Başlık: Homes for wildlife."
+   },
+   {
+    "t": "mcq",
+    "q": "Paragraph 4: Hospital patients whose windows face trees often recover faster, and office workers with a green view report lower stress.",
+    "o": [
+     "Cooling the streets",
+     "A costly conflict beneath the pavement",
+     "Homes for wildlife",
+     "Health gains from green views",
+     "Planting trees together",
+     "The history of the timber trade"
+    ],
+    "a": "D",
+    "w": "Hem hastaların iyileşmesi hem çalışanların stresi anlatılıyor. İkisini de kapsayan başlık: Health gains from green views."
+   },
+   {
+    "t": "mcq",
+    "q": "Paragraph 5: In several towns, local residents have organised weekends where they plant saplings along their own roads, with the council supplying the young trees.",
+    "o": [
+     "Cooling the streets",
+     "A costly conflict beneath the pavement",
+     "Homes for wildlife",
+     "Health gains from green views",
+     "Planting trees together",
+     "The history of the timber trade"
+    ],
+    "a": "E",
+    "w": "Halkın birlikte fidan dikmesi anlatılıyor. Başlık: Planting trees together. Timber trade ile ilgisi yok."
+   }
+  ]
+ },
+ {
+  "id": "r-para-b",
+  "skill": "reading",
+  "t": "Eş anlamlıyı yakala (Set 2)",
+  "d": "Soru ve metin farklı kelimelerle aynı şeyi söyler.",
+  "min": 5,
+  "lesson": {
+   "h": "Zıtlık ve sınırlama yapıları",
+   "pts": [
+    [
+     "Despite / although",
+     "İkisi de 'bir şeye rağmen' demektir. Cümlenin sırası değişse bile anlam aynı kalır."
+    ],
+    [
+     "Only ve few",
+     "Kısıtlayıcı sözcükler kapsamı daraltır. 'Only under 25' demek, 25 ve üzerinin etkilenmediği demektir."
+    ],
+    [
+     "Fiilin gücü",
+     "'Reluctant' gibi duygu sözcükleri 'did not really want to' ile paraphrase edilir. Gücü korunmalı: isteksiz ile reddetmek aynı şey değil."
+    ]
+   ],
+   "trap": "Kelimesi kelimesine aynı sözcükleri taşıyan seçenek çoğu zaman anlamı çevirmiştir. Önce ifadenin 'yönünü' (olumlu, olumsuz, zıt) çöz, sonra seçenekleri karşılaştır."
+  },
+  "items": [
+   {
+    "t": "mcq",
+    "q": "Statement: The company cut its workforce to save money. Which sentence says the same thing?",
+    "o": [
+     "The firm hired extra staff to meet demand.",
+     "The firm reduced staff numbers in order to lower costs.",
+     "Salaries were increased for all employees.",
+     "The firm moved to a bigger office."
+    ],
+    "a": "B",
+    "w": "cut its workforce = reduced staff numbers, to save money = in order to lower costs."
+   },
+   {
+    "t": "mcq",
+    "q": "Statement: Heavy rain prevented the match from taking place. Which sentence says the same thing?",
+    "o": [
+     "The match ended in a draw.",
+     "Fans were banned from the stadium.",
+     "The game could not be played because of the weather.",
+     "The players refused to take part."
+    ],
+    "a": "C",
+    "w": "heavy rain = the weather, prevented ... from taking place = could not be played."
+   },
+   {
+    "t": "mcq",
+    "q": "Statement: Despite the high price, the product sold well. Which sentence says the same thing?",
+    "o": [
+     "It sold poorly because it cost so much.",
+     "It was cheaper than its rivals.",
+     "The price dropped after sales rose.",
+     "Although it was expensive, many people bought it."
+    ],
+    "a": "D",
+    "w": "despite the high price = although it was expensive, sold well = many people bought it."
+   },
+   {
+    "t": "mcq",
+    "q": "Statement: The new rule applies only to drivers under twenty-five. Which sentence says the same thing?",
+    "o": [
+     "People aged twenty-five or older are not affected by the regulation.",
+     "All drivers must follow the rule.",
+     "Drivers under twenty-five are exempt.",
+     "The rule will be introduced in twenty-five cities."
+    ],
+    "a": "A",
+    "w": "applies only to under twenty-five = those twenty-five or older are not affected. rule = regulation."
+   },
+   {
+    "t": "mcq",
+    "q": "Statement: She was reluctant to accept the job offer. Which sentence says the same thing?",
+    "o": [
+     "She accepted immediately.",
+     "She did not really want to take the position.",
+     "She applied for several jobs.",
+     "The offer was withdrawn."
+    ],
+    "a": "B",
+    "w": "reluctant = did not really want to, accept the job offer = take the position."
+   }
+  ]
+ },
+ {
+  "id": "l-fix-b",
+  "skill": "listening",
+  "t": "Düzeltme tuzakları (Set 2)",
+  "d": "Konuşmacı fikrini değiştirir. Son söyleneni yaz.",
+  "min": 5,
+  "audio": true,
+  "lesson": {
+   "h": "Neden ve ekleme tuzakları",
+   "pts": [
+    [
+     "Sebep bağlaçları",
+     "'Because', 'so', 'but' bir kararın neden değiştiğini anlatır. Son karar çoğu zaman 'so' ya da 'but'tan sonra gelir; yine de cümlenin sonuna kadar dinle."
+    ],
+    [
+     "Düzeltme mi, ekleme mi?",
+     "'Make that' ya da 'too' bilgiyi değiştirir ya da toplamı artırır. Sayıyı yeniden hesapla."
+    ],
+    [
+     "Elenen seçeneği hatırla",
+     "İlk söylenen ve reddedilen şık seçenekler arasında mutlaka vardır. Onu işaretleme."
+    ]
+   ],
+   "trap": "Cümle bitmeden cevap seçme. Düzeltme çoğunlukla cümlenin sonunda gelir."
+  },
+  "items": [
+   {
+    "t": "mcq",
+    "q": "Where will the meeting be held?",
+    "o": [
+     "Room 12",
+     "Room 21",
+     "Room 22",
+     "Room 2"
+    ],
+    "a": "B",
+    "w": "'Hang on' ile ilk oda iptal ediliyor, yeni oda twenty-one.",
+    "say": "We'll hold the meeting in room twelve. Hang on, that one's being painted, so let's use room twenty-one."
+   },
+   {
+    "t": "mcq",
+    "q": "What will the group have for lunch?",
+    "o": [
+     "Pizza",
+     "Salad",
+     "Soup",
+     "Sandwiches"
+    ],
+    "a": "D",
+    "w": "'But' ile pizza reddediliyor, 'so' sonucu sandviç.",
+    "say": "I was going to order pizza, but Sam can't eat cheese, so we'll get sandwiches instead."
+   },
+   {
+    "t": "mcq",
+    "q": "What time does the guest arrive?",
+    "o": [
+     "4.15",
+     "4.30",
+     "5.15",
+     "5.30"
+    ],
+    "a": "C",
+    "w": "Tren iptal oluyor, yeni varış quarter past five yani 5.15.",
+    "say": "Her train gets in at half past four. Actually, she texted to say it's been cancelled, so she'll come on the later one, at a quarter past five."
+   },
+   {
+    "t": "mcq",
+    "q": "How many people is the table booked for?",
+    "o": [
+     "Seven",
+     "Six",
+     "Eight",
+     "Five"
+    ],
+    "a": "A",
+    "w": "'Make that seven' ile altı yediye çıkıyor. Priya da geliyor.",
+    "say": "I booked a table for six. Oh, and Priya is coming too, so make that seven."
+   },
+   {
+    "t": "mcq",
+    "q": "Which item does the customer want to return?",
+    "o": [
+     "The grey scarf",
+     "The blue jacket",
+     "Both items",
+     "Neither item"
+    ],
+    "a": "B",
+    "w": "Atkı beğeniliyor, ceket küçük. İade edilecek olan ceket.",
+    "say": "I bought the blue jacket and the grey scarf. The scarf is lovely, but the jacket is too small, so I'd like to return that."
+   }
+  ]
+ },
+ {
+  "id": "l-num-b",
+  "skill": "listening",
+  "t": "Sayılar, harfler, numaralar (Set 2)",
+  "d": "13 ile 30, harf harf okunan isimler, telefon numaraları.",
+  "min": 5,
+  "audio": true,
+  "lesson": {
+   "h": "Triple, fiyat ve sıra sayıları",
+   "pts": [
+    [
+     "Triple ve double",
+     "'Triple two' = 222, 'double nine' = 99. Kaç kez tekrar olduğunu say."
+    ],
+    [
+     "Fiyatlar",
+     "'Fifteen pounds fifty' = £15.50. 'Fifteen' (15) ile 'fifty' (50) karışabilir: -teen sonda, -ty ilk hecede vurgulanır."
+    ],
+    [
+     "Sıra sayıları",
+     "Thirteenth = 13., thirtieth = 30. Sondaki -th'e ve vurguya bak. Tarihlerde sık tuzak."
+    ]
+   ],
+   "trap": "Kodlarda harfle rakamı yan yana, boşluksuz yaz (B799K2). Okunan her parçayı sırayla not et, sonra birleştir."
+  },
+  "items": [
+   {
+    "t": "gap",
+    "q": "Write the guest's family name.",
+    "a": [
+     "pemberton"
+    ],
+    "w": "Harfleri sırayla yakala: P-E-M-B-E-R-T-O-N.",
+    "say": "The family name is Pemberton. That's P, E, M, B, E, R, T, O, N."
+   },
+   {
+    "t": "gap",
+    "q": "Write the booking reference.",
+    "a": [
+     "b799k2"
+    ],
+    "w": "B, seven, double nine (99), K, two. Sonuç B799K2.",
+    "say": "Your booking reference is B, seven, double nine, K, two."
+   },
+   {
+    "t": "gap",
+    "q": "How much is the ticket? Write the number.",
+    "a": [
+     "15.50",
+     "15.5",
+     "£15.50",
+     "£15.5"
+    ],
+    "w": "'Fifteen pounds fifty' = 15.50. Fifteen (15) ve fifty (50) karışmasın.",
+    "say": "The ticket costs fifteen pounds fifty."
+   },
+   {
+    "t": "gap",
+    "q": "Write the phone number.",
+    "a": [
+     "07952266618",
+     "07952 266618",
+     "07952 266 618",
+     "0795 226 6618",
+     "0795 2266 618"
+    ],
+    "w": "Oh = 0, 'double two' = 22, 'triple six' = 666. Rakamlar: 0 7 9 5 2 2 6 6 6 1 8.",
+    "say": "You can reach me on oh, seven, nine, five, double two, triple six, one, eight."
+   },
+   {
+    "t": "mcq",
+    "q": "Which date is the exam?",
+    "o": [
+     "13 March",
+     "30 March",
+     "3 March",
+     "13 May"
+    ],
+    "a": "A",
+    "w": "'The thirteenth' = 13. 'Not the thirtieth' ile 30 elenir.",
+    "say": "The exam is on the thirteenth of March, not the thirtieth."
+   }
+  ]
+ }
+]

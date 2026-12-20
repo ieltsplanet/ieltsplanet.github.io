@@ -17,6 +17,7 @@ function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAl
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pad(n){return n<10?'0'+n:''+n}
 function band(tab,s){for(var i=0;i<tab.length;i++)if(s>=tab[i][0])return tab[i][1];return 0}
+function gk(a,v){var x=nz(a),y=nz(String(v).replace(/(\d),(\d)/g,'$1.$2'));if(x===y)return true;if(/\d/.test(x)){var c=function(t){return t.replace(/[\s\-]/g,'')};return c(x)===c(y)}return false}
 function nz(s){return String(s).toLowerCase().replace(/[^a-z0-9£.\- ]/g,'').replace(/\s+/g,' ').trim()}
 function jget(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(u);return r.json()})}
 function uid(){return U?U.id:'guest'}
@@ -1400,7 +1401,7 @@ function miniRun(wk,s){
     }
     if(g.type==='gap'){
       var inp=$('#gi');
-      function chk(){if(Z.ans)return;var v=inp.value.trim();if(!v)return;var right=it.a.some(function(x){return nz(x)===nz(v)});inp.disabled=true;$('#gc').disabled=true;done(right,it.a[0])}
+      function chk(){if(Z.ans)return;var v=inp.value.trim();if(!v)return;var right=it.a.some(function(x){return gk(x,v)});inp.disabled=true;$('#gc').disabled=true;done(right,it.a[0])}
       $('#gc').onclick=chk;inp.onkeydown=function(e){if(e.key==='Enter')chk()};inp.focus();WKEY=null;
     }else{
       function pickv(v,b){
@@ -1423,7 +1424,7 @@ var TR={list:null};
 var SK=[['reading','Reading','r'],['listening','Listening','l'],['writing','Writing','w'],['speaking','Speaking','s']];
 function trLoad(){
   if(TR.list)return Promise.resolve(TR.list);
-  return jget('data/train.json').then(function(d){TR.list=d;return d});
+  return Promise.all(['data/train.json','data/train-b1.json','data/train-b2.json'].map(function(f,i){return jget(f).then(function(d){return d||[]},function(){return []})})).then(function(r){TR.list=r[0].concat(r[1],r[2]);return TR.list});
 }
 function trProg(){return peekDraft('train')||{}}
 function trSave(id,sc,tot){
