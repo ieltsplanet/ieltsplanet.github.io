@@ -102,7 +102,7 @@ function renderBrand(){
   '<h3 class="bh">Arayüz örnekleri</h3><div class="card"><div class="row"><a class="pill p" href="#/brand">Birincil düğme</a><a class="pill" href="#/brand">İkincil düğme</a><a class="pill o" href="#/brand">Vurgu düğmesi</a><span class="badge">Etiket</span></div><p class="mut" style="font-size:14px;margin:12px 0 0">Köşeler tam yuvarlak (pill) ya da 22 piksel yarıçaplı kartlar. Kalın 2 piksellik çerçeveler.</p></div>'+
   '<h3 class="bh">Sınav ekranları</h3><p class="mut" style="max-width:680px">Reading, Listening, Writing ve Speaking sınav ekranları resmi IELTS bilgisayar arayüzünü birebir izler. Bu ekranlarda marka renkleri ve yazı tipi kullanılmaz.</p>';
 }
-var routes={home:renderHome,practice:renderPractice,history:renderHistory,auth:renderAuth,plan:renderPlan,account:renderAccount,words:renderWords,rules:renderRules,tips:renderTips,guide:renderGuide,brand:renderBrand,feedback:renderFeedback,mini:renderMini,train:renderTrain};
+var routes={home:renderHome,practice:renderPractice,history:renderHistory,auth:renderAuth,plan:renderPlan,account:renderAccount,words:renderWords,rules:renderRules,tips:renderTips,guide:renderGuide,brand:renderBrand,feedback:renderFeedback,mini:renderMini,train:renderTrain,today:renderToday};
 function go(h){location.hash=h}
 window.IP_ROUTE=function(){route()};
 function route(){
@@ -148,7 +148,7 @@ function planetArt(){
 function fcard(href,t,d,ic){return '<a class="fcd" href="'+href+'"><span class="fic">'+ic+'</span><span><b>'+t+'</b><small>'+d+'</small></span></a>'}
 var IC={plan:'<svg viewBox="0 0 24 24"><path d="M5 4h14a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm2 5h10M7 13h10M7 17h6"/></svg>',word:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zm4 4h8M8 12h5"/></svg>',quiz:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-2.5 6.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .8-1 1.7M12 17v.5"/></svg>',read:'<svg viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zm16 0h-7M20 5v13h-7"/></svg>',list:'<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',score:'<svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>',err:'<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></svg>',rule:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zm-3 9l2 2 4-4"/></svg>',det:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'};
 function renderHome(){
-  APP.innerHTML='<div id="xp"></div><div id="td"></div><div id="ed"></div><section class="hero"><div><h1>IELTS’e<br>ücretsiz<br>hazırlan.</h1><p>Bilgisayarda yapılan sınav ekranına benzeyen arayüzde Reading, Listening, Writing ve Speaking pratiği. Haftalık planın, kelime çalışman ve sınav kuralları da burada. Hesabını aç, hangi cihazdan girersen gir kaldığın yerden devam et.</p><div class="cta"><a class="pill p lg" href="#/train">Alıştırmaya başla</a>'+(U?'<a class="pill lg" href="#/plan">Haftalık planım</a>':'<a class="pill lg" href="#/auth/signup">Hesap oluştur</a>')+'</div></div><div class="art">'+planetArt()+'</div></section>'+
+  APP.innerHTML='<div id="xp"></div><div id="td"></div><div id="ed"></div><section class="hero"><div><h1>IELTS’e<br>ücretsiz<br>hazırlan.</h1><p>Bilgisayarda yapılan sınav ekranına benzeyen arayüzde Reading, Listening, Writing ve Speaking pratiği. Haftalık planın, kelime çalışman ve sınav kuralları da burada. Hesabını aç, hangi cihazdan girersen gir kaldığın yerden devam et.</p><div class="cta"><a class="pill p lg" href="#/today">Bugünkü antrenman</a>'+(U?'<a class="pill lg" href="#/plan">Haftalık planım</a>':'<a class="pill lg" href="#/auth/signup">Hesap oluştur</a>')+'</div></div><div class="art">'+planetArt()+'</div></section>'+
   '<h2 class="hh">Alıştırma: konu konu öğren</h2><div class="fg">'+fcard('#/train','Soru tipi alıştırmaları','Kısa ders, anında geri bildirim, yanlışları tekrar',IC.quiz)+fcard('#/train/mix','Karışık tekrar','Çözdüğün konulardan 8 soru',IC.quiz)+fcard('#/guide','IELTS rehberi','Görsel anlatımlı kurallar ve stratejiler',IC.read)+fcard('#/tips','IELTS taktikleri','Soru tipine göre kısa ipuçları',IC.rule)+'</div>'+
   '<h2 class="hh">Deneme: gerçek sınav ekranı</h2><div class="tiles"><a class="tile t-r" href="#/practice">Reading<small>60 dk · 40 soru</small></a><a class="tile t-l" href="#/practice">Listening<small>40 dk · 40 soru</small></a><a class="tile t-w" href="#/practice">Writing<small>Task 1 + Task 2</small></a><a class="tile t-s" href="#/practice">Speaking<small>kayıt al, dinle</small></a></div>'+
   '<h2 class="hh">Kelime ve hızlı pratik</h2><div class="fg">'+fcard('#/words/cards/core','Flashcard','Kartı çevir, kelimeyi öğren',IC.word)+fcard('#/words/quiz/core','Hızlı kelime quizi','10 soru, anında doğru/yanlış',IC.quiz)+fcard('#/mini','Mini okuma soruları','4–6 soruluk kısa setler',IC.read)+fcard('#/words/list','Oxford 5000 listesi','B2 ve C1, 2012 kelime',IC.list)+'</div>'+
@@ -1439,6 +1439,7 @@ function trLoad(){
   if(TR.list)return Promise.resolve(TR.list);
   return Promise.all(['data/train.json','data/train-b1.json','data/train-b2.json'].map(function(f,i){return jget(f).then(function(d){return d||[]},function(){return []})})).then(function(r){TR.list=r[0].concat(r[1],r[2]);return TR.list});
 }
+var TRB='#/train';
 function trProg(){return peekDraft('train')||{}}
 function trSave(id,sc,tot){
   var p=trProg(),o=p[id]||{n:0,best:0};var pv=o.bp!=null?o.bp:(o.tot?o.best/o.tot:0);o.n++;o.last=sc;o.tot=tot;o.bp=Math.max(pv,sc/tot);o.best=sc;o.at=Date.now();p[id]=o;saveDraft('train',p);
@@ -1446,12 +1447,56 @@ function trSave(id,sc,tot){
 function trBp(o){return o&&o.tot?(o.bp!=null?o.bp:o.best/o.tot):0}
 function trDone(id){return trBp(trProg()[id])>=0.8}
 function renderTrain(p){
+  TRB='#/train';
   trLoad().then(function(D){
     if(p[1]==='mix')return trMix(D);
     var d=p[1]&&D.filter(function(x){return x.id===p[1]})[0];
     if(d)return trRun(D,d);
     trHub(D);
   },function(){APP.innerHTML='<h2>Alıştırma</h2><div class="msg err">Alıştırmalar yüklenemedi. Bağlantını kontrol edip yenile.</div>'});
+}
+
+function sameDay(ts){return !!ts&&new Date(ts).toDateString()===new Date().toDateString()}
+function renderToday(p){
+  trLoad().then(function(D){
+    if(p[1]==='mix'){TRB='#/today';return trMix(D)}
+    var dd=p[1]&&D.filter(function(x){return x.id===p[1]})[0];
+    if(dd){TRB='#/today';return trLesson(D,dd)}
+    TRB='#/train';
+    var day=isoDay(),key='ip:'+uid()+':today:'+day,pl=lsGet(key,null),pr=trProg();
+    var base=D.filter(function(d){return !/-b$/.test(d.id)});
+    var PROD=['w-write','s-say'];
+    function ok(id){return base.some(function(x){return x.id===id})}
+    if(pl&&(!pl.r||!ok(pl.reading)||!ok(pl.listening)||!ok(pl.writing)||!ok(pl.speaking)||!ok(pl.prod)))pl=null;
+    if(!pl){
+      var dt=new Date(),n=Math.floor(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5);pl={};
+      SK.forEach(function(s,k){
+        var L=base.filter(function(d){return d.skill===s[0]&&PROD.indexOf(d.id)<0});if(!L.length)return;
+        var sc=L.map(function(d,i){var o=pr[d.id];var v=(o&&o.tot?trBp(o):-1)+((i+n+k)%L.length)*0.01;if(o&&o.at&&isoDay(new Date(o.at))===isoDay(new Date(Date.now()-864e5)))v+=0.15;return {d:d,v:v}});
+        sc.sort(function(a,b){return a.v-b.v});pl[s[0]]=sc[0].d.id;
+      });
+      pl.prod=PROD[n%2];pl.r=1;lsSet(key,pl);
+      for(var i=localStorage.length-1;i>=0;i--){var kk=localStorage.key(i);if(kk&&/:today:\d{4}-\d\d-\d\d$/.test(kk)&&kk!==key&&kk.slice(-10)<isoDay(new Date(Date.now()-7*864e5)))localStorage.removeItem(kk)}
+    }
+    var order=[['reading',null],['listening',null],['writing',null],['speaking',null],['prod',1]];
+    var steps=order.map(function(o){
+      var id=pl[o[0]],d=base.filter(function(x){return x.id===id})[0];if(!d)return null;
+      var ob=pr[d.id],dn=sameDay((ob||{}).at)&&ob.tot&&ob.last/ob.tot>=0.5;
+      return {s:o[1]?['prod',d.skill==='writing'?'Yazma çalışması':'Konuşma çalışması']:SK.filter(function(z){return z[0]===o[0]})[0],d:d,done:dn,prod:!!o[1]};
+    }).filter(Boolean);
+    var mixDone=lsGet('ip:'+uid()+':mixday','')===day;
+    var doneN=steps.filter(function(x){return x.done}).length+(mixDone?1:0),tot=steps.length+1;
+    var nextIdx=-1;steps.some(function(x,i){if(!x.done){nextIdx=i;return true}});
+    var h='<h2>Bugünkü antrenman</h2><p class="mut" style="margin-top:-6px">Sırayla yap: Reading, Listening, Writing, Speaking, yazma ya da konuşma çalışması, sonra karışık tekrar. Soruların sırası ve seçenekler her seferinde değişir, istediğin adımı tekrar çözebilirsin. Her gün toplam 40 ila 60 dakika yeter. Haftada bir de <a href="#/practice" style="color:var(--blue);font-weight:700">Deneme</a> bölümünden bir tam bölüm çöz.</p>'+
+    '<div class="card" style="margin:14px 0"><div class="row" style="justify-content:space-between;align-items:center"><b>'+doneN+' / '+tot+' adım tamam</b><span class="mut" style="font-size:14px">Bir adım, alıştırmayı en az %50 doğruyla bitirince tamamlanır.</span></div><div class="pbar" style="margin-top:12px"><i style="width:'+Math.round(doneN/tot*100)+'%"></i></div></div>';
+    h+='<div class="kinds">'+steps.map(function(x,i){
+      var o=pr[x.d.id];
+      return '<div class="kind"><h3>'+(i+1)+'. '+esc(x.s[1])+' · '+esc(x.d.t)+(x.done?' <span class="badge" style="background:#dcfce7;color:#166534">Bugün tamam</span>':'')+'</h3><div class="meta">'+esc(x.d.d)+'</div><div class="row"><a class="pill '+(i===nextIdx?'p':'')+'" href="#/today/'+x.d.id+'">'+(x.done?'Tekrar çöz':'Başla')+'</a>'+(o?'<span class="mut" style="font-size:13px">en iyi %'+Math.round(trBp(o)*100)+'</span>':'')+'</div></div>';
+    }).join('')+'<div class="kind"><h3>'+tot+'. Karışık tekrar'+(mixDone?' <span class="badge" style="background:#dcfce7;color:#166534">Bugün tamam</span>':'')+'</h3><div class="meta">Çözdüğün konulardan, en çok yanlış yaptıklarından ağırlıklı 8 soru.</div><div class="row"><a class="pill '+(nextIdx<0&&!mixDone?'p':'')+'" href="#/today/mix">'+(mixDone?'Yeni karışık set':'Başla')+'</a></div></div></div>';
+    if(doneN>=tot)h+='<div class="card" style="margin:16px 0;border-left:4px solid var(--blue)"><b>Bugünkü liste tamam.</b><p class="mut" style="margin:6px 0 0">Daha çok çalışmak istersen aşağıdan devam et. Bir adımı tekrar çözmek de işe yarar, çünkü sorular yeniden karışır.</p></div>';
+    h+='<h2 class="hh">Daha çok çalışmak istersen</h2><div class="fg">'+fcard('#/train','Tüm alıştırmalar','Konu konu, istediğin sırayla',IC.quiz)+fcard('#/words/cards/core','Flashcard','Kartı çevir, kelimeyi öğren',IC.word)+fcard('#/practice','Deneme','Gerçek sınav ekranı, bölüm bölüm',IC.read)+(U?fcard('#/plan/errors','Hata defteri','Yanlışlarını aralıklı tekrar et',IC.err):'')+'</div>';
+    APP.innerHTML=h;
+  },function(){APP.innerHTML='<h2>Bugünkü antrenman</h2><div class="msg err">Alıştırmalar yüklenemedi. Bağlantını kontrol edip yenile.</div>'});
 }
 function trHub(D){
   var pr=trProg(),doneN=D.filter(function(d){return trDone(d.id)}).length,tried=D.filter(function(d){return pr[d.id]}).length;
@@ -1497,10 +1542,10 @@ function trBuild(D,d){
 }
 function trLesson(D,d){
   var l=d.lesson;
-  APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="#/train">← Alıştırmalar</a><span class="mut">'+esc(KINDS[d.skill].t)+'</span></div><div class="guide" style="margin-top:12px">'+GD.hero(d.t,d.d,SK.filter(function(s){return s[0]===d.skill})[0][2])+GD.sec(1,l.h)+GD.cards(l.pts)+(l.trap?GD.tip(l.trap):'')+'</div>'+trOff(d.skill)+
+  APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="'+TRB+'">← '+(TRB==='#/today'?'Bugünkü liste':'Alıştırmalar')+'</a><span class="mut">'+esc(KINDS[d.skill].t)+'</span></div><div class="guide" style="margin-top:12px">'+GD.hero(d.t,d.d,SK.filter(function(s){return s[0]===d.skill})[0][2])+GD.sec(1,l.h)+GD.cards(l.pts)+(l.trap?GD.tip(l.trap):'')+'</div>'+trOff(d.skill)+
   '<label class="mut" style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" id="tmr"'+(lsGet('ip:trtimer','')?' checked':'')+'> Süre sayacı (isteğe bağlı, her soru için kaç saniye sürdüğünü gösterir)</label>'+
   '<div class="row" style="margin-top:18px"><button class="pill p lg" id="go">Soruları çöz</button></div>';
-  $('#go').onclick=function(){lsSet('ip:trtimer',$('#tmr').checked?'1':'');trQuiz(D,trBuild(D,d),{d:d,title:d.t,back:'#/train'})};
+  $('#go').onclick=function(){lsSet('ip:trtimer',$('#tmr').checked?'1':'');trQuiz(D,trBuild(D,d),{d:d,title:d.t,back:TRB})};
 }
 function trRun(D,d){trLesson(D,d)}
 function trMix(D){
@@ -1511,8 +1556,8 @@ function trMix(D){
   while(pick.length<8&&all.length)draw();
   if(pick.length<8){all=mk(D.filter(function(d){return pool.indexOf(d)<0}));while(pick.length<8&&all.length)draw()}
   var fxd={};pick=pick.filter(function(q){if(!q.d.fix)return true;fxd[q.d.id]=q.d;return false});Object.keys(fxd).forEach(function(k){var bq=trBuild(D,fxd[k]).slice(0,2);bq.forEach(function(q){pick.push(q)})});
-  pick=pick.sort(function(){return Math.random()-.5});
-  trQuiz(D,pick,{d:null,title:'Karışık tekrar',back:'#/train'});
+  pick=pick.sort(function(){return Math.random()-.5}).slice(0,8);
+  trQuiz(D,pick,{d:null,title:'Karışık tekrar',back:TRB});
 }
 function trSay(txt){
   try{var u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';u.rate=0.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
@@ -1590,6 +1635,7 @@ function trQuiz(D,Q,cfg){
     if(Z.round===1&&!Z.saved){
       Z.saved=true;
       if(cfg.d)trSave(cfg.d.id,Z.score,first);else{var pg=trProg(),ag={};Q.forEach(function(x){var a=ag[x.d.id]||(ag[x.d.id]={n:0,m:0});a.n++});Z.miss.forEach(function(x){ag[x.d.id].m++});Object.keys(ag).forEach(function(k){var o=pg[k];if(!o||!o.tot)return;o.mxr=1-ag[k].m/ag[k].n});saveDraft('train',pg)}
+      if(!cfg.d)lsSet('ip:'+uid()+':mixday',isoDay());
       saveAttempt({kind:'drill',week:cfg.title,score:Z.score,total:first,band:null,data:{}});
       if(U&&Z.miss.length)trErrors(Z.miss);
     }
@@ -1601,7 +1647,8 @@ function trQuiz(D,Q,cfg){
     var pct=Math.round(Z.score/first*100);
     var msg=(Z.round>1?'Yanlışlarını ikinci turda düzelttin. ':'')+(pct>=80?'Çok iyi. Bu konuyu oturttun.':pct>=50?'Fena değil. Dersi bir daha oku ve tekrar çöz.':'Bu konu sana yeni geliyor. Dersi oku, sonra yeniden dene.');
     var nx=null;if(cfg.d){var ci=D.indexOf(cfg.d),ord=D.slice(ci+1).concat(D.slice(0,ci));nx=ord.filter(function(y){return !trDone(y.id)})[0]||null}
-    APP.innerHTML='<h2>'+esc(cfg.title)+'</h2><div class="card"><div class="stat"><span class="mut">İlk turdaki skorun</span><b>'+Z.score+' / '+first+'</b></div><p>'+msg+(U?'':' Hesap açarsan yanlışların Hata defterinde saklanır.')+'</p><div class="row">'+(cfg.d?'<a class="pill" href="#/train/'+cfg.d.id+'" id="again">Baştan çöz</a>':'<a class="pill" href="#/train/mix">Yeni karışık set</a>')+(nx?'<a class="pill p" href="#/train/'+nx.id+'">Sıradaki: '+esc(nx.t)+'</a>':'')+'<a class="pill" href="#/train">Alıştırma listesi</a></div></div>';
+    APP.innerHTML='<h2>'+esc(cfg.title)+'</h2><div class="card"><div class="stat"><span class="mut">İlk turdaki skorun</span><b>'+Z.score+' / '+first+'</b></div><p>'+msg+(U?'':' Hesap açarsan yanlışların Hata defterinde saklanır.')+'</p><div class="row">'+(TRB==='#/today'?'<a class="pill p" href="#/today">Bugünkü listeye dön</a>':'')+(cfg.d?'<a class="pill" href="#/'+(TRB==='#/today'?'today':'train')+'/'+cfg.d.id+'" id="again">Baştan çöz</a>':'<a class="pill" id="again" href="#/'+(TRB==='#/today'?'today':'train')+'/mix">Yeni karışık set</a>')+(nx&&TRB!=='#/today'?'<a class="pill p" href="#/train/'+nx.id+'">Sıradaki: '+esc(nx.t)+'</a>':'')+(TRB==='#/today'?'':'<a class="pill" href="#/train">Alıştırma listesi</a>')+'</div></div>';
+    var ag=$('#again');if(ag)ag.onclick=function(e){e.preventDefault();route()};
     WKEY=null;
   }
   draw();

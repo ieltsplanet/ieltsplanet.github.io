@@ -5,6 +5,7 @@ var D={
 'Ana sayfa':['Home','Inicio','Accueil'],
 'Planım':['My plan','Mi plan','Mon plan'],
 'Alıştırma':['Practice','Práctica','Entraînement'],
+'Bugün':['Today','Hoy','Aujourd’hui'],
 'Deneme':['Mock test','Simulacro','Test blanc'],
 'Kelime':['Vocabulary','Vocabulario','Vocabulaire'],
 'Rehber':['Guide','Guía','Guide'],
@@ -89,7 +90,7 @@ var D={
 'IELTS’e ücretsiz hazırlan':['Prepare for IELTS for free','Prepárate gratis para el IELTS','Prépare l’IELTS gratuitement']
 };
 var NOTE=['This page is available in Turkish only for now. The menu, home and sign-in pages are translated.','Esta página está por ahora solo en turco. El menú, el inicio y el acceso están traducidos.','Cette page n’est pour l’instant disponible qu’en turc. Le menu, l’accueil et la connexion sont traduits.'];
-var FULL=['','auth','practice'];
+var FULL=['','auth','practice','today'];
 var IDX={en:0,es:1,fr:2};
 function cur(){var l=null;try{l=localStorage.getItem('ip:lang')}catch(e){}return l&&(l in IDX||l==='tr')?l:'tr'}
 var lang=cur(),busy=false;
