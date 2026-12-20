@@ -250,7 +250,8 @@
       }
      ]
     }
-   ]
+   ],
+   "audio": "data/set-02/audio/s1.mp3"
   },
   {
    "id": "s2",
@@ -409,7 +410,8 @@
       }
      ]
     }
-   ]
+   ],
+   "audio": "data/set-02/audio/s2.mp3"
   },
   {
    "id": "s3",
@@ -702,7 +704,8 @@
       }
      ]
     }
-   ]
+   ],
+   "audio": "data/set-02/audio/s3.mp3"
   },
   {
    "id": "s4",
@@ -903,7 +906,8 @@
       }
      ]
     }
-   ]
+   ],
+   "audio": "data/set-02/audio/s4.mp3"
   }
  ]
 }

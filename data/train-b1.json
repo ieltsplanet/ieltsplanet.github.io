@@ -24,48 +24,60 @@
    "trap": "Konu metinde geçiyor diye TRUE deme. Sorudaki her parça (sayı, karşılaştırma, sebep) metinde ayrı ayrı doğrulanmalı."
   },
   "pass": {
-   "title": "Tidal power",
+   "title": "The return of the night train",
    "paras": [
-    "Tidal power stations generate electricity from the regular rise and fall of the sea. Unlike wind or sunshine, tides can be predicted years in advance, which makes the output easy to plan around. The first large station opened in France in 1966 and is still running today.",
-    "Yet tidal energy remains rare. Barrages built across river mouths can damage the habitats of fish and wading birds, and construction is expensive. Engineers are now testing underwater turbines that resemble small wind turbines, hoping they will be cheaper and less harmful, although results so far come from only a few sites."
+    "Over the past decade, several European countries have revived overnight rail services that were once considered obsolete. Austria's national operator, which began expanding its sleeper network in 2016, now carries more than a million passengers a year to cities as far apart as Hamburg and Rome. Operators argue that a sleeper journey replaces both a flight and a hotel night, and surveys suggest that business travellers are among the most enthusiastic customers, despite fares that are often higher than those of budget airlines.",
+    "Not everyone is convinced. Rail experts point out that sleeper carriages are costly to build and that few manufacturers still make them, so new routes depend largely on refurbishing ageing stock. Delays are another concern: because night trains cross several borders, a late departure in one country can disrupt the timetable in the next. Supporters nevertheless believe demand will keep growing, particularly if governments continue to tax aviation fuel more heavily. Some campaigners have called for a single European booking system, but officials have so far shown little interest in the idea."
    ]
   },
   "items": [
    {
     "t": "tfng",
-    "q": "Tide times can be forecast a long time before they happen.",
+    "q": "Austria's national operator began to enlarge its sleeper network before 2018.",
     "a": "TRUE",
-    "w": "Metin 'tides can be predicted years in advance' diyor. 'Forecast a long time before' bunun paraphrase'i."
+    "w": "Metin operatörün ağı 2016'da genişletmeye başladığını söylüyor. 2016, 2018'den önce. 'Began expanding' = 'began to enlarge'."
    },
    {
     "t": "tfng",
-    "q": "The large French station opened in 1966 has since stopped operating.",
+    "q": "Business travellers tend to avoid sleeper trains because of the high fares.",
     "a": "FALSE",
-    "w": "Metin istasyonun 'is still running today' olduğunu söylüyor. Soru kapandığını iddia ediyor, bu çelişki."
+    "w": "Metin iş seyahati yapanların 'among the most enthusiastic customers' olduğunu söylüyor, fiyatlara rağmen. Soru tam tersini iddia ediyor."
    },
    {
     "t": "tfng",
-    "q": "Wind farms produce more electricity worldwide than tidal stations.",
+    "q": "Sleeper trains produce lower carbon emissions per passenger than short flights.",
     "a": "NOT GIVEN",
-    "w": "Metin rüzgârı yalnızca 'tides are predictable, unlike wind' bağlamında anıyor. Üretim miktarı karşılaştırması verilmemiş."
+    "w": "Metin uçak ve tren arasında emisyon karşılaştırması yapmıyor. Yalnızca yakıt vergisinden söz ediyor. Bilgi yok."
    },
    {
     "t": "tfng",
-    "q": "Barrages across river mouths may harm the places where some birds and fish live.",
+    "q": "Most carriages used on new routes have been built specially for those routes.",
+    "a": "FALSE",
+    "w": "Metin yeni hatların 'refurbishing ageing stock'a, yani eski vagonların yenilenmesine dayandığını söylüyor. Soru bunun tersini iddia ediyor."
+   },
+   {
+    "t": "tfng",
+    "q": "A late departure in one country can cause scheduling problems in a neighbouring one.",
     "a": "TRUE",
-    "w": "'Can damage the habitats of fish and wading birds' ifadesi 'may harm the places where they live' ile aynı anlama geliyor."
+    "w": "'A late departure in one country can disrupt the timetable in the next' cümlesinin paraphrase'i."
    },
    {
     "t": "tfng",
-    "q": "Underwater turbines have already been tested at a large number of sites.",
-    "a": "FALSE",
-    "w": "Metin sonuçların 'only a few sites'tan geldiğini söylüyor. Few ile a large number zıttır."
-   },
-   {
-    "t": "tfng",
-    "q": "European governments give money to tidal energy research.",
+    "q": "Sleeper passengers are mostly under the age of thirty.",
     "a": "NOT GIVEN",
-    "w": "Metin hükümetlerden ya da finansmandan hiç söz etmiyor. Tahmin etme, kanıt yoksa NOT GIVEN."
+    "w": "Metin yolcuların yaşından hiç söz etmiyor. Yalnızca iş seyahatçilerini anıyor."
+   },
+   {
+    "t": "tfng",
+    "q": "Officials have responded warmly to the idea of a single European booking system.",
+    "a": "FALSE",
+    "w": "Metin yetkililerin fikre 'little interest' gösterdiğini söylüyor. 'Warmly' ile 'little interest' çelişir."
+   },
+   {
+    "t": "tfng",
+    "q": "Tickets for sleeper trains can cost more than tickets on budget flights.",
+    "a": "TRUE",
+    "w": "Metin fiyatların 'often higher than those of budget airlines' olduğunu söylüyor. 'Can cost more' = 'often higher'."
    }
   ]
  },
@@ -94,62 +106,79 @@
    "trap": "Sayıyı rakamla da yazsan kelimeyle de yazsan cevap kabul edilebilir, ama kelime sınırına yine uy. 1974 ile 1890 gibi iki yılı karıştırma."
   },
   "pass": {
-   "title": "The harbour museum",
+   "title": "The Hartwell Observatory",
    "paras": [
-    "The harbour museum was founded in 1974 by a retired sea captain who wanted to preserve the stories of local fishermen. It occupies a restored warehouse beside the old lighthouse. The most popular exhibit is a full-size wooden rowing boat built in 1890.",
-    "Entry is free for children under twelve, while adults pay six euros. The museum is closed on Mondays, but on Saturdays it offers guided tours in three languages. Volunteers, who number about forty, also run a small shop selling maps and postcards."
+    "The Hartwell Observatory was built in 1887 on a hill above the village of Sandgate, after a local brewer donated the land. The building was carefully restored in 1996 after a storm damaged the dome. Its main instrument is a refracting telescope with a lens thirty centimetres wide, which was shipped from Germany in wooden crates. During the Second World War the dome served as a lookout post, and regular observations did not resume until 1951.",
+    "Today the observatory is run by a charity and welcomes about 12,000 visitors a year. Evening viewing sessions take place on Fridays and must be booked at least two days in advance, at a cost of nine pounds per person. Because cloud often spoils the view, staff keep a planetarium room open as an alternative. Visitors who arrive by car are asked to park in the field behind the café rather than beside the dome, since headlights interfere with the equipment. The shop sells star charts and children's science kits, and all profits are used to repair the roof."
    ]
   },
   "items": [
    {
     "t": "gap",
-    "q": "The museum was started by a retired ______. (NO MORE THAN TWO WORDS)",
+    "q": "The land for the observatory was given by a local ______. (ONE WORD)",
     "a": [
-     "sea captain"
+     "brewer"
     ],
-    "w": "'A retired sea captain' ifadesinden 'sea captain' alınır. İki kelime sınırına uyuyor."
+    "w": "'A local brewer donated the land' cümlesi. Soru donated yerine 'was given by' kullanıyor."
    },
    {
     "t": "gap",
-    "q": "The museum is housed in a restored ______. (ONE WORD)",
+    "q": "The telescope's lens measures ______ centimetres across. (ONE NUMBER)",
     "a": [
-     "warehouse"
+     "30",
+     "thirty"
     ],
-    "w": "'It occupies a restored warehouse' cümlesi. Occupies yerine 'is housed in' kullanılmış, bu paraphrase."
+    "w": "'A lens thirty centimetres wide'. 'Wide' = 'across'. 1887 ve 1951 başka şeylerin yılı."
    },
    {
     "t": "gap",
-    "q": "The rowing boat on display was built in ______. (ONE NUMBER)",
+    "q": "Regular observations only started again in ______. (ONE NUMBER)",
     "a": [
-     "1890"
+     "1951"
     ],
-    "w": "1974 müzenin kuruluş yılı, 1890 ise teknenin yapım yılı. Soru tekneyi soruyor."
+    "w": "'Did not resume until 1951'. 1887 kuruluş yılı, tuzak."
    },
    {
     "t": "gap",
-    "q": "Adults must pay ______ euros to enter. (ONE NUMBER)",
+    "q": "Around ______ people visit the site every year. (ONE NUMBER)",
     "a": [
-     "6",
-     "six"
+     "12000",
+     "12,000"
     ],
-    "w": "'Adults pay six euros.' 6 ya da six kabul edilir."
+    "w": "'About 12,000 visitors a year'. 'Around' = 'about'."
    },
    {
     "t": "gap",
-    "q": "Guided tours on Saturdays are available in ______ languages. (ONE NUMBER)",
+    "q": "Visitors who want an evening session must reserve at least ______ days ahead. (ONE NUMBER)",
     "a": [
-     "3",
-     "three"
+     "2",
+     "two"
     ],
-    "w": "'Guided tours in three languages' ifadesi. Cumartesi turları kastediliyor."
+    "w": "'Booked at least two days in advance'. Dokuz pound fiyat, tuzak."
    },
    {
     "t": "gap",
-    "q": "The volunteers' shop sells postcards and ______. (ONE WORD)",
+    "q": "If the weather is cloudy, the ______ room is available instead. (ONE WORD)",
     "a": [
-     "maps"
+     "planetarium"
     ],
-    "w": "'A small shop selling maps and postcards' cümlesinde postcards dışında kalan kelime maps."
+    "w": "'Because cloud often spoils the view, staff keep a planetarium room open as an alternative.'"
+   },
+   {
+    "t": "gap",
+    "q": "Cars should not be left beside the dome because their ______ interfere with the equipment. (ONE WORD)",
+    "a": [
+     "headlights"
+    ],
+    "w": "'Headlights interfere with the equipment' cümlesi. Arabaların kendisi değil, farları sorun."
+   },
+   {
+    "t": "gap",
+    "q": "Money made in the shop pays for repairs to the ______. (ONE WORD)",
+    "a": [
+     "roof"
+    ],
+    "w": "'All profits are used to repair the roof.'"
    }
   ]
  },
@@ -175,79 +204,111 @@
      "Özneyi ve ana eylemi bul: halk mı, uzmanlar mı, doğa mı? Başlıklar bunu yansıtır."
     ]
    ],
-   "trap": "Dördüncü paragrafta 'hospital' geçer, ama başlık hastane değil, yeşil görüntünün sağlığa etkisidir. Tek kelime değil, paragrafın ana mesajı belirleyici."
+   "trap": "Paragrafta 'online retailers' ya da 'volunteers' geçmesi başlığı belirlemez. Başlık, paragrafın tamamını ve tonunu karşılamalı. Bir ayrıntıyı ya da metne ters düşen bir iddiayı anlatan başlığı ele."
   },
   "fix": true,
   "items": [
    {
     "t": "mcq",
-    "q": "Paragraph 1: On hot days, streets lined with trees can be several degrees cooler than those without. Leaves shade the pavement, and water evaporating from them takes heat out of the air.",
+    "q": "Paragraph 1: Over the past fifteen years, many local authorities have trimmed library budgets, shortening opening hours and in some cases closing branches altogether. Council officials describe these decisions as unavoidable given pressure on other services. Critics reply that the savings are small compared with the social cost, since a closed branch often means a lost meeting place for older residents. Usage figures, meanwhile, have fallen most sharply in precisely the areas where cuts were deepest.",
     "o": [
-     "Cooling the streets",
-     "A costly conflict beneath the pavement",
-     "Homes for wildlife",
-     "Health gains from green views",
-     "Planting trees together",
-     "The history of the timber trade"
+     "Competing with online shops",
+     "Reshaping buildings to attract visitors",
+     "Falling loan figures in poorer areas",
+     "Public affection without secure funding",
+     "Local goodwill as a partial remedy",
+     "Budget cuts and their human cost",
+     "Volunteers who run libraries unaided",
+     "A job description that keeps expanding",
+     "Why young readers stay loyal"
     ],
-    "a": "A",
-    "w": "Gölge ve buharlaşma ile sokakların serinlemesi anlatılıyor. Ana fikir: Cooling the streets."
+    "a": "F",
+    "w": "Bütçe kesintileri ve toplumsal bedeli anlatılıyor."
    },
    {
     "t": "mcq",
-    "q": "Paragraph 2: Not all effects are welcome. As roots grow, they push up paving stones and crack underground pipes, and councils spend large sums repairing the damage every year.",
+    "q": "Paragraph 2: Librarians now spend a growing share of their day helping people with tasks that have little to do with books. Residents arrive to fill in benefit forms online, apply for jobs or learn to use video calls, and many have no reliable internet access at home. Staff have responded by running short training sessions in the evenings. Some branches report that these sessions are now better attended than their reading groups.",
     "o": [
-     "Cooling the streets",
-     "A costly conflict beneath the pavement",
-     "Homes for wildlife",
-     "Health gains from green views",
-     "Planting trees together",
-     "The history of the timber trade"
+     "Competing with online shops",
+     "Reshaping buildings to attract visitors",
+     "Falling loan figures in poorer areas",
+     "Public affection without secure funding",
+     "Local goodwill as a partial remedy",
+     "Budget cuts and their human cost",
+     "Volunteers who run libraries unaided",
+     "A job description that keeps expanding",
+     "Why young readers stay loyal"
     ],
-    "a": "B",
-    "w": "Kökler kaldırımı ve boruları bozuyor, belediyeler onarıma para harcıyor. Olumsuz ve maliyetli bir durum: A costly conflict beneath the pavement."
+    "a": "H",
+    "w": "Kütüphanecilerin görevlerinin kitap dışına genişlemesi anlatılıyor."
    },
    {
     "t": "mcq",
-    "q": "Paragraph 3: A single mature oak may shelter hundreds of insect species, and these in turn feed birds and bats that would otherwise leave the city.",
+    "q": "Paragraph 3: In some towns, closure was avoided because volunteers took over the running of the building. These groups typically raise money through events, and they often offer a welcome and local knowledge that paid staff cannot always provide. However, they rely on a small number of committed individuals, and when those people move away or grow tired, the service can collapse quickly. Researchers who have studied such libraries conclude that they work best as a supplement to, rather than a replacement for, professional provision.",
     "o": [
-     "Cooling the streets",
-     "A costly conflict beneath the pavement",
-     "Homes for wildlife",
-     "Health gains from green views",
-     "Planting trees together",
-     "The history of the timber trade"
-    ],
-    "a": "C",
-    "w": "Ağaç böceklere, böcekler de kuş ve yarasalara yuva ve besin oluyor. Başlık: Homes for wildlife."
-   },
-   {
-    "t": "mcq",
-    "q": "Paragraph 4: Hospital patients whose windows face trees often recover faster, and office workers with a green view report lower stress.",
-    "o": [
-     "Cooling the streets",
-     "A costly conflict beneath the pavement",
-     "Homes for wildlife",
-     "Health gains from green views",
-     "Planting trees together",
-     "The history of the timber trade"
-    ],
-    "a": "D",
-    "w": "Hem hastaların iyileşmesi hem çalışanların stresi anlatılıyor. İkisini de kapsayan başlık: Health gains from green views."
-   },
-   {
-    "t": "mcq",
-    "q": "Paragraph 5: In several towns, local residents have organised weekends where they plant saplings along their own roads, with the council supplying the young trees.",
-    "o": [
-     "Cooling the streets",
-     "A costly conflict beneath the pavement",
-     "Homes for wildlife",
-     "Health gains from green views",
-     "Planting trees together",
-     "The history of the timber trade"
+     "Competing with online shops",
+     "Reshaping buildings to attract visitors",
+     "Falling loan figures in poorer areas",
+     "Public affection without secure funding",
+     "Local goodwill as a partial remedy",
+     "Budget cuts and their human cost",
+     "Volunteers who run libraries unaided",
+     "A job description that keeps expanding",
+     "Why young readers stay loyal"
     ],
     "a": "E",
-    "w": "Halkın birlikte fidan dikmesi anlatılıyor. Başlık: Planting trees together. Timber trade ile ilgisi yok."
+    "w": "Gönüllüler yardımcı oluyor ama sınırlı."
+   },
+   {
+    "t": "mcq",
+    "q": "Paragraph 4: Children's sections have kept steadier numbers than almost any other part of the service. Story sessions for toddlers give parents a free, informal setting to meet one another, while homework clubs offer older pupils a quiet room to work in. Teachers say children who visit regularly arrive at school with a wider vocabulary. Interestingly, some of the most enthusiastic young borrowers come from homes with few books of their own.",
+    "o": [
+     "Competing with online shops",
+     "Reshaping buildings to attract visitors",
+     "Falling loan figures in poorer areas",
+     "Public affection without secure funding",
+     "Local goodwill as a partial remedy",
+     "Budget cuts and their human cost",
+     "Volunteers who run libraries unaided",
+     "A job description that keeps expanding",
+     "Why young readers stay loyal"
+    ],
+    "a": "I",
+    "w": "Çocuk bölümlerinin sürekli ilgi görmesi anlatılıyor. I tüm paragrafı kapsıyor. Ödev kulüpleri ya da kelime hazinesi tek tek ayrıntı."
+   },
+   {
+    "t": "mcq",
+    "q": "Paragraph 5: Architects designing new libraries are moving away from long rows of shelves. Instead, they plan flexible rooms that can host exhibitions, concerts or quiet study, with cafés near the entrance to encourage people to stay. One recently opened building in the north of England attracted more visitors in its first month than the old library had received in a year. Some traditionalists worry that such spaces risk becoming shopping centres in all but name.",
+    "o": [
+     "Competing with online shops",
+     "Reshaping buildings to attract visitors",
+     "Falling loan figures in poorer areas",
+     "Public affection without secure funding",
+     "Local goodwill as a partial remedy",
+     "Budget cuts and their human cost",
+     "Volunteers who run libraries unaided",
+     "A job description that keeps expanding",
+     "Why young readers stay loyal"
+    ],
+    "a": "B",
+    "w": "Yeni kütüphane tasarımı ve ziyaretçi çekme anlatılıyor. 'Competing with online shops' bu paragrafta yok."
+   },
+   {
+    "t": "mcq",
+    "q": "Paragraph 6: Looking ahead, library leaders accept that they cannot compete with online retailers on convenience. They are therefore stressing what a screen cannot supply: trusted advice, shared space and a sense of belonging. Several national surveys suggest the public still values this, even among people who rarely borrow anything. Whether governments will turn that goodwill into stable funding is, however, far from clear.",
+    "o": [
+     "Competing with online shops",
+     "Reshaping buildings to attract visitors",
+     "Falling loan figures in poorer areas",
+     "Public affection without secure funding",
+     "Local goodwill as a partial remedy",
+     "Budget cuts and their human cost",
+     "Volunteers who run libraries unaided",
+     "A job description that keeps expanding",
+     "Why young readers stay loyal"
+    ],
+    "a": "D",
+    "w": "Halk değer veriyor ama finansman belirsiz."
    }
   ]
  },
@@ -271,6 +332,10 @@
     [
      "Fiilin gücü",
      "'Reluctant' gibi duygu sözcükleri 'did not really want to' ile paraphrase edilir. Gücü korunmalı: isteksiz ile reddetmek aynı şey değil."
+    ],
+    [
+     "Bağlaç ve zaman kayması",
+     "'Had X happened', 'Not until', 'unless' gibi yapılar zaman ya da koşul taşır. Seçenekte aynı sözcükler olsa bile zamanı, koşulu ya da nedeni kaydırmışsa yanlıştır."
     ]
    ],
    "trap": "Kelimesi kelimesine aynı sözcükleri taşıyan seçenek çoğu zaman anlamı çevirmiştir. Önce ifadenin 'yönünü' (olumlu, olumsuz, zıt) çöz, sonra seçenekleri karşılaştır."
@@ -278,63 +343,99 @@
   "items": [
    {
     "t": "mcq",
-    "q": "Statement: The company cut its workforce to save money. Which sentence says the same thing?",
+    "q": "Statement: Hardly any students complained about the new timetable, although some found it inconvenient. Which sentence says the same thing?",
     "o": [
-     "The firm hired extra staff to meet demand.",
-     "The firm reduced staff numbers in order to lower costs.",
-     "Salaries were increased for all employees.",
-     "The firm moved to a bigger office."
-    ],
-    "a": "B",
-    "w": "cut its workforce = reduced staff numbers, to save money = in order to lower costs."
-   },
-   {
-    "t": "mcq",
-    "q": "Statement: Heavy rain prevented the match from taking place. Which sentence says the same thing?",
-    "o": [
-     "The match ended in a draw.",
-     "Fans were banned from the stadium.",
-     "The game could not be played because of the weather.",
-     "The players refused to take part."
+     "Many students objected to the revised schedule, although it inconvenienced very few of them.",
+     "Very few students objected to the revised schedule, because it inconvenienced none of them.",
+     "Very few students objected to the revised schedule, although it inconvenienced some of them.",
+     "Hardly any students were told about the revised schedule, although it inconvenienced some of them."
     ],
     "a": "C",
-    "w": "heavy rain = the weather, prevented ... from taking place = could not be played."
+    "w": "hardly any = very few, complained = objected, inconvenient = inconvenienced. Diğer şıklar sayıyı ya da nedeni değiştiriyor."
    },
    {
     "t": "mcq",
-    "q": "Statement: Despite the high price, the product sold well. Which sentence says the same thing?",
+    "q": "Statement: The report suggests that the decline in bee numbers is partly due to pesticides. Which sentence says the same thing?",
     "o": [
-     "It sold poorly because it cost so much.",
-     "It was cheaper than its rivals.",
-     "The price dropped after sales rose.",
-     "Although it was expensive, many people bought it."
-    ],
-    "a": "D",
-    "w": "despite the high price = although it was expensive, sold well = many people bought it."
-   },
-   {
-    "t": "mcq",
-    "q": "Statement: The new rule applies only to drivers under twenty-five. Which sentence says the same thing?",
-    "o": [
-     "People aged twenty-five or older are not affected by the regulation.",
-     "All drivers must follow the rule.",
-     "Drivers under twenty-five are exempt.",
-     "The rule will be introduced in twenty-five cities."
+     "According to the report, pesticides may be one of several causes of falling bee populations.",
+     "The report proves that pesticides are the only cause of falling bee populations.",
+     "According to the report, falling bee populations may be one of several causes of pesticide use.",
+     "The report suggests that pesticides have been banned because bee populations are falling."
     ],
     "a": "A",
-    "w": "applies only to under twenty-five = those twenty-five or older are not affected. rule = regulation."
+    "w": "suggests = may be, partly = one of several."
    },
    {
     "t": "mcq",
-    "q": "Statement: She was reluctant to accept the job offer. Which sentence says the same thing?",
+    "q": "Statement: Had the council consulted residents earlier, the dispute might have been avoided. Which sentence says the same thing?",
     "o": [
-     "She accepted immediately.",
-     "She did not really want to take the position.",
-     "She applied for several jobs.",
-     "The offer was withdrawn."
+     "The council consulted residents early, so the dispute was avoided altogether.",
+     "The dispute arose because the council had consulted residents too early on.",
+     "The council will avoid a dispute if it consults residents at an earlier stage.",
+     "The dispute could have been prevented if residents had been consulted at an earlier stage."
+    ],
+    "a": "D",
+    "w": "Üçüncü tip koşul: geçmişte yapılmadı, anlaşmazlık oldu. 'Could have been prevented if ... had been consulted' aynı anlamda."
+   },
+   {
+    "t": "mcq",
+    "q": "Statement: Unless demand picks up, the factory will close by the end of the year. Which sentence says the same thing?",
+    "o": [
+     "If orders increase before the year ends, the factory will shut down.",
+     "If orders do not increase before the year ends, the factory will shut down.",
+     "If orders do not increase, the factory will shut down at the start of next year.",
+     "Even if orders do not increase, the factory will stay open until the year ends."
     ],
     "a": "B",
-    "w": "reluctant = did not really want to, accept the job offer = take the position."
+    "w": "unless = if ... not, picks up = increase."
+   },
+   {
+    "t": "mcq",
+    "q": "Statement: She was the only candidate with whom the panel was entirely satisfied. Which sentence says the same thing?",
+    "o": [
+     "She was the only candidate who was entirely satisfied with the panel.",
+     "The panel was entirely satisfied with every candidate except her.",
+     "Of all the candidates, she alone was interviewed by the whole panel.",
+     "Of all the candidates, only she fully satisfied the panel."
+    ],
+    "a": "D",
+    "w": "only candidate ... entirely satisfied = only she fully satisfied."
+   },
+   {
+    "t": "mcq",
+    "q": "Statement: Prices rose sharply last year, but wages barely changed. Which sentence says the same thing?",
+    "o": [
+     "Last year the cost of goods climbed steeply while pay stayed almost the same.",
+     "Last year the cost of goods climbed slightly while pay rose almost as fast.",
+     "Last year the cost of goods stayed almost the same while pay climbed steeply.",
+     "Last year the cost of goods climbed steeply and pay fell almost as sharply."
+    ],
+    "a": "A",
+    "w": "rose sharply = climbed steeply, barely changed = stayed almost the same. Diğerlerinde derece ya da yön değişiyor."
+   },
+   {
+    "t": "mcq",
+    "q": "Statement: Not until the results were published did the researchers realise their error. Which sentence says the same thing?",
+    "o": [
+     "The researchers published the results as soon as they noticed their mistake.",
+     "The researchers noticed their mistake before the results were made public.",
+     "The researchers only noticed their mistake after the results had been made public.",
+     "The researchers made the results public only after they had corrected their mistake."
+    ],
+    "a": "C",
+    "w": "Not until X did Y = Y ancak X'ten sonra oldu. Hata yayından sonra fark edildi. Diğer şıklar sırayı değiştiriyor."
+   },
+   {
+    "t": "mcq",
+    "q": "Statement: The museum's collection, although small, is regarded as one of the most important in the region. Which sentence says the same thing?",
+    "o": [
+     "Because of its modest size, the museum's collection is considered among the region's least significant.",
+     "Despite its modest size, the museum's collection is considered among the region's most significant.",
+     "Despite its modest size, the museum's collection is considered the region's single most significant.",
+     "Although it is large, the museum's collection is thought to be of only local importance."
+    ],
+    "a": "B",
+    "w": "although small = despite its modest size, one of the most important = among the most significant."
    }
   ]
  },
@@ -349,16 +450,16 @@
    "h": "Neden ve ekleme tuzakları",
    "pts": [
     [
-     "Sebep bağlaçları",
-     "'Because', 'so', 'but' bir kararın neden değiştiğini anlatır. Son karar çoğu zaman 'so' ya da 'but'tan sonra gelir; yine de cümlenin sonuna kadar dinle."
+     "Önce söyleneni değil, son kararı yaz",
+     "'Was going to', 'originally', 'was due to' ilk planı anlatır. 'In the end', 'so', 'settled on', 'make that' son kararı getirir."
     ],
     [
-     "Düzeltme mi, ekleme mi?",
-     "'Make that' ya da 'too' bilgiyi değiştirir ya da toplamı artırır. Sayıyı yeniden hesapla."
+     "Elenen seçenek şıklarda durur",
+     "İlk söylenen ve reddedilen bilgi mutlaka şıklardan biridir. Ayrıca ikinci bir ayrıntı (çocuk bölümü, pazar günü) tuzak olarak eklenebilir. Sorunun tam neyi sorduğuna bak."
     ],
     [
-     "Elenen seçeneği hatırla",
-     "İlk söylenen ve reddedilen şık seçenekler arasında mutlaka vardır. Onu işaretleme."
+     "Sayıları hesapla",
+     "'Make that seven', 'takes five pounds off' gibi kalıplar sayıyı değiştirir ya da toplamı yeniden kurar. Duyduğun sayıyı değil, sonucu seç."
     ]
    ],
    "trap": "Cümle bitmeden cevap seçme. Düzeltme çoğunlukla cümlenin sonunda gelir."
@@ -366,68 +467,107 @@
   "items": [
    {
     "t": "mcq",
-    "q": "Where will the meeting be held?",
+    "q": "On which day is the workshop now being held?",
     "o": [
-     "Room 12",
-     "Room 21",
-     "Room 22",
-     "Room 2"
-    ],
-    "a": "B",
-    "w": "'Hang on' ile ilk oda iptal ediliyor, yeni oda twenty-one.",
-    "say": "We'll hold the meeting in room twelve. Hang on, that one's being painted, so let's use room twenty-one."
-   },
-   {
-    "t": "mcq",
-    "q": "What will the group have for lunch?",
-    "o": [
-     "Pizza",
-     "Salad",
-     "Soup",
-     "Sandwiches"
-    ],
-    "a": "D",
-    "w": "'But' ile pizza reddediliyor, 'so' sonucu sandviç.",
-    "say": "I was going to order pizza, but Sam can't eat cheese, so we'll get sandwiches instead."
-   },
-   {
-    "t": "mcq",
-    "q": "What time does the guest arrive?",
-    "o": [
-     "4.15",
-     "4.30",
-     "5.15",
-     "5.30"
+     "Thursday",
+     "Friday",
+     "Monday",
+     "Wednesday"
     ],
     "a": "C",
-    "w": "Tren iptal oluyor, yeni varış quarter past five yani 5.15.",
-    "say": "Her train gets in at half past four. Actually, she texted to say it's been cancelled, so she'll come on the later one, at a quarter past five."
+    "w": "Perşembe, sonra cuma iptal oluyor. Son karar 'the following Monday'.",
+    "say": "The workshop was due to take place on Thursday, but the trainer has a clash, so it was moved to Friday. Then it turned out the hall is booked on Friday as well, so we've settled on the following Monday."
    },
    {
     "t": "mcq",
-    "q": "How many people is the table booked for?",
+    "q": "How will the delegates travel to the conference centre?",
     "o": [
-     "Seven",
-     "Six",
-     "Eight",
-     "Five"
-    ],
-    "a": "A",
-    "w": "'Make that seven' ile altı yediye çıkıyor. Priya da geliyor.",
-    "say": "I booked a table for six. Oh, and Priya is coming too, so make that seven."
-   },
-   {
-    "t": "mcq",
-    "q": "Which item does the customer want to return?",
-    "o": [
-     "The grey scarf",
-     "The blue jacket",
-     "Both items",
-     "Neither item"
+     "A hired coach",
+     "The underground",
+     "A shared minibus",
+     "Several taxis"
     ],
     "a": "B",
-    "w": "Atkı beğeniliyor, ceket küçük. İade edilecek olan ceket.",
-    "say": "I bought the blue jacket and the grey scarf. The scarf is lovely, but the jacket is too small, so I'd like to return that."
+    "w": "Otobüs yetersiz katılımla, minibüs şoför yüzünden elendi. Sonunda metro ve bilet iadesi.",
+    "say": "Originally we planned to hire a coach, but only nine people signed up, which isn't enough. A minibus would work, except the driver is unavailable that morning. So in the end everyone will take the underground and we'll refund the tickets."
+   },
+   {
+    "t": "mcq",
+    "q": "What is the maximum number of guests now allowed in each room?",
+    "o": [
+     "Fifteen",
+     "Twenty",
+     "Thirty",
+     "Fifty"
+    ],
+    "a": "A",
+    "w": "Eski limit yirmi, otel otuza çıkaracaktı. İtfaiye on beşin üstünü güvensiz buldu: son rakam 15.",
+    "say": "The old limit was twenty per room, and the hotel was going to raise it to thirty. But the fire officer inspected on Tuesday and said anything over fifteen would be unsafe, so that's the figure we're stuck with."
+   },
+   {
+    "t": "mcq",
+    "q": "Why is the festival being moved indoors?",
+    "o": [
+     "Poor weather is forecast",
+     "Too few tents could be hired",
+     "The hall is cheaper to rent",
+     "The field cannot be used"
+    ],
+    "a": "D",
+    "w": "Yağmur beklenmişti ama tahmin düzeldi. Belediye gürültü şikâyeti nedeniyle alanı iptal etti.",
+    "say": "We expected the rain to be the problem, so we ordered extra tents. In the end the forecast improved, but the council withdrew permission for the field after complaints about noise, which is why everything's going into the sports hall."
+   },
+   {
+    "t": "mcq",
+    "q": "What does Hana decide to order?",
+    "o": [
+     "The curry",
+     "The fish pie",
+     "The pasta",
+     "The risotto"
+    ],
+    "a": "C",
+    "w": "Köri geçen hafta yenmiş, balık turtası kırk dakika sürüyor. Sonunda makarna.",
+    "say": "Tom suggested the vegetable curry, but Hana said she'd had it the week before. She nearly chose the fish pie until she heard it takes forty minutes, so she went for the pasta."
+   },
+   {
+    "t": "mcq",
+    "q": "When will the main hall close on Saturdays from next month?",
+    "o": [
+     "4 p.m.",
+     "7 p.m.",
+     "5.30 p.m.",
+     "6 p.m."
+    ],
+    "a": "B",
+    "w": "Eski saat beş, yeni saat yedi. Çocuk bölümü bir saat erken (altı) kapanıyor, pazar günü dört. Soru ana salon ve cumartesi.",
+    "say": "The library used to close at five on Saturdays. From next month the main hall will stay open until seven, though on Sundays it will still shut at four. Mind you, the children's section closes an hour earlier than the main hall."
+   },
+   {
+    "t": "mcq",
+    "q": "Which subject does the student finally choose?",
+    "o": [
+     "Marine biology",
+     "Oceanography",
+     "Geology",
+     "Ecology"
+    ],
+    "a": "D",
+    "w": "Deniz biyolojisi harç yüzünden, jeoloji iş saatleri yüzünden elendi. Son seçim ekoloji.",
+    "say": "I was set on marine biology until I saw the lab fees. Then I thought about geology, but the field trips clash with my part-time job. So I've gone for ecology, which shares most of its first-year modules with marine biology anyway."
+   },
+   {
+    "t": "mcq",
+    "q": "How much will the family pay in total?",
+    "o": [
+     "£33",
+     "£38.00",
+     "£23",
+     "£31.50"
+    ],
+    "a": "A",
+    "w": "2x12 + 2x7 = 38, aile indirimi 5 pound düşüyor: 33.",
+    "say": "The adult ticket is twelve pounds and the child ticket is seven. Normally two adults and two children would come to thirty-eight, but there's a family offer that takes five pounds off, so you'll pay thirty-three."
    }
   ]
  },
@@ -461,57 +601,90 @@
     "t": "gap",
     "q": "Write the guest's family name.",
     "a": [
-     "pemberton"
+     "ottaway"
     ],
-    "w": "Harfleri sırayla yakala: P-E-M-B-E-R-T-O-N.",
-    "say": "The family name is Pemberton. That's P, E, M, B, E, R, T, O, N."
+    "w": "O, double T (TT), A, W, A, Y: Ottaway.",
+    "say": "The name is Ottaway, spelled O, double T, A, W, A, Y."
    },
    {
     "t": "gap",
     "q": "Write the booking reference.",
     "a": [
-     "b799k2"
+     "d4077r"
     ],
-    "w": "B, seven, double nine (99), K, two. Sonuç B799K2.",
-    "say": "Your booking reference is B, seven, double nine, K, two."
+    "w": "D, four, oh (0), double seven (77), R: D4077R.",
+    "say": "The reference is D, four, oh, double seven, R."
    },
    {
     "t": "gap",
-    "q": "How much is the ticket? Write the number.",
+    "q": "How much is the deposit for the small room? Write the number.",
     "a": [
-     "15.50",
-     "15.5",
-     "£15.50",
-     "£15.5"
+     "215",
+     "£215"
     ],
-    "w": "'Fifteen pounds fifty' = 15.50. Fifteen (15) ve fifty (50) karışmasın.",
-    "say": "The ticket costs fifteen pounds fifty."
+    "w": "Büyük oda 250, küçük oda 215. Soru küçük odayı soruyor.",
+    "say": "The deposit is two hundred and fifty pounds, though that's for the large room. For the small room it's two hundred and fifteen."
    },
    {
     "t": "gap",
-    "q": "Write the phone number.",
+    "q": "Write the mobile number.",
     "a": [
-     "07952266618",
-     "07952 266618",
-     "07952 266 618",
-     "0795 226 6618",
-     "0795 2266 618"
+     "07711900042",
+     "07711 900042",
+     "07711 900 042",
+     "0771 1900 042"
     ],
-    "w": "Oh = 0, 'double two' = 22, 'triple six' = 666. Rakamlar: 0 7 9 5 2 2 6 6 6 1 8.",
-    "say": "You can reach me on oh, seven, nine, five, double two, triple six, one, eight."
+    "w": "Oh = 0, 'double one' = 11, 'triple oh' = 000. Rakamlar: 0 7 7 1 1 9 0 0 0 4 2.",
+    "say": "My mobile is oh, seven, seven, double one, nine, triple oh, four, two."
+   },
+   {
+    "t": "gap",
+    "q": "Write the postcode.",
+    "a": [
+     "m145wt",
+     "m14 5wt"
+    ],
+    "w": "Konuşmacı altıyı beşle düzeltiyor. Son hâl M14 5WT.",
+    "say": "The postcode is M, one, four, six, W, T. Sorry, that should be M, one, four, five, W, T."
    },
    {
     "t": "mcq",
-    "q": "Which date is the exam?",
+    "q": "When do applications close?",
     "o": [
-     "13 March",
-     "30 March",
-     "3 March",
-     "13 May"
+     "13 June",
+     "3 June",
+     "30 June",
+     "13 July"
     ],
-    "a": "A",
-    "w": "'The thirteenth' = 13. 'Not the thirtieth' ile 30 elenir.",
-    "say": "The exam is on the thirteenth of March, not the thirtieth."
+    "a": "B",
+    "w": "'The third of June' = 3 June. Mülakat on üçünde (13), bu tuzak.",
+    "say": "Applications close on the third of June, and the interviews follow on the thirteenth."
+   },
+   {
+    "t": "mcq",
+    "q": "What discount do members now get on most items?",
+    "o": [
+     "Thirteen percent",
+     "Fifteen percent",
+     "Thirty percent",
+     "Half price"
+    ],
+    "a": "C",
+    "w": "Eski indirim 15, seçili kitaplarda 50. Geri kalan çoğu üründe thirty = 30.",
+    "say": "Members used to get fifteen percent off, but from this month it's fifty percent on selected books, and only thirty percent on everything else."
+   },
+   {
+    "t": "mcq",
+    "q": "What time does the tour now start?",
+    "o": [
+     "9.15",
+     "9.45",
+     "10.15",
+     "10.45"
+    ],
+    "a": "B",
+    "w": "Eski saat 9.15, yeni saat 'quarter to ten' = 9.45. Müze ziyareti 10.15.",
+    "say": "The tour was meant to start at quarter past nine, but because of the road closure it will now begin at quarter to ten, and the museum visit will be at ten fifteen."
    }
   ]
  }

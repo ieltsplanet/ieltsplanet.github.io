@@ -129,6 +129,13 @@ function loadWeeks(){
 }
 function loadKind(week,kind){
   var k=week+'/'+kind;if(S.cache[k])return Promise.resolve(S.cache[k]);
+  if(week.indexOf('~')>0){
+    var bw=week.split('~')[0],pn=parseInt(week.split('~')[1],10)-1;
+    return loadKind(bw,kind).then(function(d){
+      var c={};for(var q in d)c[q]=d[q];
+      if(kind==='reading'){c.passages=[d.passages[pn]];c.minutes=20}else{c.sections=[d.sections[pn]];c.minutes=10}
+      c.title=(d.title||'')+' · Part '+(pn+1);S.cache[k]=c;return c});
+  }
   return jget('data/'+week+'/'+kind+'.json').then(function(d){S.cache[k]=d;return d});
 }
 
@@ -231,6 +238,12 @@ function renderPractice(){
       '<a class="pill p" href="#/test/'+k+'/'+wk+'">'+(d&&!d.done?'Devam et':'Başla')+'</a>'+(k==='writing'||k==='speaking'?'<a class="pill" href="#/feedback">Geri bildirim al</a>':'')+(d&&!d.done?'<button class="pill" data-rs="'+k+'">Baştan başla</button>':'')+'</div></div>';
     });
     $('#ks').innerHTML=h;
+    ['reading','listening'].forEach(function(k){loadKind(wk,k).then(function(d){
+      var n=(k==='reading'?d.passages:d.sections).length;if(n<2||$('#wk').value!==wk)return;
+      var b=$$('.kind',$('#ks'))[k==='reading'?0:1];if(!b)return;
+      var m=document.createElement('div');m.style.cssText='margin-top:10px;padding-top:10px;border-top:1px solid #e5e7eb';
+      m.innerHTML='<div class="meta" style="margin-bottom:6px"><b>Hızlı parça</b> · '+(k==='reading'?'Tek pasaj, gerçek sınav ekranı, süre 20 dk':'Tek bölüm, kayıt bir kez çalar (yaklaşık 4–5 dk)')+'</div><div class="row">'+Array.apply(null,Array(n)).map(function(_,i){var dd=peekDraft('exam:'+k+':'+wk+'~'+(i+1));return '<a class="pill'+(dd&&!dd.done?' p':'')+'" href="#/test/'+k+'/'+wk+'~'+(i+1)+'">Part '+(i+1)+(dd&&!dd.done?' · devam':'')+'</a>'}).join('')+'</div>';
+      b.appendChild(m)},function(){})});
     $$('[data-rs]',$('#ks')).forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-rs');confirmBox('Baştan başlansın mı?','Kayıtlı cevapların silinecek.','Baştan başla',function(){delDraft('exam:'+k+':'+wk);go('#/test/'+k+'/'+wk)})}});
   }
 }
@@ -272,7 +285,7 @@ function lsPrompt(pi){
 function lsPlay(pi){
   var sec=EX.parts[pi].section;EX.played[pi]=true;
   stopAudio();
-  if(sec.script)return lsSpeak(pi,sec);
+  if(sec.script&&!sec.audio)return lsSpeak(pi,sec);
   var a=new Audio();a.preload='auto';LA.a=a;
   var started=false,endT=sec.end;
   function begin(){
@@ -488,7 +501,7 @@ function groupsHTML(p){
       });
     }else if(g.type==='mcq'){
       g.items.forEach(function(it){
-        h+='<div class="'+qcls(it.n)+'" data-n="'+it.n+'"><div><span class="qn box">'+it.n+'</span>'+esc(it.q)+'</div>'+it.o.map(function(o,i){var L='ABCDEFG'[i];return '<label class="opt"><input type="radio" name="q'+it.n+'" data-n="'+it.n+'" value="'+L+'"'+(EX.ans[it.n]===L?' checked':'')+'>'+esc(o)+'</label>'}).join('')+bmBtn(it.n)+'</div>';
+        h+='<div class="'+qcls(it.n)+'" data-n="'+it.n+'"><div><span class="qn box">'+it.n+'</span>'+esc(it.q)+'</div>'+it.o.map(function(o,i){var L='ABCDEFGHIJKL'[i];return '<label class="opt"><input type="radio" name="q'+it.n+'" data-n="'+it.n+'" value="'+L+'"'+(EX.ans[it.n]===L?' checked':'')+'>'+esc(o)+'</label>'}).join('')+bmBtn(it.n)+'</div>';
       });
     }else if(g.type==='match'||g.type==='headings'){
       var chips=g.type==='headings'?g.headings.map(function(x){return {v:x.id,t:x.id+'  '+x.t}}):(g.legend?g.legend.map(function(x,i){return {v:g.options[i],t:x}}):g.options.map(function(o){return {v:o,t:o}}));
@@ -1004,7 +1017,7 @@ function errReview(v,pb,back){
     if(i>=q.length){pb.innerHTML='<div class="card"><h3>Tekrar bitti</h3><p>'+q.length+' sorudan '+okN+' tanesini doğru hatırladın. Doğru bildiklerin 1, 3, 7 ve 14 gün sonra yeniden sorulacak. Bilemediklerin yarın tekrar gelecek.</p><button class="pill p" id="erb">Hata defterine dön</button></div>';$('#erb').onclick=back;return}
     var e=q[i];
     var h='<div class="mut" style="margin-bottom:8px">'+(i+1)+' / '+q.length+' · '+esc(e.sec)+' · '+esc(e.type)+'</div><div class="card">'+(e.pass?'<details class="mpass" open><summary>Metin</summary><p>'+esc(e.pass)+'</p></details>':'')+'<p style="font-size:17px;margin-top:0"><b>'+esc(e.qtext||'')+'</b></p>';
-    if(e.opts){h+=e.opts.map(function(o,k){var L='ABCDEFG'.charAt(k);return '<label style="display:block;margin:6px 0"><input type="radio" name="er" value="'+L+'"> '+L+'. '+esc(o)+'</label>'}).join('')}
+    if(e.opts){h+=e.opts.map(function(o,k){var L='ABCDEFGHIJKL'.charAt(k);return '<label style="display:block;margin:6px 0"><input type="radio" name="er" value="'+L+'"> '+L+'. '+esc(o)+'</label>'}).join('')}
     else if(e.gtype==='tfng')h+=['TRUE','FALSE','NOT GIVEN'].map(function(o){return '<label style="display:block;margin:6px 0"><input type="radio" name="er" value="'+o+'"> '+o+'</label>'}).join('');
     else if(e.gtype==='ynng')h+=['YES','NO','NOT GIVEN'].map(function(o){return '<label style="display:block;margin:6px 0"><input type="radio" name="er" value="'+o+'"> '+o+'</label>'}).join('');
     else h+='<input id="erv" type="text" class="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabın" style="width:100%;max-width:360px">';
@@ -1391,7 +1404,7 @@ function miniRun(wk,s){
     var qtext=g.type==='gap'?esc(it.q).replace(/_{2,}/,'<span class="blank">_____</span>'):esc(it.q);
     var body;
     if(g.type==='gap')body='<div class="row"><input class="srch" id="gi" type="text" autocomplete="off" placeholder="Cevabın" style="flex:1"><button class="pill p" id="gc">Kontrol et</button></div>';
-    else if(g.type==='mcq')body='<div class="qopts" id="qo">'+it.o.map(function(o,j){return '<button type="button" class="qo" data-v="'+'ABCDEFG'[j]+'"><span class="qn">'+'ABCDEFG'[j]+'</span><span>'+esc(o)+'</span></button>'}).join('')+'</div>';
+    else if(g.type==='mcq')body='<div class="qopts" id="qo">'+it.o.map(function(o,j){return '<button type="button" class="qo" data-v="'+'ABCDEFGHIJKL'[j]+'"><span class="qn">'+'ABCDEFGHIJKL'[j]+'</span><span>'+esc(o)+'</span></button>'}).join('')+'</div>';
     else body='<div class="qopts tri" id="qo">'+opts.map(function(o){return '<button type="button" class="qo" data-v="'+o+'"><span>'+o+'</span></button>'}).join('')+'</div>';
     APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="#/mini">← Geri</a><span class="mut">Soru '+(Z.i+1)+'/'+items.length+' · Doğru: '+Z.score+'</span></div><div class="pbar" style="margin:12px 0"><i style="width:'+Math.round(Z.i/items.length*100)+'%"></i></div>'+tipBox(g.type,Z.i===0)+pass+'<div class="card qcard"><p class="mut" style="margin:0 0 8px;font-size:14px">'+esc(g.instr||'')+'</p><div class="qp"><span class="qx">'+qtext+'</span></div>'+body+'<div id="fb"></div></div>';
     function done(right,shownAns){
@@ -1407,7 +1420,7 @@ function miniRun(wk,s){
       function pickv(v,b){
         if(Z.ans)return;var right=String(v).toUpperCase()===String(it.a).toUpperCase();
         $$('.qo',$('#qo')).forEach(function(x){x.disabled=true;var xv=x.getAttribute('data-v');if(String(xv).toUpperCase()===String(it.a).toUpperCase())x.classList.add('good');else if(x===b)x.classList.add('bad')});
-        var shown=g.type==='mcq'?it.a+'. '+it.o['ABCDEFG'.indexOf(String(it.a).toUpperCase())]:it.a;
+        var shown=g.type==='mcq'?it.a+'. '+it.o['ABCDEFGHIJKL'.indexOf(String(it.a).toUpperCase())]:it.a;
         done(right,shown);
       }
       $$('.qo',$('#qo')).forEach(function(b){b.onclick=function(){pickv(b.getAttribute('data-v'),b)}});
@@ -1428,9 +1441,10 @@ function trLoad(){
 }
 function trProg(){return peekDraft('train')||{}}
 function trSave(id,sc,tot){
-  var p=trProg(),o=p[id]||{n:0,best:0};o.n++;o.last=sc;o.tot=tot;if(sc>o.best)o.best=sc;o.at=Date.now();p[id]=o;saveDraft('train',p);
+  var p=trProg(),o=p[id]||{n:0,best:0};var pv=o.bp!=null?o.bp:(o.tot?o.best/o.tot:0);o.n++;o.last=sc;o.tot=tot;o.bp=Math.max(pv,sc/tot);o.best=sc;o.at=Date.now();p[id]=o;saveDraft('train',p);
 }
-function trDone(id){var o=trProg()[id];return !!(o&&o.tot&&o.best/o.tot>=0.8)}
+function trBp(o){return o&&o.tot?(o.bp!=null?o.bp:o.best/o.tot):0}
+function trDone(id){return trBp(trProg()[id])>=0.8}
 function renderTrain(p){
   trLoad().then(function(D){
     if(p[1]==='mix')return trMix(D);
@@ -1450,7 +1464,7 @@ function trHub(D){
     var L=D.filter(function(d){return d.skill===s[0]});
     h+='<h2 class="hh">'+s[1]+'</h2><div class="kinds">'+L.map(function(d){
       var o=pr[d.id];
-      return '<div class="kind"><h3>'+esc(d.t)+(trDone(d.id)?' <span class="badge" style="background:#dcfce7;color:#166534">Tamam</span>':'')+'</h3><div class="meta">'+esc(d.d)+'</div><div class="row"><a class="pill p" href="#/train/'+d.id+'">'+(o?'Tekrar çöz':'Başla')+'</a><span class="mut" style="font-size:13px">'+d.items.length+' soru'+(o?' · en iyi '+o.best+'/'+o.tot:'')+'</span></div></div>';
+      return '<div class="kind"><h3>'+esc(d.t)+(trDone(d.id)?' <span class="badge" style="background:#dcfce7;color:#166534">Tamam</span>':'')+'</h3><div class="meta">'+esc(d.d)+'</div><div class="row"><a class="pill p" href="#/train/'+d.id+'">'+(o?'Tekrar çöz':'Başla')+'</a><span class="mut" style="font-size:13px">rastgele sorular'+(o?' · en iyi %'+Math.round(trBp(o)*100):'')+'</span></div></div>';
     }).join('')+'</div>';
   });
   h+='<h2 class="hh">Gerçek sorularla pekiştir</h2><p class="mut" style="margin-top:-6px">Alıştırmalar özgün çalışma sorularıdır. Gerçek IELTS soruları için resmî ücretsiz örnekleri çöz.</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="pill" target="_blank" rel="noopener" href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test">IELTS.org örnek sorular ↗</a><a class="pill" target="_blank" rel="noopener" href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-practice-tests">British Council ücretsiz testler ↗</a></div>'+
@@ -1462,21 +1476,42 @@ function trOff(skill){
   var T={reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking'}[skill]||'';
   return '<div class="card" style="margin:16px 0;border-left:4px solid var(--blue)"><b>Gerçek IELTS sorularıyla pekiştir</b><p class="mut" style="margin:6px 0 10px;font-size:14px">Bu alıştırmadaki sorular, soru tipini öğrenmek için yazılmış özgün çalışma sorularıdır. '+T+' için resmî ücretsiz örnek görevler aşağıda (Reading ve Listening bölümlerinde cevap anahtarı da var):</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="pill sm" target="_blank" rel="noopener" href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test">IELTS.org örnek sorular ↗</a><a class="pill sm" target="_blank" rel="noopener" href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-practice-tests">British Council ücretsiz testler ↗</a></div></div>';
 }
+function trBuild(D,d){
+  var base=d.id.replace(/-b$/,''),G=D.filter(function(x){return x.id.replace(/-b$/,'')===base});if(!G.length)G=[d];
+  function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+  function wrap(x,L){return L.map(function(it,i){return {d:x,it:it,i:i}})}
+  if(d.pass)return sh(wrap(d,d.items));
+  var all=[];G.forEach(function(x){wrap(x,x.items).forEach(function(q){all.push(q)})});
+  if(d.fix){
+    var sig=function(it){return JSON.stringify(it.o.slice().sort())};
+    if(all.every(function(q){return sig(q.it)===sig(all[0].it)})){
+      var L0=all[0].it.o,perm=sh(L0.map(function(_,k){return k})),opts=perm.map(function(k){return L0[k]});
+      return sh(all).slice(0,Math.max(6,d.items.length)).map(function(q){var ct=q.it.o['ABCDEFGHIJKL'.indexOf(q.it.a)],cp={};for(var k in q.it)cp[k]=q.it[k];cp.o=opts;cp.a='ABCDEFGHIJKL'.charAt(opts.indexOf(ct));return {d:q.d,i:q.i,it:cp}});
+    }
+    var dis=[];G.forEach(function(x){var cs=x.items.map(function(it){return it.o['ABCDEFGHIJKL'.indexOf(it.a)]});x.items[0].o.forEach(function(h){if(cs.indexOf(h)<0)dis.push(h)})});
+    var pk=sh(all).slice(0,5),heads=pk.map(function(q){return q.it.o['ABCDEFGHIJKL'.indexOf(q.it.a)]});
+    sh(dis).slice(0,1).forEach(function(h){heads.push(h)});heads=sh(heads);
+    return pk.map(function(q,n){var ct=q.it.o['ABCDEFGHIJKL'.indexOf(q.it.a)],cp={};for(var k in q.it)cp[k]=q.it[k];cp.o=heads;cp.a='ABCDEFGHIJKL'.charAt(heads.indexOf(ct));cp.q=cp.q.replace(/^Paragraph \d+:/,'Paragraph '+(n+1)+':');return {d:q.d,i:q.i,it:cp}});
+  }
+  return sh(all).slice(0,Math.max(6,d.items.length));
+}
 function trLesson(D,d){
   var l=d.lesson;
   APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="#/train">← Alıştırmalar</a><span class="mut">'+esc(KINDS[d.skill].t)+'</span></div><div class="guide" style="margin-top:12px">'+GD.hero(d.t,d.d,SK.filter(function(s){return s[0]===d.skill})[0][2])+GD.sec(1,l.h)+GD.cards(l.pts)+(l.trap?GD.tip(l.trap):'')+'</div>'+trOff(d.skill)+
   '<label class="mut" style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" id="tmr"'+(lsGet('ip:trtimer','')?' checked':'')+'> Süre sayacı (isteğe bağlı, her soru için kaç saniye sürdüğünü gösterir)</label>'+
-  '<div class="row" style="margin-top:18px"><button class="pill p lg" id="go">Soruları çöz ('+d.items.length+')</button></div>';
-  $('#go').onclick=function(){lsSet('ip:trtimer',$('#tmr').checked?'1':'');trQuiz(D,d.items.map(function(it,i){return {d:d,it:it,i:i}}),{d:d,title:d.t,back:'#/train'})};
+  '<div class="row" style="margin-top:18px"><button class="pill p lg" id="go">Soruları çöz</button></div>';
+  $('#go').onclick=function(){lsSet('ip:trtimer',$('#tmr').checked?'1':'');trQuiz(D,trBuild(D,d),{d:d,title:d.t,back:'#/train'})};
 }
 function trRun(D,d){trLesson(D,d)}
 function trMix(D){
   var pr=trProg(),pool=D.filter(function(d){return pr[d.id]});if(!pool.length)pool=D;
-  function mk(L){var a=[];L.forEach(function(d){var o=pr[d.id],acc=1;if(o&&o.tot){acc=o.best/o.tot;var rc=o.mxr!=null?o.mxr:o.last/o.tot;acc=(acc+rc)/2}else acc=0.5;var w=(1+(1-Math.min(1,acc))*3)/d.items.length;d.items.forEach(function(it,i){a.push({d:d,it:it,i:i,w:w})})});return a}
+  function mk(L){var a=[];L.forEach(function(d){var o=pr[d.id],acc=1;if(o&&o.tot){acc=trBp(o);var rc=o.mxr!=null?o.mxr:o.last/o.tot;acc=(acc+rc)/2}else acc=0.5;var w=(1+(1-Math.min(1,acc))*3)/d.items.length;d.items.forEach(function(it,i){a.push({d:d,it:it,i:i,w:w})})});return a}
   var all=mk(pool),pick=[];
   function draw(){var tw=all.reduce(function(a,x){return a+x.w},0),r=Math.random()*tw,k=0;for(;k<all.length-1;k++){r-=all[k].w;if(r<=0)break}pick.push(all.splice(k,1)[0])}
   while(pick.length<8&&all.length)draw();
   if(pick.length<8){all=mk(D.filter(function(d){return pool.indexOf(d)<0}));while(pick.length<8&&all.length)draw()}
+  var fxd={};pick=pick.filter(function(q){if(!q.d.fix)return true;fxd[q.d.id]=q.d;return false});Object.keys(fxd).forEach(function(k){var bq=trBuild(D,fxd[k]).slice(0,2);bq.forEach(function(q){pick.push(q)})});
+  pick=pick.sort(function(){return Math.random()-.5});
   trQuiz(D,pick,{d:null,title:'Karışık tekrar',back:'#/train'});
 }
 function trSay(txt){
@@ -1487,7 +1522,7 @@ function trQuiz(D,Q,cfg){
     if(x.it.t!=='mcq'||x.d.fix)return x;
     var idx=x.it.o.map(function(_,k){return k}),c=idx.length;
     for(var k=c-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=idx[k];idx[k]=idx[j];idx[j]=t}
-    var oi='ABCDEFG'.indexOf(x.it.a),na='ABCDEFG'.charAt(idx.indexOf(oi));
+    var oi='ABCDEFGHIJKL'.indexOf(x.it.a),na='ABCDEFGHIJKL'.charAt(idx.indexOf(oi));
     var cp={};for(var q in x.it)cp[q]=x.it[q];cp.o=idx.map(function(k){return x.it.o[k]});cp.a=na;
     return {d:x.d,i:x.i,it:cp};
   });
@@ -1502,7 +1537,7 @@ function trQuiz(D,Q,cfg){
     if(it.t==='write')body='<textarea class="srch" id="wt" rows="5" style="width:100%" placeholder="Buraya yaz…"></textarea><div class="row" style="justify-content:space-between;margin-top:8px"><span class="mut" id="wc" style="font-size:13px">0 kelime</span><span><button class="pill sm" id="sk" type="button">Atla</button> <button class="pill p" id="wk" type="button">Kontrol et</button></span></div>';
     else if(it.t==='gap')body='<div class="row"><input class="srch" id="gi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabın" style="flex:1"><button class="pill p" id="gc">Kontrol et</button></div>';
     else if(it.t==='tfng')body='<div class="qopts tri" id="qo">'+['TRUE','FALSE','NOT GIVEN'].map(function(o){return '<button type="button" class="qo" data-v="'+o+'"><span>'+o+'</span></button>'}).join('')+'</div>';
-    else body='<div class="qopts" id="qo">'+it.o.map(function(o,j){return '<button type="button" class="qo" data-v="'+'ABCDEFG'[j]+'"><span class="qn">'+'ABCDEFG'[j]+'</span><span>'+esc(o)+'</span></button>'}).join('')+'</div>';
+    else body='<div class="qopts" id="qo">'+it.o.map(function(o,j){return '<button type="button" class="qo" data-v="'+'ABCDEFGHIJKL'[j]+'"><span class="qn">'+'ABCDEFGHIJKL'[j]+'</span><span>'+esc(o)+'</span></button>'}).join('')+'</div>';
     var cf=(it.t==='mcq'||it.t==='tfng')?'<div class="row" id="cf" style="margin:0 0 8px;gap:8px;align-items:center"><span class="mut" style="font-size:13px">Ne kadar eminsin? (isteğe bağlı)</span><button type="button" class="pill sm" data-c="sure">Eminim</button><button type="button" class="pill sm" data-c="unsure">Emin değilim</button></div>':'';
     Z.t0=Date.now();Z.conf='';
     var au=it.say?'<div class="row" style="margin:0 0 10px">'+(tts?'<button class="pill p" id="pl" type="button">▶ Dinle</button><span class="mut" style="font-size:13px">İstediğin kadar dinleyebilirsin. Gerçek sınavda kayıt bir kez çalar.</span><button class="pill sm" id="sh" type="button">Metni göster</button>':'<span class="mut">Bu tarayıcıda ses yok. Metin aşağıda.</span>')+'</div>'+(tts?'<p class="mut" id="tx" style="display:none">'+esc(it.say)+'</p>':'<p class="mut" id="tx">'+esc(it.say)+'</p>'):'';
@@ -1545,10 +1580,10 @@ function trQuiz(D,Q,cfg){
       $$('.qo',$('#qo')).forEach(function(b){b.onclick=function(){
         if(Z.ans)return;var v=b.getAttribute('data-v'),right=v===it.a;
         $$('.qo',$('#qo')).forEach(function(y){y.disabled=true;var yv=y.getAttribute('data-v');if(yv===it.a)y.classList.add('good');else if(y===b)y.classList.add('bad')});
-        done(right,it.t==='mcq'?it.a+'. '+it.o['ABCDEFG'.indexOf(it.a)]:it.a);
+        done(right,it.t==='mcq'?it.a+'. '+it.o['ABCDEFGHIJKL'.indexOf(it.a)]:it.a);
       }});
       WKEY=function(e){if(Z.ans&&(e.key==='Enter'||e.key==='ArrowRight')){e.preventDefault();var nx=$('#nx');if(nx)nx.click();return}
-        if(!Z.ans&&it.t==='mcq'){var k=e.key.toUpperCase(),ix='ABCDEFG'.indexOf(k);if(ix<0&&/^[1-7]$/.test(e.key))ix=+e.key-1;var bs=$$('.qo',$('#qo'));if(ix>=0&&ix<bs.length)bs[ix].click()}};
+        if(!Z.ans&&it.t==='mcq'){var k=e.key.toUpperCase(),ix='ABCDEFGHIJKL'.indexOf(k);if(ix<0&&/^[1-7]$/.test(e.key))ix=+e.key-1;var bs=$$('.qo',$('#qo'));if(ix>=0&&ix<bs.length)bs[ix].click()}};
     }
   }
   function fin(){
@@ -1580,7 +1615,7 @@ function trErrors(miss){
       var e=ex||{id:id,auto:true,reason:''};
       e.date=new Date().toLocaleDateString('tr-TR');e.sec='Alıştırma · '+KINDS[d.skill].t;e.kind='drill';e.week=d.id;e.n=x.i+1;
       e.type=d.t;e.gtype=it.t;e.qtext=it.q+(it.say?' (Metin: '+it.say+')':'');e.opts=it.o||null;e.ans=it.a;
-      e.right=(it.t==='mcq'?it.a+'. '+it.o['ABCDEFG'.indexOf(it.a)]:Array.isArray(it.a)?it.a[0]:it.a)+' — '+it.w;
+      e.right=(it.t==='mcq'?it.a+'. '+it.o['ABCDEFGHIJKL'.indexOf(it.a)]:Array.isArray(it.a)?it.a[0]:it.a)+' — '+it.w;
       e.mine='(yanlış cevap)';if(x.sw&&!e.reason)e.reason='Emin olup yanlış yaptım';e.pass=d.pass?d.pass.paras.join(' '):null;e.reps=0;e.due=isoDay();
       if(!ex)v.list.unshift(e);
     });
