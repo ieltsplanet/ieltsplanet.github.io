@@ -1,0 +1,208 @@
+{
+ "title": "Hafta 2",
+ "days": [
+  {
+   "id": "d1",
+   "n": 1,
+   "date": "2026-12-21",
+   "focus": "Writing Task 1: giriş ve overview",
+   "dur": "~60 dk",
+   "task": "Önce Bugünkü antrenmanı yap. Sonra Familiarisation Test'teki tablo sorusuna (işsiz Britanyalıların zaman kullanımı) geri dön ve Task 1'i baştan yaz: 1 cümle giriş (chart değil, table kelimesini kullan), 2 cümlelik overview, 2 detay paragrafı. Süre 20 dakika, ardından 5 dakika yazım ve sayı kontrolü. Yazını Claude sohbetine yapıştır, band tahmini ve düzeltme al. Günlük hedef: Kelime öğrenme bölümünde en az 2 tur.",
+   "links": [
+    [
+     "Familiarisation Test",
+     "https://cdielts.gelielts.com/"
+    ]
+   ],
+   "act": [
+    {
+     "t": "Writing Task 1 alıştırması",
+     "u": "#/train/w-t1"
+    },
+    {
+     "t": "Paraphrase alıştırması",
+     "u": "#/train/w-para"
+    },
+    {
+     "t": "Bugünkü antrenman",
+     "u": "#/today"
+    },
+    {
+     "t": "Kelime turu",
+     "u": "#/words/learn"
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "n": 2,
+   "date": "2026-12-22",
+   "focus": "Reading: TRUE/FALSE/NOT GIVEN tuzakları",
+   "dur": "~60 dk",
+   "task": "Önce Bugünkü antrenmanı yap. Her ifadede şu kelimelerin altını çiz: not, no longer, previously, any, always, only, continually. Önce metinde ifadenin geçtiği cümleyi bul, sonra ters mi, aynı mı, hiç yok mu karar ver. Emin değilsen NOT GIVEN'a kaçma: ters bilgi varsa FALSE'tur. Alıştırmadan sonra Hata defterini aç ve yanlışlarının nedenini yaz. Günlük hedef: Kelime öğrenme bölümünde en az 2 tur.",
+   "links": [],
+   "act": [
+    {
+     "t": "TRUE/FALSE/NOT GIVEN",
+     "u": "#/train/r-tfng"
+    },
+    {
+     "t": "Hata defteri",
+     "u": "#/plan/errors"
+    },
+    {
+     "t": "Bugünkü antrenman",
+     "u": "#/today"
+    },
+    {
+     "t": "Kelime turu",
+     "u": "#/words/learn"
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "n": 3,
+   "date": "2026-12-23",
+   "focus": "Listening: sayılar, düzeltme tuzakları, tam bölüm",
+   "dur": "~60 dk",
+   "task": "Önce Bugünkü antrenmanı yap. Düzeltme tuzaklarında son söyleneni yaz. Sonra Deneme Seti 2'den Listening'in tek bir bölümünü (Hızlı parça) kulaklıkla çöz. Puanını not et. Hedef: bu hafta 10 sorudan 7 ve üstü doğru. Günlük hedef: Kelime öğrenme bölümünde en az 2 tur.",
+   "links": [],
+   "act": [
+    {
+     "t": "Düzeltme tuzakları",
+     "u": "#/train/l-fix"
+    },
+    {
+     "t": "Sayılar ve harfler",
+     "u": "#/train/l-num"
+    },
+    {
+     "t": "Deneme Seti 2 Listening, hızlı parça",
+     "u": "#/test/listening/set-02~1"
+    },
+    {
+     "t": "Kelime turu",
+     "u": "#/words/learn"
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "n": 4,
+   "date": "2026-12-24",
+   "focus": "Writing Task 2: görüş ve paragraf yapısı",
+   "dur": "~75 dk",
+   "task": "Önce Bugünkü antrenmanı yap. Hayvan deneyleri sorusunu yeniden yaz, bu sefer ilk paragraf tek cümleyle görüşünü söylesin (In my opinion, ...). Sonra iki gövde paragraf: her birinde bir ana fikir, bir açıklama, bir örnek. Son paragraf sadece görüşünü toparlasın, yeni fikir ekleme. 40 dakika yaz, 5 dakika yazım kontrolü yap. En az 250 kelime yaz. Yazını Claude sohbetine yapıştır. Günlük hedef: Kelime öğrenme bölümünde en az 2 tur.",
+   "links": [
+    [
+     "Familiarisation Test",
+     "https://cdielts.gelielts.com/"
+    ]
+   ],
+   "act": [
+    {
+     "t": "Essay türünü tanı",
+     "u": "#/train/w-type"
+    },
+    {
+     "t": "Giriş paragrafı yaz",
+     "u": "#/train/w-write"
+    },
+    {
+     "t": "Bugünkü antrenman",
+     "u": "#/today"
+    },
+    {
+     "t": "Kelime turu",
+     "u": "#/words/learn"
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "n": 5,
+   "date": "2026-12-25",
+   "focus": "Speaking: dilbilgisi ve Part 2",
+   "dur": "~60 dk",
+   "task": "Önce Bugünkü antrenmanı yap. Part 2 için 1 dakika hazırlan, 2 dakika konuş ve kaydet. Dikkat edeceğin üç hata: didn't'tan sonra yalın fiil (she didn't bring), preposition (angry with), article (a/the). Kaydı Claude sohbetine yükle, transkript ve band tahmini al. Günlük hedef: Kelime öğrenme bölümünde en az 2 tur.",
+   "links": [],
+   "act": [
+    {
+     "t": "Part 2 uzun konuşma",
+     "u": "#/train/s-p2"
+    },
+    {
+     "t": "Konuşma çalışması",
+     "u": "#/train/s-say"
+    },
+    {
+     "t": "Bugünkü antrenman",
+     "u": "#/today"
+    },
+    {
+     "t": "Kelime turu",
+     "u": "#/words/learn"
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "n": 6,
+   "date": "2026-12-26",
+   "focus": "Reading: başlık eşleştirme ve boşluk doldurma",
+   "dur": "~60 dk",
+   "task": "Önce Bugünkü antrenmanı yap. Başlık eşleştirmede önce paragrafın ana fikrini kendi cümlenle yaz, sonra başlığı seç. Örnek başlığı bir daha kullanma. Boşluk doldurmada kelime sınırına uy ve hiçbir boşluğu boş bırakma. Sonra Deneme Seti 2'den Reading'in tek bir bölümünü (Hızlı parça) çöz. Günlük hedef: Kelime öğrenme bölümünde en az 2 tur.",
+   "links": [],
+   "act": [
+    {
+     "t": "Başlık eşleştirme",
+     "u": "#/train/r-head"
+    },
+    {
+     "t": "Boşluk doldurma",
+     "u": "#/train/r-gap"
+    },
+    {
+     "t": "Deneme Seti 2 Reading, hızlı parça",
+     "u": "#/test/reading/set-02~1"
+    },
+    {
+     "t": "Kelime turu",
+     "u": "#/words/learn"
+    }
+   ]
+  },
+  {
+   "id": "d7",
+   "n": 7,
+   "date": "2026-12-27",
+   "focus": "Haftalık kontrol",
+   "dur": "~90 dk",
+   "task": "Önce Bugünkü antrenmanı yap. Sonra Deneme Seti 3'ten Listening ve Reading'i tam çöz (bu sete bu hafta daha önce dokunmadın) ve puanlarını Puan Takibi'ne yaz. Writing için 20 dakikada yeni bir Task 1 yaz ve Claude sohbetine yapıştır. Pazartesi yeni haftanın planı bu sonuçlara göre ayarlanır.",
+   "links": [],
+   "act": [
+    {
+     "t": "Set 3 Listening",
+     "u": "#/test/listening/set-03"
+    },
+    {
+     "t": "Set 3 Reading",
+     "u": "#/test/reading/set-03"
+    },
+    {
+     "t": "Puan Takibi",
+     "u": "#/plan/scores"
+    },
+    {
+     "t": "Bugünkü antrenman",
+     "u": "#/today"
+    },
+    {
+     "t": "Kelime turu",
+     "u": "#/words/learn"
+    }
+   ]
+  }
+ ]
+}

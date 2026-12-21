@@ -1,0 +1,306 @@
+{
+ "title": "Hafta 2",
+ "days": [
+  {
+   "n": 1,
+   "date": "2026-12-21",
+   "topic": "Teknoloji",
+   "w": [
+    [
+     "advance",
+     "n",
+     "ilerleme, gelişme",
+     "Advances in medicine have extended life expectancy."
+    ],
+    [
+     "automate",
+     "v",
+     "otomatikleştirmek",
+     "Many factories automate routine tasks."
+    ],
+    [
+     "obsolete",
+     "adj",
+     "eskimiş, geçerliliğini yitirmiş",
+     "Old software becomes obsolete very quickly."
+    ],
+    [
+     "access",
+     "n",
+     "erişim",
+     "Access to the internet is now a basic need."
+    ],
+    [
+     "innovation",
+     "n",
+     "yenilik",
+     "Innovation drives economic growth."
+    ],
+    [
+     "reliable",
+     "adj",
+     "güvenilir",
+     "A reliable connection is essential for remote work."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-22",
+   "topic": "Çevre",
+   "w": [
+    [
+     "emission",
+     "n",
+     "salım, emisyon",
+     "Car emissions are a major source of air pollution."
+    ],
+    [
+     "sustainable",
+     "adj",
+     "sürdürülebilir",
+     "Sustainable farming protects the soil."
+    ],
+    [
+     "conserve",
+     "v",
+     "korumak, tasarruf etmek",
+     "People should conserve water during dry summers."
+    ],
+    [
+     "habitat",
+     "n",
+     "yaşam alanı",
+     "Deforestation destroys the habitat of many species."
+    ],
+    [
+     "renewable",
+     "adj",
+     "yenilenebilir",
+     "Renewable energy is getting cheaper."
+    ],
+    [
+     "deplete",
+     "v",
+     "tüketmek",
+     "Overfishing has depleted fish stocks."
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-23",
+   "topic": "Sağlık",
+   "w": [
+    [
+     "sedentary",
+     "adj",
+     "hareketsiz",
+     "A sedentary lifestyle increases health risks."
+    ],
+    [
+     "obesity",
+     "n",
+     "obezite",
+     "Obesity rates have risen in many countries."
+    ],
+    [
+     "nutrition",
+     "n",
+     "beslenme",
+     "Good nutrition starts in childhood."
+    ],
+    [
+     "prevent",
+     "v",
+     "önlemek",
+     "Regular exercise helps prevent heart disease."
+    ],
+    [
+     "chronic",
+     "adj",
+     "kronik",
+     "Chronic stress can damage your health."
+    ],
+    [
+     "wellbeing",
+     "n",
+     "esenlik, refah",
+     "Sleep is vital for mental wellbeing."
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-24",
+   "topic": "İş hayatı",
+   "w": [
+    [
+     "workforce",
+     "n",
+     "işgücü",
+     "The workforce is getting older in many countries."
+    ],
+    [
+     "salary",
+     "n",
+     "maaş",
+     "A higher salary does not always mean greater satisfaction."
+    ],
+    [
+     "flexible",
+     "adj",
+     "esnek",
+     "Flexible hours help parents balance work and family."
+    ],
+    [
+     "unemployment",
+     "n",
+     "işsizlik",
+     "Youth unemployment is a serious problem."
+    ],
+    [
+     "promote",
+     "v",
+     "terfi ettirmek; desteklemek",
+     "She was promoted after two years."
+    ],
+    [
+     "productivity",
+     "n",
+     "verimlilik",
+     "Short breaks can improve productivity."
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-25",
+   "topic": "Toplum",
+   "w": [
+    [
+     "community",
+     "n",
+     "topluluk",
+     "A strong community supports its elderly members."
+    ],
+    [
+     "inequality",
+     "n",
+     "eşitsizlik",
+     "Income inequality is widening."
+    ],
+    [
+     "tolerance",
+     "n",
+     "hoşgörü",
+     "Schools should teach tolerance and respect."
+    ],
+    [
+     "urban",
+     "adj",
+     "kentsel",
+     "Urban areas face housing shortages."
+    ],
+    [
+     "migrate",
+     "v",
+     "göç etmek",
+     "Many young people migrate to larger cities."
+    ],
+    [
+     "generation",
+     "n",
+     "kuşak",
+     "The older generation often values stability."
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-26",
+   "topic": "Suç ve hukuk",
+   "w": [
+    [
+     "offence",
+     "n",
+     "suç, kabahat",
+     "Minor offences should not always lead to prison."
+    ],
+    [
+     "deter",
+     "v",
+     "caydırmak",
+     "Harsh punishment may not deter crime."
+    ],
+    [
+     "rehabilitation",
+     "n",
+     "topluma kazandırma",
+     "Rehabilitation helps former prisoners find jobs."
+    ],
+    [
+     "enforce",
+     "v",
+     "yürürlüğe koymak, uygulamak",
+     "Police must enforce the law fairly."
+    ],
+    [
+     "sentence",
+     "n",
+     "ceza",
+     "The judge gave a lenient sentence."
+    ],
+    [
+     "offender",
+     "n",
+     "suçlu",
+     "First-time offenders often receive community service."
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-27",
+   "topic": "Seyahat ve kültür",
+   "w": [
+    [
+     "tourism",
+     "n",
+     "turizm",
+     "Tourism provides jobs but can harm local culture."
+    ],
+    [
+     "heritage",
+     "n",
+     "miras",
+     "Governments should protect their cultural heritage."
+    ],
+    [
+     "destination",
+     "n",
+     "gidilecek yer, turistik merkez",
+     "Istanbul is a popular destination."
+    ],
+    [
+     "tradition",
+     "n",
+     "gelenek",
+     "Many traditions are passed down in families."
+    ],
+    [
+     "globalisation",
+     "n",
+     "küreselleşme",
+     "Globalisation has made cultures more similar."
+    ],
+    [
+     "overseas",
+     "adv",
+     "yurtdışında",
+     "She studied overseas for two years."
+    ]
+   ]
+  }
+ ]
+}

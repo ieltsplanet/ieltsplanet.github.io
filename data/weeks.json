@@ -7,6 +7,14 @@
   "start": "2026-12-14"
  },
  {
+  "id": "week-02",
+  "title": "Hafta 2",
+  "dates": "21-27 Aralık 2026",
+  "base": "data/week-02/",
+  "start": "2026-12-21",
+  "planOnly": true
+ },
+ {
   "id": "set-02",
   "title": "Deneme Seti 2",
   "dates": "Yeni set",
