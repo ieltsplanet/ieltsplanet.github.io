@@ -883,7 +883,7 @@ function wireSpeaking(week){
 }
 
 /* ---------- plan, vocabulary, scores, error log ---------- */
-function loadWk(wk,f){if(wk.indexOf('auto-')===0)return Promise.resolve(null);var k=wk+'/'+f;if(S.cache[k])return Promise.resolve(S.cache[k]);return jget('data/'+wk+'/'+f+'.json').then(function(d){S.cache[k]=d;return d},function(){return null})}
+function loadWk(wk,f){if(wk.indexOf('auto-')===0)return f==='plan'?loadDraft('ap:'+wk).then(function(){return null}):Promise.resolve(null);var k=wk+'/'+f;if(S.cache[k])return Promise.resolve(S.cache[k]);return jget('data/'+wk+'/'+f+'.json').then(function(d){S.cache[k]=d;return d},function(){return null})}
 function diffDays(iso){var a=new Date(iso+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((n-a)/864e5)}
 function fmtDate(iso){return new Date(iso+'T00:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'short'})}
 function curWeek(ws){for(var i=0;i<ws.length;i++){if(ws[i].start){var d=diffDays(ws[i].start);if(d>=0&&d<=6)return ws[i]}}var wsd=ws.filter(function(x){return x.start});return wsd[wsd.length-1]||ws[ws.length-1]}
@@ -898,16 +898,46 @@ function withAuto(ws){
   }
   return out;
 }
+var DRN={'r-tfng':'True/False/Not Given','r-gap':'Boşluk doldurma','r-head':'Başlık eşleştirme','r-para':'Eş anlamlıyı yakala','l-fix':'Düzeltme tuzakları','l-num':'Sayılar ve harfler','w-type':'Essay türünü tanı','w-para':'Paraphrase','w-t1':'Task 1 overview','w-err':'Dilbilgisi hataları','s-p1':'Part 1 cevap uzatma','s-p2':'Part 2 yapısı'};
+var DSK={reading:['r-tfng','r-gap','r-head','r-para'],listening:['l-fix','l-num'],writing:['w-type','w-para','w-t1','w-err'],speaking:['s-p1','s-p2']};
+function skillNeeds(){
+  var base={reading:5.5,listening:5.5,writing:4.75,speaking:5.25},sc=(peekDraft('scores')||{}).rows||[],last={};
+  sc.forEach(function(r){['l','r','w','s'].forEach(function(f){var n=parseFloat(r[f]);if(!isNaN(n)&&n>0)last[{l:'listening',r:'reading',w:'writing',s:'speaking'}[f]]=n})});
+  var pr=trProg(),out={};
+  Object.keys(DSK).forEach(function(k){
+    var b=last[k]!=null?last[k]:base[k],gap=Math.max(0,6.5-b);
+    var ds=DSK[k].map(function(id){return {id:id,bp:pr[id]?trBp(pr[id]):null}});
+    var pl=ds.filter(function(d){return d.bp!=null}),acc=pl.length?pl.reduce(function(a,d){return a+d.bp},0)/pl.length:0.5;
+    ds.sort(function(a,b){return (a.bp==null?0.3:a.bp)-(b.bp==null?0.3:b.bp)});
+    out[k]={need:Math.max(0.1,gap*2+(1-acc))+(k==='writing'||k==='speaking'?0.05:0),band:b,weak:ds.slice(0,2)};
+  });
+  return out;
+}
 function autoPlan(w){
-  var T=[['Writing Task 1 ve paraphrase','Önce Bugünkü antrenmanı yap. Sonra bir Task 1 yaz: 1 cümle giriş, 2 cümlelik overview, 2 detay paragrafı. 20 dakikada yaz, 5 dakika yazım ve sayı kontrolü yap. Yazını Claude sohbetine yapıştır.',[['Writing Task 1','#/train/w-t1'],['Bugünkü antrenman','#/today']],'~60 dk'],
-  ['Reading: soru tipi çalışması','Önce Bugünkü antrenmanı yap. Alıştırmalardaki yanlışlarını Hata defterinde incele, hatanın nedenini yaz. Kelimelerin altını çiz: not, no longer, previously, any.',[['TRUE/FALSE/NOT GIVEN','#/train/r-tfng'],['Hata defteri','#/plan/errors']],'~60 dk'],
-  ['Listening çalışması','Önce Bugünkü antrenmanı yap. Sonra Deneme bölümünden bir Listening bölümünü kulaklıkla çöz, puanını not et.',[['Düzeltme tuzakları','#/train/l-fix'],['Deneme','#/practice']],'~60 dk'],
-  ['Writing Task 2','Önce Bugünkü antrenmanı yap. Bir Task 2 yaz: ilk paragrafta net görüş, iki gövde paragraf, kısa sonuç. 40 dakikada yaz, 5 dakika kontrol et. Yazını Claude sohbetine yapıştır.',[['Essay türünü tanı','#/train/w-type'],['Bugünkü antrenman','#/today']],'~75 dk'],
-  ['Speaking çalışması','Önce Bugünkü antrenmanı yap. Part 2 için 1 dakika hazırlan, 2 dakika konuş ve kaydet. Kaydı Claude sohbetine yükle, transkript ve geri bildirim al.',[['Part 2','#/train/s-p2'],['Bugünkü antrenman','#/today']],'~60 dk'],
-  ['Reading: başlık ve boşluk doldurma','Önce Bugünkü antrenmanı yap. Başlık eşleştirmede önce paragrafın ana fikrini kendi cümlenle yaz, sonra başlığı seç.',[['Başlık eşleştirme','#/train/r-head'],['Boşluk doldurma','#/train/r-gap']],'~60 dk'],
-  ['Haftalık kontrol','Bugünkü antrenmanı yap. Sonra Deneme bölümünden Listening ve Reading çöz, puanlarını Puan Takibi\'ne yaz. Bir Task 1 yaz ve Claude sohbetine yapıştır.',[['Deneme','#/practice'],['Puan Takibi','#/plan/scores']],'~90 dk']];
-  var st=new Date(w.start+'T00:00:00');
-  return {title:w.title,days:T.map(function(x,i){return {id:'d'+(i+1),n:i+1,date:isoDay(new Date(st.getTime()+i*864e5)),focus:x[0],dur:x[3],task:x[1],links:[],act:x[2].map(function(a){return {t:a[0],u:a[1]}}).concat([{t:'Kelime turu',u:'#/words/learn'}])}})};
+  var sv=peekDraft('ap:'+w.id);if(sv&&sv.days)return sv;
+  var N=skillNeeds(),ks=Object.keys(N),slots={},tot=0;ks.forEach(function(k){tot+=N[k].need});
+  var left=6,rem=[];ks.forEach(function(k){var x=N[k].need/tot*6,f=Math.floor(x);slots[k]=f;left-=f;rem.push([x-f,k])});
+  rem.sort(function(a,b){return b[0]-a[0]});for(var i=0;left>0;i++,left--)slots[rem[i%4][1]]++;
+  ks.forEach(function(k){if(!slots[k]){var m=ks.slice().sort(function(a,b){return slots[b]-slots[a]})[0];slots[m]--;slots[k]=1}});
+  var seq=[],last='';
+  while(seq.length<6){var c=ks.filter(function(k){return slots[k]>0&&k!==last}).sort(function(a,b){return slots[b]-slots[a]||N[b].need-N[a].need})[0]||ks.filter(function(k){return slots[k]>0})[0];seq.push(c);slots[c]--;last=c}
+  var TX={
+   writing:function(d){return 'Önce bugünkü antrenmanı yap. Bir Task 1 ya da Task 2 yaz (Task 1: 20 dakika, giriş, overview, 2 detay paragrafı. Task 2: 40 dakika, net görüş, iki gövde paragraf, kısa sonuç). Yazdıktan sonra 5 dakika yazım ve sayı kontrolü yap, sonra Claude sohbetine yapıştırıp band tahmini ve düzeltme iste.'},
+   speaking:function(d){return 'Önce bugünkü antrenmanı yap. Part 2 için 1 dakika hazırlan, 2 dakika konuş ve kaydet. Kaydı Claude sohbetine yükle, transkript ve dilbilgisi geri bildirimi al. Dikkat: didn\'t sonrası yalın fiil, edat seçimi, a/the.'},
+   reading:function(d){return 'Önce bugünkü antrenmanı yap. Alıştırmadan sonra Hata defterini aç ve her yanlışın nedenini bir cümleyle yaz. Sonra Deneme bölümünden bir Reading parçası çöz ve süre tut (20 dakika).'},
+   listening:function(d){return 'Önce bugünkü antrenmanı yap. Sonra Deneme bölümünden bir Listening bölümünü kulaklıkla çöz. Düzeltme tuzaklarında son söyleneni yaz. Puanını not et.'}
+  };
+  var TL={writing:'Writing',speaking:'Speaking',reading:'Reading',listening:'Listening'};
+  var DD={writing:'#/practice',speaking:'#/feedback',reading:'#/practice',listening:'#/practice'};
+  var st=new Date(w.start+'T00:00:00'),days=[];
+  seq.forEach(function(k,i){
+    var n=N[k],ws=n.weak.map(function(d){return DRN[d.id]+(d.bp!=null?' (%'+Math.round(d.bp*100)+')':' (denenmedi)')}).join(', ');
+    var act=n.weak.map(function(d){return {t:DRN[d.id],u:'#/train/'+d.id}});
+    act.push({t:'Bugünkü antrenman',u:'#/today'});act.push({t:(k==='speaking'||k==='writing')?'Geri bildirim al':'Deneme',u:(k==='speaking'||k==='writing')?'#/feedback':DD[k]});if(k==='reading')act.push({t:'Hata defteri',u:'#/plan/errors'});act.push({t:'Kelime turu',u:'#/words/learn'});
+    days.push({id:'d'+(i+1),n:i+1,date:isoDay(new Date(st.getTime()+i*864e5)),focus:TL[k]+' çalışması',dur:k==='writing'?'~75 dk':'~60 dk',task:TX[k]()+' Önce şu alıştırmalara bak: '+ws+'. Günlük hedef: Kelime öğrenme bölümünde en az 2 tur.',links:[],act:act});
+  });
+  days.push({id:'d7',n:7,date:isoDay(new Date(st.getTime()+6*864e5)),focus:'Haftalık kontrol',dur:'~90 dk',task:'Önce bugünkü antrenmanı yap. Sonra Deneme bölümünden henüz çözmediğin bir set seç, Listening ve Reading\'i çöz ve bandlarını Puan Takibi\'ne yaz. Bir Task 1 yaz ve Claude sohbetine yapıştır. Pazartesi plan, bu sonuçlara göre yeniden kurulur.',links:[],act:[{t:'Deneme',u:'#/practice'},{t:'Puan Takibi',u:'#/plan/scores'},{t:'Bugünkü antrenman',u:'#/today'},{t:'Kelime turu',u:'#/words/learn'}]});
+  var res={title:w.title,days:days};saveDraft('ap:'+w.id,res);return res;
 }
 function loadSt(wk){return loadDraft('plan:'+wk).then(function(v){v=v||{};['done','notes','vm','vn'].forEach(function(k){if(!v[k])v[k]={}});return v})}
 function saveSt(wk,st){saveDraft('plan:'+wk,st)}
@@ -1271,7 +1301,7 @@ function renderWords(p){
     var decks=[['core','IELTS öncelikli ('+core.length+')'],['w1','Hafta 1 ('+w1.length+')'],['review','Tekrar listem ('+hard+')']].concat(topics.map(function(t){return ['t:'+encodeURIComponent(t),t+' ('+core.filter(function(c){return c.t===t}).length+')']}));
     var h='<h2>Kelime atölyesi</h2><p class="mut" style="margin-top:-6px">Oxford 5000 (B2 ve C1) listesinden, IELTS ve akademik konularda sık geçen kelimeler seçildi. Önce flashcard ile gör, sonra kısa quizle dene.</p>'+
     '<div class="grid3" style="margin-bottom:16px"><div class="card stat"><span class="mut">Bildiğim</span><b>'+known+'</b></div><div class="card stat"><span class="mut">Tekrar edeceğim</span><b>'+hard+'</b></div><div class="card stat"><span class="mut">Seçili listede</span><b>'+core.length+'</b></div></div>'+
-    '<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Oxford 5000’i 3 haftada öğren</h3><div class="meta">Tüm kelimeler, 20’şer kelimelik kısa turlarla. Üç kez üst üste doğru bilince kelime öğrenilmiş sayılır, yanlışlar başa döner.</div><div class="row" style="margin-top:10px"><a class="pill p" href="#/words/learn">Kelime öğrenmeye başla</a></div></div>'+'<h3>Liste seç</h3><div class="chips" id="dk">'+decks.map(function(d){return '<button type="button" class="chip'+(d[0]===cur?' on':'')+'" data-d="'+d[0]+'">'+esc(d[1])+'</button>'}).join('')+'</div>'+
+    '<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Oxford 5000’i 3 haftada öğren</h3><div class="meta">Tüm kelimeler, 12 soruluk 2 dakikalık kısa turlarla. Üç kez üst üste doğru bilince kelime öğrenilmiş sayılır, yanlışlar başa döner.</div><div class="row" style="margin-top:10px"><a class="pill p" href="#/words/learn">Kelime öğrenmeye başla</a></div></div>'+'<h3>Liste seç</h3><div class="chips" id="dk">'+decks.map(function(d){return '<button type="button" class="chip'+(d[0]===cur?' on':'')+'" data-d="'+d[0]+'">'+esc(d[1])+'</button>'}).join('')+'</div>'+
     '<div class="kinds" style="margin-top:16px"><div class="kind"><h3>Flashcard</h3><div class="meta">Kartı çevir, anlamı gör, “Biliyorum” veya “Tekrar” de.</div><div class="row"><a class="pill p" id="go-c" href="#/words/cards/'+cur+'">Başla</a></div></div><div class="kind"><h3>Hızlı quiz</h3><div class="meta">10 soru. Her cevaptan sonra doğru mu yanlış mı hemen görürsün.</div><div class="row"><a class="pill p" id="go-q" href="#/words/quiz/'+cur+'">Başla</a></div></div></div>'+
     '<div class="kinds"><div class="kind"><h3>Oxford 5000 listesi</h3><div class="meta">B2 ve C1 seviyesindeki '+'2012 kelimenin tamamı. Ara, süz, seçili olanları gör.</div><div class="row"><a class="pill" href="#/words/list">Listeyi aç</a></div></div><div class="kind"><h3>Mini okuma soruları</h3><div class="meta">Reading setindeki bölümlerden 4–6 soruluk kısa alıştırmalar, anında geri bildirimle.</div><div class="row"><a class="pill" href="#/mini">Mini sorulara git</a></div></div></div>';
     APP.innerHTML=h;
@@ -1280,7 +1310,7 @@ function renderWords(p){
 }
 
 /* kelime öğrenme turu: Oxford 5000'in tamamı, 3 hafta hedefi */
-var WL_DAYS=21,WL_N=20;
+var WL_DAYS=21,WL_N=8,WL_Q=12;
 function wlAddDays(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return isoDay(d)}
 function wlLoad(){return loadDraft('wl').then(function(v){v=v||{};if(!v.m)v.m={};if(!v.start)v.start=isoDay();if(!v.td||v.td.d!==isoDay())v.td={d:isoDay(),n:0};return v})}
 function wlAll(){
@@ -1315,7 +1345,8 @@ function wlBuild(all,v,mode){
   learning.sort(function(a,b){var A=v.m[a.id],B=v.m[b.id];return (A.s-B.s)||(B.x-A.x)||(Math.random()-.5)});
   var out=[],newN=0;
   if(mode==='hard'){return learning.filter(function(c){return v.m[c.id].x>0}).slice(0,WL_N).concat(rech.slice(0,5))}
-  out=learning.slice(0,12).concat(shuffle(rech).slice(0,4));
+  rech.sort(function(a,b){return String(v.m[a.id].d).localeCompare(String(v.m[b.id].d))});
+  out=learning.slice(0,3).concat(rech.slice(0,4));
   var room=WL_N-out.length,allowed=Math.max(0,pl.quota-pl.todayNew);
   if(!out.length&&!allowed)allowed=WL_N;
   var take=Math.min(room,Math.max(allowed,0),fresh.length);
@@ -1323,12 +1354,19 @@ function wlBuild(all,v,mode){
   fresh=shuffle(fresh.slice(0,400));
   return out.concat({fresh:1,list:fresh.slice(0,take)});
 }
+function wlClean(w){return String(w).replace(/\s*\(.*?\)/g,'').trim()}
+function wlNorm(w){return wlClean(w).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\s'’]/g,'')}
+var WLUSED={};
 function wlOpts(all,c,key,n){
   var pk=posKey(c.pos),stem=c.w.toLowerCase().slice(0,4),L=(c[key]||'').length,seen={};seen[c[key]]=1;
-  var cand=shuffle(all).slice(0,400).filter(function(x){return x.id!==c.id&&posKey(x.pos)===pk&&x.w.toLowerCase().slice(0,4)!==stem&&x.tr.split(/[,;]/)[0]!==c.tr.split(/[,;]/)[0]});
+  var base=all.filter(function(x){return x.id!==c.id&&posKey(x.pos)===pk&&x.w.toLowerCase().slice(0,4)!==stem&&x.tr.split(/[,;]/)[0]!==c.tr.split(/[,;]/)[0]});
+  if(base.length<12)base=all.filter(function(x){return x.id!==c.id&&x.w.toLowerCase().slice(0,4)!==stem&&x.tr.split(/[,;]/)[0]!==c.tr.split(/[,;]/)[0]});
+  var fresh=base.filter(function(x){return !WLUSED[x.id]});
+  if(fresh.length<60){WLUSED={};fresh=base}
+  var cand=shuffle(fresh).slice(0,150);
   cand.sort(function(a,b){return Math.abs((a[key]||'').length-L)-Math.abs((b[key]||'').length-L)});
-  var top=shuffle(cand.slice(0,12)),out=[];
-  for(var i=0;i<top.length&&out.length<n;i++){var v=top[i][key];if(!seen[v]){seen[v]=1;out.push(top[i])}}
+  var top=shuffle(cand.slice(0,50)),out=[];
+  for(var i=0;i<top.length&&out.length<n;i++){var v=top[i][key];if(!seen[v]){seen[v]=1;out.push(top[i]);WLUSED[top[i].id]=1}}
   return out;
 }
 function wLearn(sub){
@@ -1341,8 +1379,8 @@ function wLearn(sub){
     var h='<div class="row" style="justify-content:space-between"><h2 style="margin:0">Kelime öğrenme</h2><a class="pill sm" href="#/words">← Kelime atölyesi</a></div>'+
     '<p class="mut">Oxford 5000 listesindeki '+s.total+' kelimenin hepsi burada. Bir kelime, üç kez üst üste doğru bilince “öğrenildi” sayılır. Yanlış bildiğin kelime başa döner ve sık sık karşına çıkar. Öğrenilen kelime 2 ve 5 gün sonra bir kez daha sorulur, böylece kalıcı olur.</p>'+
     '<div class="card"><div class="row" style="justify-content:space-between"><b>'+s.learned+' / '+s.total+' kelime öğrenildi</b><span class="mut">%'+pct+'</span></div><div class="pbar" style="margin:10px 0"><i style="width:'+pct+'%"></i></div>'+
-    '<div class="grid3"><div class="stat"><span class="mut">Öğreniliyor</span><b>'+(s.seen-s.learned)+'</b></div><div class="stat"><span class="mut">Zorlananlar</span><b>'+s.hard+'</b></div><div class="stat"><span class="mut">Henüz görmediğin</span><b>'+s.unseen+'</b></div></div></div>'+
-    '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Bugünkü hedef · '+(behind?'3 hafta doldu':pl.dayN+'. gün / '+WL_DAYS)+'</h3><p style="margin:0 0 8px">Bugün <b>'+pl.quota+'</b> yeni kelime öğrenirsen 3 haftada listeyi bitirirsin. Bugüne kadar <b>'+pl.todayNew+'</b> yeni kelime gördün'+(todayLeft?', <b>'+todayLeft+'</b> kaldı.':'. Bugünkü hedef tamam.')+'</p><p class="mut" style="margin:0 0 12px;font-size:14px">Her tur 20 kelimedir ve 5 ila 8 dakika sürer. Günde 5 tur yapmak yeter. Boş vakitlerinde tek tur çözmen de olur.</p>'+
+    '<div class="grid3"><div class="stat"><span class="mut">Öğreniliyor</span><b>'+(s.seen-s.learned)+'</b></div><div class="stat"><span class="mut">Zorlananlar</span><b>'+s.hard+'</b></div><div class="stat"><span class="mut">Henüz görmediğin</span><b>'+s.unseen+'</b></div></div><p class="mut" style="margin:10px 0 0;font-size:14px">Tekrarı gelen kelime: <b>'+s.due+'</b></p></div>'+
+    '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Bugünkü hedef · '+(behind?'3 hafta doldu':pl.dayN+'. gün / '+WL_DAYS)+'</h3><p style="margin:0 0 8px">'+(behind?'Günde <b>'+Math.min(pl.quota,60)+'</b> yeni kelime ile devam et.':'Bugün <b>'+pl.quota+'</b> yeni kelime öğrenirsen 3 haftada listeyi bitirirsin.')+' Bugüne kadar <b>'+pl.todayNew+'</b> yeni kelime gördün'+(todayLeft?', <b>'+todayLeft+'</b> kaldı.':'. Bugünkü hedef tamam.')+'</p><p class="mut" style="margin:0 0 12px;font-size:14px">Her tur 12 kısa soru ve yaklaşık 2 dakikadır. Bir turda en fazla 8 kelimeyle çalışırsın. Boş vakitlerinde istediğin kadar tur çöz, günde 15 tur hedefe yeter.</p>'+
     '<div class="row"><a class="pill p lg" href="#/words/learn/go">Tura başla</a>'+(s.hard?'<a class="pill" href="#/words/learn/hard">Zorlandıklarım ('+s.hard+')</a>':'')+'</div></div>'+
     '<p class="mut" style="margin-top:12px;font-size:13px">İlerlemen hesabına kaydolur, telefonda ve bilgisayarda aynıdır.</p>';
     APP.innerHTML=h;
@@ -1352,10 +1390,10 @@ function wlSession(all,v,mode){
   var items=wlBuild(all,v,mode),fresh=[],q=[];
   items.forEach(function(x){if(x&&x.fresh)fresh=x.list;else q.push(x)});
   if(!q.length&&!fresh.length){APP.innerHTML='<h2>Kelime öğrenme</h2><div class="card">Şu an çalışılacak kelime yok. Bugünkü hedefin tamam ya da tüm kelimeleri gördün. Yarın tekrar bakmak için gel.</div><p><a class="pill" href="#/words/learn">Geri dön</a></p>';return}
-  var Z={ok:0,bad:0,newL:0,miss:{},ans:false,done:0},cur=null;
+  WLUSED={};var Z={ok:0,bad:0,newL:0,miss:{},ans:false,done:0},cur=null;
   function intro(){
     if(!fresh.length){run();return}
-    APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="#/words/learn">← Çık</a><span class="mut">Yeni kelimeler · '+fresh.length+'</span></div><h2 style="margin-top:8px">Önce şu kelimelere bak</h2><p class="mut" style="margin-top:-6px">Anlamı ve örnek cümleyi oku, sesi dinle. Sonra sorulara geçeceğiz.</p>'+
+    APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="#/words/learn">← Çık</a><span class="mut">Yeni kelimeler · '+fresh.length+'</span></div><h2 style="margin-top:8px">Önce şu kelimelere bak</h2><p class="mut" style="margin-top:-6px">Anlamı ve örnek cümleyi oku, sesi dinle. Sonra sorulara geçeceğiz. Bilmediğin soruda tahmin etme, “Bilmiyorum” de.</p>'+
     fresh.map(function(c,i){return '<div class="card" style="margin-bottom:8px"><div class="row" style="justify-content:space-between"><span><b style="font-size:20px">'+esc(c.w)+'</b> <span class="mut">'+esc(c.pos)+' · '+esc(c.l)+'</span></span><button class="pill sm" data-say="'+i+'" type="button" aria-label="Dinle">🔊</button></div><div style="margin:4px 0"><b>'+esc(c.tr)+'</b></div><div class="mut fex">'+hiEx(c.ex)+'</div></div>'}).join('')+
     '<div class="row" style="margin:12px 0"><button class="pill p lg" id="go" type="button">Hazırım, sorulara geç</button></div>';
     $$('[data-say]').forEach(function(b){b.onclick=function(){speakWord(fresh[+b.getAttribute('data-say')].w)}});
@@ -1370,13 +1408,13 @@ function wlSession(all,v,mode){
     var m=v.m[c.id],s=m.s,typed=false,t;
     if(s>=3)typed=true;
     else if(s===2)typed=true;
-    var hasEx=/\[[^\]]+\]/.test(c.ex||'');
+    var bm=(c.ex||'').match(/\[([^\]]+)\]/),hasEx=!!bm&&bm[1].toLowerCase()===wlClean(c.w).toLowerCase()&&!/\b(a|an)\s+\[/i.test(c.ex);
     if(typed)t='typed';else if(s===0)t='en2tr';else t=(hasEx&&Math.random()<.5)?'cloze':'tr2en';
     var o={c:c,t:t};
-    if(t==='en2tr'){o.p='<span class="qw">'+esc(c.w)+'</span> <span class="mut">'+esc(c.pos)+'</span><div class="mut qs">Türkçe anlamı hangisi?</div>';o.opts=shuffle([c].concat(wlOpts(all,c,'tr',3))).map(function(x){return {t:x.tr,ok:x.id===c.id}})}
-    else if(t==='tr2en'){o.p='<span class="qw">'+esc(c.tr)+'</span> <span class="mut">'+esc(c.pos)+'</span><div class="mut qs">Hangi İngilizce kelime?</div>';o.opts=shuffle([c].concat(wlOpts(all,c,'w',3))).map(function(x){return {t:x.w,ok:x.id===c.id}})}
-    else if(t==='cloze'){o.p='<span class="qx">'+blankEx(c.ex)+'</span><div class="mut qs">Boşluğa hangisi uyar?</div>';o.opts=shuffle([c].concat(wlOpts(all,c,'w',3))).map(function(x){return {t:x.w,ok:x.id===c.id}})}
-    else{o.p='<span class="qw">'+esc(c.tr)+'</span> <span class="mut">'+esc(c.pos)+'</span>'+(hasEx?'<div class="qx" style="margin-top:6px">'+blankEx(c.ex)+'</div>':'')+'<div class="mut qs">İngilizcesini yaz. Önce harf sayısı: '+c.w.length+'</div>'}
+    if(t==='en2tr'){o.p='<span class="qw">'+esc(c.w)+'</span> <span class="mut">'+esc(c.pos)+'</span><div class="mut qs">Türkçe anlamı hangisi?</div>';o.opts=shuffle([c].concat(wlOpts(all,c,'tr',4))).map(function(x){return {t:x.tr,ok:x.id===c.id}})}
+    else if(t==='tr2en'){o.p='<span class="qw">'+esc(c.tr)+'</span> <span class="mut">'+esc(c.pos)+'</span><div class="mut qs">Hangi İngilizce kelime?</div>';o.opts=shuffle([c].concat(wlOpts(all,c,'w',4))).map(function(x){return {t:x.w,ok:x.id===c.id}})}
+    else if(t==='cloze'){o.p='<span class="qx">'+blankEx(c.ex)+'</span><div class="mut qs">Boşluğa hangisi uyar?</div>';o.opts=shuffle([c].concat(wlOpts(all,c,'w',4))).map(function(x){return {t:x.w,ok:x.id===c.id}})}
+    else{o.p='<span class="qw">'+esc(c.tr)+'</span> <span class="mut">'+esc(c.pos)+'</span>'+(hasEx?'<div class="qx" style="margin-top:6px">'+blankEx(c.ex)+'</div>':'')+'<div class="mut qs">İngilizcesini yaz. Harf sayısı: '+wlClean(c.w).replace(/[-\s]/g,'').length+'</div>'}
     return o;
   }
   function grade(c,right){
@@ -1397,31 +1435,31 @@ function wlSession(all,v,mode){
     wlSave(v);
   }
   function run(){
-    if(!q.length){fin();return}
+    if(!q.length||Z.done>=WL_Q){fin();return}
     var c=q.shift(),m=v.m[c.id];cur=mk(c);Z.ans=false;
-    var total=Z.done+q.length+1;
-    APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="#/words/learn">← Çık</a><span class="mut">Kalan '+(q.length+1)+' · Doğru '+Z.ok+' · Yanlış '+Z.bad+'</span></div><div class="pbar" style="margin:12px 0"><i style="width:'+Math.round(Z.done/Math.max(1,total)*100)+'%"></i></div>'+
+    var total=WL_Q;
+    APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="#/words/learn">← Çık</a><span class="mut">Soru '+(Z.done+1)+' / '+WL_Q+' · Doğru '+Z.ok+'</span></div><div class="pbar" style="margin:12px 0"><i style="width:'+Math.round(Z.done/Math.max(1,total)*100)+'%"></i></div>'+
     '<div class="card qcard"><div class="mut" style="font-size:13px;margin-bottom:6px">'+(m.s>=3?'Tekrar':'Seri: '+m.s+' / 3')+'</div><div class="qp">'+cur.p+'</div>'+
     (cur.t==='typed'?'<div class="row" style="margin-top:12px"><input id="ty" class="srch" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Cevabın" placeholder="Cevabını yaz"><button class="pill p" id="ck" type="button">Kontrol et</button></div>':
-    '<div class="qopts" id="qo">'+cur.opts.map(function(o,j){return '<button type="button" class="qo" data-j="'+j+'"><span class="qn">'+(j+1)+'</span><span>'+esc(o.t)+'</span></button>'}).join('')+'</div>')+'<div id="fb"></div></div>';
+    '<div class="qopts" id="qo">'+cur.opts.map(function(o,j){return '<button type="button" class="qo" data-j="'+j+'"><span class="qn">'+(j+1)+'</span><span>'+esc(o.t)+'</span></button>'}).join('')+'<button type="button" class="qo" id="dk" data-j="-1"><span class="qn">0</span><span>Bilmiyorum</span></button></div>')+'<div id="fb"></div></div>';
     function after(right){
       Z.ans=true;grade(c,right);Z.done++;
       var m2=v.m[c.id];
       if(!right)gapIns(c,3);
       else if(m2.s<3)gapIns(c,m2.s===1?6:9);
-      var msg=right?(m2.s>=3&&m2.rv===0?'Öğrendin! Bu kelime 2 gün sonra bir kez daha sorulacak.':(m2.s<3?'Seri '+m2.s+' / 3':'Kalıcı oldu')):'Yanlış. Bu kelime birazdan tekrar gelecek.';
+      var msg=right?(m2.s>=3&&m2.rv===0?'Öğrendin! Bu kelime 2 gün sonra bir kez daha sorulacak.':(m2.s<3?'Seri '+m2.s+' / 3':(m2.rv>=3?'Kalıcı oldu':'İyi, bir tekrar daha gelecek'))):'Yanlış. Bu kelime birazdan tekrar gelecek.';
       $('#fb').innerHTML='<div class="fbk '+(right?'g':'b')+'"><b>'+(right?'✓ Doğru':'✗ Yanlış')+'</b> · '+esc(msg)+'<div class="fex"><b>'+esc(c.w)+'</b> '+esc(c.pos)+' = '+esc(c.tr)+'</div><div class="fex">'+hiEx(c.ex)+'</div></div><div class="row" style="margin-top:12px"><button class="pill" id="sp" type="button">🔊 Dinle</button><button class="pill p" id="nx" type="button">'+(q.length?'Sonraki →':'Sonucu gör')+'</button></div>';
       $('#sp').onclick=function(){speakWord(c.w)};$('#nx').onclick=run;$('#nx').focus();
     }
     if(cur.t==='typed'){
       var ty=$('#ty');ty.focus();
-      var chk=function(){if(Z.ans)return;var val=ty.value.trim().toLowerCase();if(!val)return;ty.disabled=true;$('#ck').disabled=true;after(val===c.w.toLowerCase())};
+      var chk=function(){if(Z.ans)return;var val=wlNorm(ty.value);if(!val)return;ty.disabled=true;$('#ck').disabled=true;var t1=c.tr.split(/[,;]/)[0],ok=val===wlNorm(c.w)||all.some(function(x){return x.id!==c.id&&posKey(x.pos)===posKey(c.pos)&&x.tr.split(/[,;]/)[0]===t1&&wlNorm(x.w)===val});after(ok)};
       $('#ck').onclick=chk;ty.onkeydown=function(e){if(e.key==='Enter')chk()};
       WKEY=function(e){if(Z.ans&&(e.key==='Enter'||e.key==='ArrowRight')){e.preventDefault();var nx=$('#nx');if(nx)nx.click()}};
     }else{
-      var choose=function(j){if(Z.ans)return;$$('.qo',$('#qo')).forEach(function(b,k){b.disabled=true;if(cur.opts[k].ok)b.classList.add('good');else if(k===j)b.classList.add('bad')});after(!!cur.opts[j].ok)};
+      var choose=function(j){if(Z.ans)return;$$('.qo',$('#qo')).forEach(function(b,k){b.disabled=true;if(k<cur.opts.length&&cur.opts[k].ok)b.classList.add('good');else if(k===j)b.classList.add('bad')});after(j>=0&&!!cur.opts[j].ok)};
       $$('.qo',$('#qo')).forEach(function(b){b.onclick=function(){choose(+b.getAttribute('data-j'))}});
-      WKEY=function(e){var n=parseInt(e.key,10);if(!Z.ans&&n>=1&&n<=cur.opts.length)choose(n-1);else if(Z.ans&&(e.key==='Enter'||e.key==='ArrowRight')){e.preventDefault();var nx=$('#nx');if(nx)nx.click()}};
+      WKEY=function(e){var n=parseInt(e.key,10);if(!Z.ans&&e.key==='0')choose(-1);else if(!Z.ans&&n>=1&&n<=cur.opts.length)choose(n-1);else if(Z.ans&&(e.key==='Enter'||e.key==='ArrowRight')){e.preventDefault();var nx=$('#nx');if(nx)nx.click()}};
     }
   }
   function fin(){
