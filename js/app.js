@@ -109,10 +109,12 @@ function route(){
   stopAll();
   var h=location.hash.replace(/^#\/?/,'')||'';
   var p=h.split('/');var r=p[0]||'home';
+  if(r==='home'&&U){r='today';p=['today']}
+
   document.body.classList.remove('inexam');
   closeModal();$$('.hlbar,.xdlg').forEach(function(n){n.remove()});
   EX=null;
-  $$('#nav a,#tabbar a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-r')===r)});
+  var hr=(r==='history')?'plan':(r==='mini'?'train':r);$$('#nav a,#tabbar a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-r')===hr)});
   window.scrollTo(0,0);
   if(r==='test'&&p.length>=3){startExam(p[1],p[2]);return}
   (routes[r]||renderHome)(p);
@@ -947,8 +949,8 @@ function speakWord(w){try{var u=new SpeechSynthesisUtterance(w);u.lang='en-US';u
 function renderPlan(p){
   var sub=p[1]||'week';
   if(!U){APP.innerHTML='<h2>Planım</h2><div class="card"><b>Plan hesap açanlara özel</b><p class="mut" style="margin:6px 0 12px">Haftalık görevlerin, puan takibin ve hata defterin hesabına bağlı tutulur. Hesabını aç, her cihazdan kaldığın yerden devam et.</p><a class="pill p" href="#/auth/signup">Hesap oluştur</a> <a class="pill" href="#/auth">Giriş yap</a></div>';return}
-  var tabs=[['week','Görevler'],['vocab','Kelimeler'],['scores','Puanlar'],['errors','Hata defteri'],['next','Sonraki']];
-  APP.innerHTML='<h2>Planım</h2><div class="ptabs">'+tabs.map(function(t){return '<a href="#/plan'+(t[0]==='week'?'':'/'+t[0])+'" class="'+(t[0]===sub?'on':'')+'">'+t[1]+'</a>'}).join('')+'</div><div id="pb" class="mut">Yükleniyor…</div>';
+  var tabs=[['week','Görevler'],['vocab','Kelimeler'],['scores','Puanlar'],['errors','Hata defteri'],['next','Sonraki'],['history','Geçmiş']];
+  APP.innerHTML='<h2>Planım</h2><div class="ptabs">'+tabs.map(function(t){return '<a href="'+(t[0]==='history'?'#/history':'#/plan'+(t[0]==='week'?'':'/'+t[0]))+'" class="'+(t[0]===sub?'on':'')+'">'+t[1]+'</a>'}).join('')+'</div><div id="pb" class="mut">Yükleniyor…</div>';
   if(sub==='scores')return drawScores();
   if(sub==='errors')return drawErrors();
   if(sub==='next')return drawNext();
@@ -969,6 +971,14 @@ function drawWeek(w,plan,vocab,st,att,sel,first){
   var pb=$('#pb');pb.className='';
   if(!plan){pb.innerHTML=sel+'<div class="card">Bu haftanın planı henüz eklenmedi. Yeni hafta her Pazartesi eklenir.</div>';wireSel();return}
   var sol={};att.forEach(function(a){if(a.week!==w.id)return;var s=sol[a.kind]||(sol[a.kind]={n:0,b:null});s.n++;if(a.band!=null&&(s.b==null||a.band>s.b))s.b=a.band});
+  var wordsDay={};att.forEach(function(a){if(a.kind!=='words')return;var dd=a.created_at?isoDay(new Date(a.created_at)):(/^g\d+$/.test(a.id||'')?isoDay(new Date(+a.id.slice(1))):null);if(dd)wordsDay[dd]=(wordsDay[dd]||0)+1});
+  var autoNew=false;
+  function actDone(a,d){
+    if(a.k&&sol[a.k])return true;
+    var m=/^#\/train\/([\w-]+)/.exec(a.u||'');if(m)return trDone(m[1]);
+    if(a.u==='#/words/learn')return (wordsDay[d.date]||0)>=2;
+    return null;
+  }
   var done=plan.days.filter(function(d){return st.done[d.id]}).length,tot=plan.days.length;
   var h=sel+'<div class="pbar"><i style="width:'+Math.round(done/tot*100)+'%"></i></div><p class="mut" style="margin:6px 0 16px"><b>'+done+'/'+tot+'</b> görev tamamlandı</p>';
   var vd=vocab&&vocab.days.filter(function(x){return diffDays(x.date)===0})[0];
@@ -976,14 +986,15 @@ function drawWeek(w,plan,vocab,st,att,sel,first){
     h+='<a class="pcard vstrip" href="#/plan/vocab"><span class="dn">Bugünün kelimeleri</span><b>'+vd.w.map(function(x){return esc(x[0])}).join(' · ')+'</b><span class="mut">Sabah '+m+'/'+vd.w.length+' · Gece '+n+'/'+vd.w.length+'</span></a>'}
   plan.days.forEach(function(d){
     var df=diffDays(d.date),isT=df===0,late=df>0&&!st.done[d.id];
+
     h+='<div class="pcard'+(isT?' today':'')+(late?' late':'')+(st.done[d.id]?' done':'')+'" id="'+d.id+'"><div class="ph"><span class="dn">'+d.n+'. Gün</span><span class="mut">'+esc(fmtDate(d.date))+'</span>'+(isT?'<span class="badge">Bugün</span>':'')+(late?'<span class="badge late">Gecikti</span>':'')+'<span class="dur">'+esc(d.dur)+'</span></div><h3>'+esc(d.focus)+'</h3><p>'+esc(d.task)+'</p><div class="row acts">';
-    d.act.forEach(function(a){var s=a.k&&sol[a.k];h+='<a class="pill p sm" href="'+esc(a.u)+'">'+esc(a.t)+'</a>'+(s?'<span class="badge okb">Çözüldü'+(s.b!=null?' · band '+Number(s.b).toFixed(1):'')+'</span>':'')});
+    d.act.forEach(function(a){var s=a.k&&sol[a.k],ad=df>=0?actDone(a,d):null;h+='<a class="pill p sm'+(ad?' okd':'')+'" href="'+esc(a.u)+'">'+(ad?'✓ ':'')+esc(a.t)+'</a>'+(s?'<span class="badge okb">Çözüldü'+(s.b!=null?' · band '+Number(s.b).toFixed(1):'')+'</span>':'')});
     d.links.forEach(function(l){h+='<a class="pill sm" target="_blank" rel="noopener" href="'+esc(l[1])+'">'+esc(l[0])+' ↗</a>'});
     h+='</div><div class="pf"><label class="chk"><input type="checkbox" data-done="'+d.id+'"'+(st.done[d.id]?' checked':'')+'><span>Yaptım</span></label><textarea class="note" data-note="'+d.id+'" rows="2" placeholder="Sonuç / not (örn. Listening 31/40)">'+esc(st.notes[d.id]||'')+'</textarea></div></div>';
   });
   pb.innerHTML=h;wireSel();
   var sv=later(function(){saveSt(w.id,st)});
-  $$('[data-done]',pb).forEach(function(c){c.onchange=function(){if(c.checked)award(10,'plan','p:'+w.id+':'+c.getAttribute('data-done'));st.done[c.getAttribute('data-done')]=c.checked;saveSt(w.id,st);var y=window.scrollY;drawWeek(w,plan,vocab,st,att,sel,false);window.scrollTo(0,y)}});
+  $$('[data-done]',pb).forEach(function(c){c.onchange=function(){if(c.checked)award(10,'plan','p:'+w.id+':'+c.getAttribute('data-done'));st.done[c.getAttribute('data-done')]=c.checked;if(!c.checked)(st.auto=st.auto||{})[c.getAttribute('data-done')]=0;saveSt(w.id,st);var y=window.scrollY;drawWeek(w,plan,vocab,st,att,sel,false);window.scrollTo(0,y)}});
   $$('[data-note]',pb).forEach(function(t){t.oninput=function(){st.notes[t.getAttribute('data-note')]=t.value;sv()}});
   if(first){var td=$('.pcard.today',pb);if(td)td.scrollIntoView({block:'start'})}
 }
@@ -1292,27 +1303,27 @@ function renderWords(p){
   if(sub==='cards')return wCards(p[2]||'core');
   if(sub==='quiz')return wQuiz(p[2]||'core');
   if(sub==='list')return wList();
-  if(sub==='learn')return wLearn(p[2]||'');
-  Promise.all([loadCore(),loadW1(),loadWS()]).then(function(r){
-    var core=r[0],w1=r[1],st=r[2];
-    var topics=[];core.forEach(function(c){if(topics.indexOf(c.t)<0)topics.push(c.t)});
-    var known=core.concat(w1).filter(function(c){return st.known[c.w]}).length,hard=core.concat(w1).filter(function(c){return st.hard[c.w]}).length;
-    var cur=sessionStorage.getItem('ip:deck')||'core';
-    var decks=[['core','IELTS öncelikli ('+core.length+')'],['w1','Hafta 1 ('+w1.length+')'],['review','Tekrar listem ('+hard+')']].concat(topics.map(function(t){return ['t:'+encodeURIComponent(t),t+' ('+core.filter(function(c){return c.t===t}).length+')']}));
-    var h='<h2>Kelime atölyesi</h2><p class="mut" style="margin-top:-6px">Oxford 5000 (B2 ve C1) listesinden, IELTS ve akademik konularda sık geçen kelimeler seçildi. Önce flashcard ile gör, sonra kısa quizle dene.</p>'+
-    '<div class="grid3" style="margin-bottom:16px"><div class="card stat"><span class="mut">Bildiğim</span><b>'+known+'</b></div><div class="card stat"><span class="mut">Tekrar edeceğim</span><b>'+hard+'</b></div><div class="card stat"><span class="mut">Seçili listede</span><b>'+core.length+'</b></div></div>'+
-    '<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Oxford 5000’i 3 haftada öğren</h3><div class="meta">Tüm kelimeler, 12 soruluk 2 dakikalık kısa turlarla. Bir kelime farklı zamanlarda üç kez doğru bilinince öğrenilmiş sayılır, yanlışlar başa döner.</div><div class="row" style="margin-top:10px"><a class="pill p" href="#/words/learn">Kelime öğrenmeye başla</a></div></div>'+'<h3>Liste seç</h3><div class="chips" id="dk">'+decks.map(function(d){return '<button type="button" class="chip'+(d[0]===cur?' on':'')+'" data-d="'+d[0]+'">'+esc(d[1])+'</button>'}).join('')+'</div>'+
-    '<div class="kinds" style="margin-top:16px"><div class="kind"><h3>Flashcard</h3><div class="meta">Kartı çevir, anlamı gör, “Biliyorum” veya “Tekrar” de.</div><div class="row"><a class="pill p" id="go-c" href="#/words/cards/'+cur+'">Başla</a></div></div><div class="kind"><h3>Hızlı quiz</h3><div class="meta">10 soru. Her cevaptan sonra doğru mu yanlış mı hemen görürsün.</div><div class="row"><a class="pill p" id="go-q" href="#/words/quiz/'+cur+'">Başla</a></div></div></div>'+
-    '<div class="kinds"><div class="kind"><h3>Oxford 5000 listesi</h3><div class="meta">B2 ve C1 seviyesindeki '+'2012 kelimenin tamamı. Ara, süz, seçili olanları gör.</div><div class="row"><a class="pill" href="#/words/list">Listeyi aç</a></div></div><div class="kind"><h3>Mini okuma soruları</h3><div class="meta">Reading setindeki bölümlerden 4–6 soruluk kısa alıştırmalar, anında geri bildirimle.</div><div class="row"><a class="pill" href="#/mini">Mini sorulara git</a></div></div></div>';
+  if(sub==='learn')return wLearn(p[2]||'','ox');
+  if(sub==='syn')return wLearn(p[2]||'','syn');
+  WLD={k:'wl',base:'#/words/learn',days:21,title:'Kelime öğrenme'};
+  Promise.all([wlAll(),wlLoad(),wsAll(),loadDraft('syn')]).then(function(r){
+    var all=r[0],v=r[1],sy=r[2],sv=r[3]||{m:{}};
+    var ls=wlStats(all,v),sl=0,sdue=0;sy.forEach(function(c){var m=(sv.m||{})[c.id];if(m&&m.s>=3)sl++});
+    var h='<h2>Kelime</h2><p class="mut" style="margin-top:-6px">İki şey var: Oxford 5000’i öğren, yazıda puan kazandıran eş anlamlıları öğren. İkisi de kısa turlarla, aralıklı tekrarla çalışır.</p>'+
+    '<div class="kinds"><div class="kind"><h3>Oxford 5000 kelime öğrenme</h3><div class="meta">'+ls.learned+' / '+ls.total+' kelime öğrenildi. Üç kez, farklı zamanlarda doğru bilince öğrenilmiş sayılır.</div><div class="row"><a class="pill p" href="#/words/learn/go">Tura başla</a><a class="pill" href="#/words/learn">Ayrıntı</a></div></div>'+
+    '<div class="kind"><h3>Eş anlamlılar</h3><div class="meta">'+sl+' / '+sy.length+' öğrenildi. “important” yerine “crucial” gibi, yazıda kullanabileceğin güçlü kelimeler.</div><div class="row"><a class="pill p" href="#/words/syn/go">Tura başla</a><a class="pill" href="#/words/syn">Ayrıntı</a></div></div></div>'+
+    '<div class="card" style="margin-top:16px"><b>Eş anlamlıları nasıl kullanmalı?</b><ul style="margin:8px 0 0 18px;padding:0"><li>Önce 5 kelime seç, cümle içinde rahat kullanana kadar çalış. Sonra 5 kelime daha ekle.</li><li>Anlamından emin olmadığın kelimeyi yazıda kullanma.</li><li>Bir yazıda en fazla 5 ila 10 güçlü kelime yeter. Doğal ve açık yazmak, süslü yazmaktan iyidir.</li><li>Kelimenin cümleye uyup uymadığına bak. Örnek: “children” yerine “minors” her yerde olmaz.</li></ul></div>'+
+    '<p class="mut" style="margin-top:14px;font-size:14px"><a href="#/words/list" style="color:var(--blue);font-weight:700">Oxford 5000 listesini aç</a></p>';
     APP.innerHTML=h;
-    $$('.chip',$('#dk')).forEach(function(b){b.onclick=function(){var d=b.getAttribute('data-d');sessionStorage.setItem('ip:deck',d);$$('.chip',$('#dk')).forEach(function(x){x.classList.toggle('on',x===b)});$('#go-c').setAttribute('href','#/words/cards/'+d);$('#go-q').setAttribute('href','#/words/quiz/'+d)}});
   });
 }
 
 /* kelime öğrenme turu: Oxford 5000'in tamamı, 3 hafta hedefi */
-var WL_DAYS=21,WL_N=8,WL_Q=12;
+var WL_N=8,WL_Q=12;
 function wlAddDays(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return isoDay(d)}
-function wlLoad(){return loadDraft('wl').then(function(v){v=v||{};if(!v.m)v.m={};if(!v.start)v.start=isoDay();if(!v.td||v.td.d!==isoDay())v.td={d:isoDay(),n:0};return v})}
+var WLD={k:'wl',base:'#/words/learn',days:21,title:'Kelime öğrenme'};
+function wsAll(){if(S.cache['synall'])return Promise.resolve(S.cache['synall']);return jget('data/syn.json').then(function(d){S.cache['synall']=d;return d})}
+function wlLoad(){return loadDraft(WLD.k).then(function(v){v=v||{};if(!v.m)v.m={};if(!v.start)v.start=isoDay();if(!v.td||v.td.d!==isoDay())v.td={d:isoDay(),n:0};return v})}
 function wlAll(){
   if(S.cache['wlall'])return Promise.resolve(S.cache['wlall']);
   return Promise.all([loadOx(),loadCore(),loadOxTr()]).then(function(r){
@@ -1331,7 +1342,7 @@ function wlStats(all,v){
   return {seen:seen,learned:learned,solid:solid,hard:hard,due:due,total:all.length,unseen:all.length-seen};
 }
 function wlPlan(all,v){
-  var s=wlStats(all,v),dayN=diffDays(v.start)+1,left=Math.max(1,WL_DAYS-dayN+1);
+  var s=wlStats(all,v),dayN=diffDays(v.start)+1,left=Math.max(1,WLD.days-dayN+1);
   var quota=Math.ceil((s.unseen+v.td.n)/left);
   return {s:s,dayN:dayN,left:left,quota:quota,todayNew:v.td.n};
 }
@@ -1359,8 +1370,8 @@ function wlNorm(w){return wlClean(w).toLowerCase().normalize('NFD').replace(/[\u
 var WLUSED={};
 function wlOpts(all,c,key,n){
   var pk=posKey(c.pos),stem=c.w.toLowerCase().slice(0,4),L=(c[key]||'').length,seen={};seen[c[key]]=1;
-  var base=all.filter(function(x){return x.id!==c.id&&posKey(x.pos)===pk&&x.w.toLowerCase().slice(0,4)!==stem&&x.tr.split(/[,;]/)[0]!==c.tr.split(/[,;]/)[0]});
-  if(base.length<12)base=all.filter(function(x){return x.id!==c.id&&x.w.toLowerCase().slice(0,4)!==stem&&x.tr.split(/[,;]/)[0]!==c.tr.split(/[,;]/)[0]});
+  var base=all.filter(function(x){return x.id!==c.id&&(c.g===undefined||(x.g!==c.g&&x.cl!==c.cl))&&(c.g===undefined||!/\ba \{\}/.test(c.bs||'')||/^[aeiou]/i.test(x.w)===/^[aeiou]/i.test(c.w))&&posKey(x.pos)===pk&&x.w.toLowerCase().slice(0,4)!==stem&&x.tr.split(/[,;]/)[0]!==c.tr.split(/[,;]/)[0]});
+  if(base.length<12)base=all.filter(function(x){return x.id!==c.id&&(c.g===undefined||x.g!==c.g)&&x.w.toLowerCase().slice(0,4)!==stem&&x.tr.split(/[,;]/)[0]!==c.tr.split(/[,;]/)[0]});
   var fresh=base.filter(function(x){return !WLUSED[x.id]});
   if(fresh.length<60){WLUSED={};fresh=base}
   var cand=shuffle(fresh).slice(0,150);
@@ -1369,30 +1380,31 @@ function wlOpts(all,c,key,n){
   for(var i=0;i<top.length&&out.length<n;i++){var v=top[i][key];if(!seen[v]){seen[v]=1;out.push(top[i]);WLUSED[top[i].id]=1}}
   return out;
 }
-function wLearn(sub){
-  Promise.all([wlAll(),wlLoad()]).then(function(r){
+function wLearn(sub,deck){
+  if(deck==='syn')WLD={k:'syn',base:'#/words/syn',days:7,title:'Eş anlamlılar'};else if(deck==='ox')WLD={k:'wl',base:'#/words/learn',days:21,title:'Kelime öğrenme'};
+  Promise.all([WLD.k==='syn'?wsAll():wlAll(),wlLoad()]).then(function(r){
     var all=r[0],v=r[1];
     if(sub==='go'||sub==='hard'||sub==='fast')return wlSession(all,v,sub);
     var pl=wlPlan(all,v),s=pl.s,pct=Math.round(s.learned/s.total*100);
     var todayLeft=Math.max(0,pl.quota-pl.todayNew);
-    var behind=pl.dayN>WL_DAYS;
-    var h='<div class="row" style="justify-content:space-between"><h2 style="margin:0">Kelime öğrenme</h2><a class="pill sm" href="#/words">← Kelime atölyesi</a></div>'+
-    '<p class="mut">Oxford 5000 listesindeki '+s.total+' kelimenin hepsi burada. Bir kelime, farklı zamanlarda üç kez doğru bilince “öğrenildi” sayılır: ilk doğrudan en az 2 saat, ikinciden en az 8 saat sonra yeniden sorulur. Yanlış bildiğin kelime başa döner. Öğrenilen kelime 2 ve 5 gün sonra bir kez daha sorulur.</p>'+
+    var behind=pl.dayN>WLD.days;
+    var h='<div class="row" style="justify-content:space-between"><h2 style="margin:0">'+WLD.title+'</h2><a class="pill sm" href="#/words">← Kelime</a></div>'+
+    '<p class="mut">'+(WLD.k==='syn'?'Yazıda “people, important, good” gibi basit kelimelerin yerine kullanabileceğin '+s.total+' güçlü eş anlamlı. Her sorusunda basit kelimenin yerine ne geleceğini seçersin. ':'Oxford 5000 listesindeki '+s.total+' kelimenin hepsi burada. ')+'Bir kelime, farklı zamanlarda üç kez doğru bilince “öğrenildi” sayılır: aynı kelime ilk doğrudan 2 saat, ikinci doğrudan 8 saat sonra yeniden sorulur. Yanlış bildiğin kelime başa döner. Öğrenilen kelime 2 ve 5 gün sonra bir kez daha sorulur.</p>'+
     '<div class="card"><div class="row" style="justify-content:space-between"><b>'+s.learned+' / '+s.total+' kelime öğrenildi</b><span class="mut">%'+pct+'</span></div><div class="pbar" style="margin:10px 0"><i style="width:'+pct+'%"></i></div>'+
     '<div class="grid3"><div class="stat"><span class="mut">Öğreniliyor</span><b>'+(s.seen-s.learned)+'</b></div><div class="stat"><span class="mut">Zorlananlar</span><b>'+s.hard+'</b></div><div class="stat"><span class="mut">Henüz görmediğin</span><b>'+s.unseen+'</b></div></div><p class="mut" style="margin:10px 0 0;font-size:14px">Şu an sorulabilecek kelime: <b>'+wlBuild(all,v,'go').q.length+'</b> · Tekrarı gelen: <b>'+s.due+'</b></p></div>'+
-    '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Bugünkü hedef · '+(behind?'3 hafta doldu':pl.dayN+'. gün / '+WL_DAYS)+'</h3><p style="margin:0 0 8px">'+(behind?'Günde <b>'+Math.min(pl.quota,60)+'</b> yeni kelime ile devam et.':'Bugün <b>'+pl.quota+'</b> yeni kelime öğrenirsen 3 haftada listeyi bitirirsin.')+' Bugüne kadar <b>'+pl.todayNew+'</b> yeni kelime gördün'+(todayLeft?', <b>'+todayLeft+'</b> kaldı.':'. Bugünkü hedef tamam.')+'</p><p class="mut" style="margin:0 0 12px;font-size:14px">Bir tur kısadır. Yeni kelimeler önce gösterilir, sorular ise daha sonraki turlarda gelir. Aynı kelime bir turda yalnızca bir kez sorulur, seriye sayılan doğrular farklı zamanlarda toplanır. Boş vakitlerinde istediğin kadar tur çöz.</p>'+
-    '<div class="row"><a class="pill p lg" href="#/words/learn/go">Tura başla</a>'+(s.hard?'<a class="pill" href="#/words/learn/hard">Zorlandıklarım ('+s.hard+')</a>':'')+'</div></div>'+
+    '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Bugünkü hedef · '+(behind?(WLD.days+' gün doldu'):pl.dayN+'. gün / '+WLD.days)+'</h3><p style="margin:0 0 8px">'+(behind?'Günde <b>'+Math.min(pl.quota,60)+'</b> yeni kelime ile devam et.':'Bugün <b>'+pl.quota+'</b> yeni kelime öğrenirsen '+(WLD.days===7?'1 haftada':'3 haftada')+' listeyi bitirirsin.')+' Bugüne kadar <b>'+pl.todayNew+'</b> yeni kelime gördün'+(todayLeft?', <b>'+todayLeft+'</b> kaldı.':'. Bugünkü hedef tamam.')+'</p><p class="mut" style="margin:0 0 12px;font-size:14px">Bir tur kısadır. Yeni kelimeler önce gösterilir, sorular ise daha sonraki turlarda gelir. Aynı kelime bir turda yalnızca bir kez sorulur, seriye sayılan doğrular farklı zamanlarda toplanır. Boş vakitlerinde istediğin kadar tur çöz.</p>'+
+    '<div class="row"><a class="pill p lg" href="'+WLD.base+'/go">Tura başla</a>'+(s.hard?'<a class="pill" href="'+WLD.base+'/hard">Zorlandıklarım ('+s.hard+')</a>':'')+'</div></div>'+
     '<p class="mut" style="margin-top:12px;font-size:13px">İlerlemen hesabına kaydolur, telefonda ve bilgisayarda aynıdır.</p>';
     APP.innerHTML=h;
   });
 }
 function wlSession(all,v,mode){
   var bd=wlBuild(all,v,mode),fresh=bd.fresh,q=shuffle(bd.q).map(function(c){return {c:c}}),Z0=q.length;
-  if(!q.length&&!fresh.length){APP.innerHTML='<h2>Kelime öğrenme</h2><div class="card">Şu an sorulacak kelime yok. Bir süre sonra (10 dakika ile 8 saat arası) ya da yarın tekrar bakmak için gel.</div><p><a class="pill" href="#/words/learn">Geri dön</a></p>';return}
+  if(!q.length&&!fresh.length){APP.innerHTML='<h2>Kelime öğrenme</h2><div class="card">Şu an sorulacak kelime yok. Bir süre sonra (10 dakika ile 8 saat arası) ya da yarın tekrar bakmak için gel.</div><p><a class="pill" href="'+WLD.base+'">Geri dön</a></p>';return}
   WLUSED={};var Z={ok:0,bad:0,newL:0,miss:{},ans:false,done:0},cur=null;
   function intro(){
     if(!fresh.length){run();return}
-    APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="#/words/learn">← Çık</a><span class="mut">Yeni kelimeler · '+fresh.length+'</span></div><h2 style="margin-top:8px">Önce şu kelimelere bak</h2><p class="mut" style="margin-top:-6px">Anlamı ve örnek cümleyi oku, sesi dinle. Bu kelimeler birazdan değil, daha sonraki turlarda sorulacak. Bilmediğin soruda tahmin etme, “Bilmiyorum” de.</p>'+
+    APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="'+WLD.base+'">← Çık</a><span class="mut">Yeni kelimeler · '+fresh.length+'</span></div><h2 style="margin-top:8px">Önce şu kelimelere bak</h2><p class="mut" style="margin-top:-6px">Anlamı ve örnek cümleyi oku, sesi dinle. Bu kelimeler birazdan değil, daha sonraki turlarda sorulacak. Bilmediğin soruda tahmin etme, “Bilmiyorum” de.</p>'+
     fresh.map(function(c,i){return '<div class="card" style="margin-bottom:8px"><div class="row" style="justify-content:space-between"><span><b style="font-size:20px">'+esc(c.w)+'</b> <span class="mut">'+esc(c.pos)+' · '+esc(c.l)+'</span></span><button class="pill sm" data-say="'+i+'" type="button" aria-label="Dinle">🔊</button></div><div style="margin:4px 0"><b>'+esc(c.tr)+'</b></div><div class="mut fex">'+hiEx(c.ex)+'</div></div>'}).join('')+
     '<div class="row" style="margin:12px 0"><button class="pill p lg" id="go" type="button">Tamam, devam</button></div>';
     $$('[data-say]').forEach(function(b){b.onclick=function(){speakWord(fresh[+b.getAttribute('data-say')].w)}});
@@ -1405,6 +1417,12 @@ function wlSession(all,v,mode){
   function gapIns(c,gap){var at=Math.min(q.length,gap);q.splice(at,0,c)}
   function mk(c,retry){
     var m=v.m[c.id],s=m.s,typed=false,t;
+    if(WLD.k==='syn'){
+      var bsent=esc(c.bs).replace('{}','<b class="hl">'+esc(c.bw)+'</b>');
+      if(s>=1&&!retry){var o2={c:c,t:'typed'};o2.p='<span class="qx">'+bsent+'</span><div class="mut qs">Kalın ifadenin yerine geçebilecek eş anlamlıyı yaz. Harf sayısı: '+wlClean(c.w).replace(/[-\s]/g,'').length+(s===1?', ilk harf: '+wlClean(c.w).charAt(0):'')+'</div>';return o2}
+      var o3={c:c,t:'sub'};o3.p='<span class="qx">'+bsent+'</span><div class="mut qs">Kalın ifadenin yerine hangisi gelebilir? (aynı anlam)</div>';
+      o3.opts=shuffle([c].concat(wlOpts(all,c,'w',4))).map(function(x){return {t:x.w,ok:x.id===c.id}});return o3;
+    }
     if(s>=1&&!retry)typed=true;
     var bm=(c.ex||'').match(/\[([^\]]+)\]/),hasEx=!!bm&&bm[1].toLowerCase()===wlClean(c.w).toLowerCase()&&!/\b(a|an)\s+\[/i.test(c.ex);
     if(typed)t='typed';else if(!retry&&hasEx)t='cloze';else t='en2tr';
@@ -1438,7 +1456,7 @@ function wlSession(all,v,mode){
     if(!q.length){fin();return}
     var it=q.shift(),c=it.c,m=v.m[c.id],retry=!!it.retry;cur=mk(c,retry);Z.ans=false;
     var total=Z0+Z.bad;
-    APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="#/words/learn">← Çık</a><span class="mut">Kalan '+(q.length+1)+' · Doğru '+Z.ok+'</span></div><div class="pbar" style="margin:12px 0"><i style="width:'+Math.round(Z.done/Math.max(1,total)*100)+'%"></i></div>'+
+    APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="'+WLD.base+'">← Çık</a><span class="mut">Kalan '+(q.length+1)+' · Doğru '+Z.ok+'</span></div><div class="pbar" style="margin:12px 0"><i style="width:'+Math.round(Z.done/Math.max(1,total)*100)+'%"></i></div>'+
     '<div class="card qcard"><div class="mut" style="font-size:13px;margin-bottom:6px">'+(retry?'Tekrar dene (seriye sayılmaz)':m.s>=3?'Tekrar':'Seri: '+m.s+' / 3')+'</div><div class="qp">'+cur.p+'</div>'+
     (cur.t==='typed'?'<div class="row" style="margin-top:12px"><input id="ty" class="srch" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Cevabın" placeholder="Cevabını yaz"><button class="pill p" id="ck" type="button">Kontrol et</button></div>':
     '<div class="qopts" id="qo">'+cur.opts.map(function(o,j){return '<button type="button" class="qo" data-j="'+j+'"><span class="qn">'+(j+1)+'</span><span>'+esc(o.t)+'</span></button>'}).join('')+'<button type="button" class="qo" id="dk" data-j="-1"><span class="qn">0</span><span>Bilmiyorum</span></button></div>')+'<div id="fb"></div></div>';
@@ -1452,7 +1470,7 @@ function wlSession(all,v,mode){
     }
     if(cur.t==='typed'){
       var ty=$('#ty');ty.focus();
-      var chk=function(){if(Z.ans)return;var val=wlNorm(ty.value);if(!val)return;ty.disabled=true;$('#ck').disabled=true;var t1=c.tr.split(/[,;]/)[0],ok=val===wlNorm(c.w)||all.some(function(x){return x.id!==c.id&&posKey(x.pos)===posKey(c.pos)&&x.tr.split(/[,;]/)[0]===t1&&wlNorm(x.w)===val});after(ok)};
+      var chk=function(){if(Z.ans)return;var val=wlNorm(ty.value);if(!val)return;ty.disabled=true;$('#ck').disabled=true;var t1=c.tr.split(/[,;]/)[0],ok=val===wlNorm(c.w)||(WLD.k==='syn'&&all.some(function(x){return (x.g===c.g||(x.cl===c.cl&&x.cl!==9&&x.pos===c.pos))&&wlNorm(x.w)===val}))||all.some(function(x){return x.id!==c.id&&posKey(x.pos)===posKey(c.pos)&&x.tr.split(/[,;]/)[0]===t1&&wlNorm(x.w)===val});after(ok)};
       $('#ck').onclick=chk;ty.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();e.stopPropagation();chk()}};
       WKEY=function(e){if(Z.ans&&(e.key==='Enter'||e.key==='ArrowRight')){e.preventDefault();var nx=$('#nx');if(nx)nx.click()}};
     }else{
@@ -1462,20 +1480,20 @@ function wlSession(all,v,mode){
     }
   }
   function fin(){
-    WKEY=null;saveAttempt({kind:'words',week:'Kelime öğrenme',score:Z.ok,total:Z.ok+Z.bad,band:null,data:{learned:Z.newL}});
+    WKEY=null;if(Z.ok+Z.bad>0)saveAttempt({kind:'words',week:'Kelime öğrenme',score:Z.ok,total:Z.ok+Z.bad,band:null,data:{learned:Z.newL}});
     var pl=wlPlan(all,v),ms=Object.keys(Z.miss).map(function(k){return Z.miss[k]});
     
-    if(!Z.ok&&!Z.bad){APP.innerHTML='<h2>Yeni kelimeleri gördün</h2><div class="card"><p style="margin:0">Bu kelimeler ilk doğru turuna hazır olunca sorulacak. Yaklaşık 10 dakika sonra yeni bir tur başlat. Aralarda başka işlerini yap.</p></div><div class="row" style="margin-top:12px"><a class="pill" href="#/words/learn">Özet</a></div>';window.scrollTo(0,0);return}
+    if(!Z.ok&&!Z.bad){APP.innerHTML='<h2>Yeni kelimeleri gördün</h2><div class="card"><p style="margin:0">Bu kelimeler ilk doğru turuna hazır olunca sorulacak. Yaklaşık 10 dakika sonra yeni bir tur başlat. Aralarda başka işlerini yap.</p></div><div class="row" style="margin-top:12px"><a class="pill" href="'+WLD.base+'">Özet</a></div>';window.scrollTo(0,0);return}
     APP.innerHTML='<h2>Tur bitti</h2><div class="card"><div class="grid3"><div class="stat"><span class="mut">Doğru</span><b>'+Z.ok+'</b></div><div class="stat"><span class="mut">Yanlış</span><b>'+Z.bad+'</b></div><div class="stat"><span class="mut">Yeni öğrenilen</span><b>'+Z.newL+'</b></div></div>'+
     '<p style="margin:12px 0 0"><b>'+pl.s.learned+' / '+pl.s.total+'</b> kelime öğrenildi. Bugün '+pl.todayNew+' yeni kelime gördün, hedef '+pl.quota+'.</p></div>'+
     (ms.length?'<h3>Takıldığın kelimeler</h3>'+ms.map(function(c){return '<div class="miss"><b>'+esc(c.w)+'</b> <span class="mut">'+esc(c.pos)+'</span> · '+esc(c.tr)+'<div class="fex">'+hiEx(c.ex)+'</div></div>'}).join('')+'<p class="mut" style="font-size:13px">Bu kelimeler seri 0\'dan başlar ve bir sonraki turda önce karşına çıkar.</p>':'<p class="ok">Hepsi doğru!</p>')+
-    '<div class="row" style="margin-top:12px"><a class="pill p" href="#/words/learn/go" id="again">Bir tur daha</a><a class="pill" href="#/words/learn">Özet</a></div>';
+    '<div class="row" style="margin-top:12px"><a class="pill p" href="'+WLD.base+'/go" id="again">Bir tur daha</a><a class="pill" href="'+WLD.base+'">Özet</a></div>';
     $('#again').onclick=function(e){e.preventDefault();wLearn('go')};
     window.scrollTo(0,0);
   }
   intro();
 }
-function wlSave(v){saveDraft('wl',v)}
+function wlSave(v){saveDraft(WLD.k,v)}
 
 /* flashcards */
 function wCards(deckId){
@@ -1710,15 +1728,15 @@ function renderToday(p){
     var mixDone=lsGet('ip:'+uid()+':mixday','')===day;
     var doneN=steps.filter(function(x){return x.done}).length+(mixDone?1:0),tot=steps.length+1;
     var nextIdx=-1;steps.some(function(x,i){if(!x.done){nextIdx=i;return true}});
-    var h='<h2>Bugünkü antrenman</h2><p class="mut" style="margin-top:-6px">Sırayla yap: Reading, Listening, Writing, Speaking, yazma ya da konuşma çalışması, sonra karışık tekrar. Soruların sırası ve seçenekler her seferinde değişir, istediğin adımı tekrar çözebilirsin. Her gün toplam 40 ila 60 dakika yeter. Haftada bir de <a href="#/practice" style="color:var(--blue);font-weight:700">Deneme</a> bölümünden bir tam bölüm çöz.</p>'+
+    var h='<div id="td"></div><h2>Bugünkü antrenman</h2><p class="mut" style="margin-top:-6px">Sırayla yap: Reading, Listening, Writing, Speaking, yazma ya da konuşma çalışması, sonra karışık tekrar. Soruların sırası ve seçenekler her seferinde değişir, istediğin adımı tekrar çözebilirsin. Her gün toplam 40 ila 60 dakika yeter. Haftada bir de <a href="#/practice" style="color:var(--blue);font-weight:700">Deneme</a> bölümünden bir tam bölüm çöz.</p>'+
     '<div class="card" style="margin:14px 0"><div class="row" style="justify-content:space-between;align-items:center"><b>'+doneN+' / '+tot+' adım tamam</b><span class="mut" style="font-size:14px">Bir adım, alıştırmayı en az %50 doğruyla bitirince tamamlanır.</span></div><div class="pbar" style="margin-top:12px"><i style="width:'+Math.round(doneN/tot*100)+'%"></i></div></div>';
     h+='<div class="kinds">'+steps.map(function(x,i){
       var o=pr[x.d.id];
       return '<div class="kind"><h3>'+(i+1)+'. '+esc(x.s[1])+' · '+esc(x.d.t)+(x.done?' <span class="badge" style="background:#dcfce7;color:#166534">Bugün tamam</span>':'')+'</h3><div class="meta">'+esc(x.d.d)+'</div><div class="row"><a class="pill '+(i===nextIdx?'p':'')+'" href="#/today/'+x.d.id+'">'+(x.done?'Tekrar çöz':'Başla')+'</a>'+(o?'<span class="mut" style="font-size:13px">en iyi %'+Math.round(trBp(o)*100)+'</span>':'')+'</div></div>';
     }).join('')+'<div class="kind"><h3>'+tot+'. Karışık tekrar'+(mixDone?' <span class="badge" style="background:#dcfce7;color:#166534">Bugün tamam</span>':'')+'</h3><div class="meta">Çözdüğün konulardan, en çok yanlış yaptıklarından ağırlıklı 8 soru.</div><div class="row"><a class="pill '+(nextIdx<0&&!mixDone?'p':'')+'" href="#/today/mix">'+(mixDone?'Yeni karışık set':'Başla')+'</a></div></div></div>';
     if(doneN>=tot)h+='<div class="card" style="margin:16px 0;border-left:4px solid var(--blue)"><b>Bugünkü liste tamam.</b><p class="mut" style="margin:6px 0 0">Daha çok çalışmak istersen aşağıdan devam et. Bir adımı tekrar çözmek de işe yarar, çünkü sorular yeniden karışır.</p></div>';
-    h+='<h2 class="hh">Daha çok çalışmak istersen</h2><div class="fg">'+fcard('#/train','Tüm alıştırmalar','Konu konu, istediğin sırayla',IC.quiz)+fcard('#/words/cards/core','Flashcard','Kartı çevir, kelimeyi öğren',IC.word)+fcard('#/practice','Deneme','Gerçek sınav ekranı, bölüm bölüm',IC.read)+(U?fcard('#/plan/errors','Hata defteri','Yanlışlarını aralıklı tekrar et',IC.err):'')+'</div>';
-    APP.innerHTML=h;
+    h+='<h2 class="hh">Kelime</h2><div class="fg">'+fcard('#/words/learn','Oxford 5000 kelime turu','Kısa turlarla, aralıklı tekrarla öğren',IC.word)+fcard('#/words/syn','Eş anlamlılar','Yazıda basit kelimelerin yerine güçlü kelimeler',IC.word)+'</div><p class="mut" style="margin-top:16px;font-size:14px">Daha fazlası için: <a href="#/train" style="color:var(--blue);font-weight:700">Alıştırma</a> · <a href="#/practice" style="color:var(--blue);font-weight:700">Deneme</a> · <a href="#/plan" style="color:var(--blue);font-weight:700">Plan ve geçmiş</a></p>';
+    APP.innerHTML=h;if(U)homeToday();
   },function(){APP.innerHTML='<h2>Bugünkü antrenman</h2><div class="msg err">Alıştırmalar yüklenemedi. Bağlantını kontrol edip yenile.</div>'});
 }
 function trHub(D){
@@ -1736,7 +1754,7 @@ function trHub(D){
     }).join('')+'</div>';
   });
   h+='<h2 class="hh">Gerçek sorularla pekiştir</h2><p class="mut" style="margin-top:-6px">Alıştırmalar özgün çalışma sorularıdır. Gerçek IELTS soruları için resmî ücretsiz örnekleri çöz.</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="pill" target="_blank" rel="noopener" href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test">IELTS.org örnek sorular ↗</a><a class="pill" target="_blank" rel="noopener" href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-practice-tests">British Council ücretsiz testler ↗</a></div>'+
-  '<h2 class="hh">Genel çalışma</h2><div class="fg">'+fcard('#/train/mix','Karışık tekrar','Çözdüğün konulardan 8 karışık soru',IC.quiz)+fcard('#/words/cards/core','Flashcard','Kartı çevir, kelimeyi öğren',IC.word)+fcard('#/words/quiz/core','Kelime quizi','10 soru, anında geri bildirim',IC.quiz)+fcard('#/mini','Mini okuma','Gerçek metinlerden kısa setler',IC.read)+fcard('#/guide','IELTS rehberi','Görsel anlatımlı kurallar',IC.read)+(U?fcard('#/plan/errors','Hata defteri','Yanlışlarını aralıklı tekrar et',IC.err):'')+'</div>';
+  '<h2 class="hh">Tekrar</h2><div class="fg">'+fcard('#/train/mix','Karışık tekrar','Çözdüğün konulardan 8 karışık soru',IC.quiz)+(U?fcard('#/plan/errors','Hata defteri','Yanlışlarını aralıklı tekrar et',IC.err):'')+'</div>';
   if(!U)h+='<p class="mut" style="font-size:13px;margin-top:16px">Hesap açarsan yanlışların Hata defterine düşer ve 1, 3, 7, 14 gün sonra sana yeniden sorulur.</p>';
   APP.innerHTML=h;
 }
@@ -1806,7 +1824,7 @@ function trQuiz(D,Q,cfg){
     else if(it.t==='gap')body='<div class="row"><input class="srch" id="gi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabın" style="flex:1"><button class="pill p" id="gc">Kontrol et</button></div>';
     else if(it.t==='tfng')body='<div class="qopts tri" id="qo">'+['TRUE','FALSE','NOT GIVEN'].map(function(o){return '<button type="button" class="qo" data-v="'+o+'"><span>'+o+'</span></button>'}).join('')+'</div>';
     else body='<div class="qopts" id="qo">'+it.o.map(function(o,j){return '<button type="button" class="qo" data-v="'+'ABCDEFGHIJKL'[j]+'"><span class="qn">'+'ABCDEFGHIJKL'[j]+'</span><span>'+esc(o)+'</span></button>'}).join('')+'</div>';
-    var cf=(it.t==='mcq'||it.t==='tfng')?'<div class="row" id="cf" style="margin:0 0 8px;gap:8px;align-items:center"><span class="mut" style="font-size:13px">Ne kadar eminsin? (isteğe bağlı)</span><button type="button" class="pill sm" data-c="sure">Eminim</button><button type="button" class="pill sm" data-c="unsure">Emin değilim</button></div>':'';
+    var cf=false?'<div class="row" id="cf" style="margin:0 0 8px;gap:8px;align-items:center"><span class="mut" style="font-size:13px">Ne kadar eminsin? (isteğe bağlı)</span><button type="button" class="pill sm" data-c="sure">Eminim</button><button type="button" class="pill sm" data-c="unsure">Emin değilim</button></div>':'';
     Z.t0=Date.now();Z.conf='';
     var au=it.say?'<div class="row" style="margin:0 0 10px">'+(tts?'<button class="pill p" id="pl" type="button">▶ Dinle</button><span class="mut" style="font-size:13px">İstediğin kadar dinleyebilirsin. Gerçek sınavda kayıt bir kez çalar.</span><button class="pill sm" id="sh" type="button">Metni göster</button>':'<span class="mut">Bu tarayıcıda ses yok. Metin aşağıda.</span>')+'</div>'+(tts?'<p class="mut" id="tx" style="display:none">'+esc(it.say)+'</p>':'<p class="mut" id="tx">'+esc(it.say)+'</p>'):'';
     APP.innerHTML='<div class="row" style="justify-content:space-between"><a class="pill sm" href="'+cfg.back+'">← Çık</a><span class="mut">'+(Z.round>1?'Yanlışları tekrar · ':'')+'Soru '+(Z.i+1)+'/'+Q.length+'</span></div><div class="pbar" style="margin:12px 0"><i style="width:'+Math.round(Z.i/Q.length*100)+'%"></i></div>'+(cfg.d?'':'<p class="mut" style="margin:0 0 6px;font-size:13px">'+esc(d.t)+'</p>')+pass+'<div class="card qcard">'+au+'<div class="qp"><span class="qx">'+esc(it.q)+'</span></div>'+cf+body+'<div id="fb"></div></div>';

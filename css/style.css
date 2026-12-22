@@ -444,3 +444,5 @@ body.inexam .solo{padding-left:18px;padding-right:28px}
 #langsel,#langsel:focus,#langsel:active{border:0!important;outline:0!important;box-shadow:none!important}
 
 .hlp svg{width:18px;height:18px;flex:none}
+.pill.p.okd{background:#1a9b57;border-color:#1a9b57;color:#fff}
+b.hl{color:#1F4FD8;border-bottom:2px solid #FF7A1A;font-weight:800}
